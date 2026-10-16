@@ -79,7 +79,8 @@ class Run:
         return rid
 
     def drop(self, cols, reason):
-        self.dropped_cols += list(cols)
+        cols = list(dict.fromkeys(cols))          # 같은 컬럼이 두 번 들어와도 한 번만 센다
+        self.dropped_cols += cols
         rid = self._rid()
         self.rules.append(dict(rule_id=rid, dataset=self.id, column=", ".join(cols), condition=reason,
                                action="정제본에서 뺌 (원본에는 그대로 있음)", affected=len(cols), held=0))

@@ -38,7 +38,7 @@
 | CS-01-R04 | `ITM_NM → item` | 전체 | label_fix: 표기 통일 전환률→전환율 | 0 | 0 |
 | CS-01-R05 | `DTA_VAL → value` | 전체 | number: 정규식 [,\s] 제거 → 숫자, 숫자가 아니면 보류 | 0 | 0 |
 | CS-01-R06 | `UI_NM → unit` | 전체 | trim_text: 정규식 \s+ → ' ', 앞뒤 공백 제거 | 0 | 0 |
-| CS-01-R07 | `DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_ID, GRP_NM, GRP_FULLNM` | 모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보 | 정제본에서 뺌 (원본에는 그대로 있음) | 8 | 0 |
+| CS-01-R07 | `DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_NM, GRP_FULLNM` | 모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보 | 정제본에서 뺌 (원본에는 그대로 있음) | 7 | 0 |
 | CS-01-R08 | `행 전체` | 상권 이름(area_name)이 빈 값 | hold_missing_key: 보류 파일로 분리(기본키 없음) | 660 | 660 |
 | CS-01-R09 | `구조` | 값 컬럼 하나에 여러 항목(긴 형태) | split/pivot: 항목을 단위 붙은 컬럼으로 폄 (rent_krw1000_per_m2) | 0 | 0 |
 | CS-01-R10 | `구조` | 상권 행과 집계 지역(전국·시도·상위지역) 행이 한 표에 섞임 | split: 상권 표 / 집계 지역 표로 나눔 | 0 | 0 |
@@ -59,7 +59,7 @@
 | CS-03-R04 | `ITM_NM → item` | 전체 | label_fix: 표기 통일 전환률→전환율 | 0 | 0 |
 | CS-03-R05 | `DTA_VAL → value` | 전체 | number: 정규식 [,\s] 제거 → 숫자, 숫자가 아니면 보류 | 9 | 0 |
 | CS-03-R06 | `UI_NM → unit` | 전체 | trim_text: 정규식 \s+ → ' ', 앞뒤 공백 제거 | 0 | 0 |
-| CS-03-R07 | `DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_ID, GRP_NM, GRP_FULLNM` | 모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보 | 정제본에서 뺌 (원본에는 그대로 있음) | 8 | 0 |
+| CS-03-R07 | `DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_NM, GRP_FULLNM` | 모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보 | 정제본에서 뺌 (원본에는 그대로 있음) | 7 | 0 |
 | CS-03-R08 | `행 전체` | 상권 이름(area_name)이 빈 값 | hold_missing_key: 보류 파일로 분리(기본키 없음) | 656 | 656 |
 | CS-03-R09 | `구조` | 값 컬럼 하나에 여러 항목(긴 형태) | split/pivot: 항목을 단위 붙은 컬럼으로 폄 (vacancy_rate_pct) | 0 | 0 |
 | CS-03-R10 | `구조` | 상권 행과 집계 지역(전국·시도·상위지역) 행이 한 표에 섞임 | split: 상권 표 / 집계 지역 표로 나눔 | 0 | 0 |
@@ -69,7 +69,7 @@
 | CS-04-R04 | `ITM_NM → item` | 전체 | label_fix: 표기 통일 전환률→전환율 | 8,360 | 0 |
 | CS-04-R05 | `DTA_VAL → value` | 전체 | number: 정규식 [,\s] 제거 → 숫자, 숫자가 아니면 보류 | 0 | 0 |
 | CS-04-R06 | `UI_NM → unit` | 전체 | trim_text: 정규식 \s+ → ' ', 앞뒤 공백 제거 | 0 | 0 |
-| CS-04-R07 | `DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_ID, GRP_NM, GRP_FULLNM` | 모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보 | 정제본에서 뺌 (원본에는 그대로 있음) | 8 | 0 |
+| CS-04-R07 | `DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_NM, GRP_FULLNM` | 모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보 | 정제본에서 뺌 (원본에는 그대로 있음) | 7 | 0 |
 | CS-04-R08 | `행 전체` | 상권 이름(area_name)이 빈 값 | hold_missing_key: 보류 파일로 분리(기본키 없음) | 656 | 656 |
 | CS-04-R09 | `구조` | 값 컬럼 하나에 여러 항목(긴 형태) | split/pivot: 항목을 단위 붙은 컬럼으로 폄 (conversion_rate_pct) | 0 | 0 |
 | CS-04-R10 | `구조` | 상권 행과 집계 지역(전국·시도·상위지역) 행이 한 표에 섞임 | split: 상권 표 / 집계 지역 표로 나눔 | 0 | 0 |

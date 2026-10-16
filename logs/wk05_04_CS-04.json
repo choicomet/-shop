@@ -32,7 +32,6 @@
   "ITM_ID",
   "ITM_FULLNM",
   "WRTTIME_DESC",
-  "GRP_ID",
   "GRP_NM",
   "GRP_FULLNM"
  ],
@@ -192,10 +191,10 @@
   {
    "rule_id": "CS-04-R07",
    "dataset": "CS-04",
-   "column": "DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_ID, GRP_NM, GRP_FULLNM",
+   "column": "DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_NM, GRP_FULLNM",
    "condition": "모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보",
    "action": "정제본에서 뺌 (원본에는 그대로 있음)",
-   "affected": 8,
+   "affected": 7,
    "held": 0
   },
   {
@@ -227,5 +226,5 @@
   }
  ],
  "seconds": 0,
- "written_at": "2026-10-13T20:01:11"
+ "written_at": "2026-10-16T11:46:51"
 }
