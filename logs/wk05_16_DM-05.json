@@ -1,0 +1,158 @@
+{
+ "no": 16,
+ "id": "DM-05",
+ "title": "서울 역사마스터",
+ "raw_files": [
+  "data/raw/demand_api/first_run/stations/seoul_stations_raw.csv"
+ ],
+ "raw_rows": 784,
+ "outputs": [
+  {
+   "kind": "clean",
+   "file": "data/clean/16_station.csv",
+   "rows": 784,
+   "columns": 6
+  }
+ ],
+ "dropped_cols": [],
+ "columns": [
+  {
+   "dataset_no": 16,
+   "dataset_id": "DM-05",
+   "rule_id": "DM-05-R01",
+   "column_raw": "BLDN_ID",
+   "column_clean": "station_id",
+   "skill": "code_string",
+   "filled_before": 784,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 784,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 ^\\d{4}$ 아니면 보류"
+  },
+  {
+   "dataset_no": 16,
+   "dataset_id": "DM-05",
+   "rule_id": "DM-05-R02",
+   "column_raw": "BLDN_NM",
+   "column_clean": "name",
+   "skill": "trim_text",
+   "filled_before": 784,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 784,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 16,
+   "dataset_id": "DM-05",
+   "rule_id": "DM-05-R03",
+   "column_raw": "ROUTE",
+   "column_clean": "line",
+   "skill": "trim_text",
+   "filled_before": 784,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 784,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 16,
+   "dataset_id": "DM-05",
+   "rule_id": "DM-05-R04",
+   "column_raw": "BLDN_NM",
+   "column_clean": "name_norm",
+   "skill": "name_norm",
+   "filled_before": 784,
+   "blank_only": 0,
+   "changed": 88,
+   "held": 0,
+   "filled_after": 784,
+   "change_rate_pct": 11.22,
+   "held_rate_pct": 0.0,
+   "note": "N1 \\s+→' ' · N2 NFKC · N3 \\([^)]*\\) 제거 · N4 법인격 제거 · N6 [\\s·\\-_.,] 제거 → name_norm 새 컬럼"
+  },
+  {
+   "dataset_no": 16,
+   "dataset_id": "DM-05",
+   "rule_id": "DM-05-R05",
+   "column_raw": "LOT + LAT",
+   "column_clean": "lat, lng",
+   "skill": "coord_wgs84",
+   "filled_before": 784,
+   "blank_only": 0,
+   "changed": 13,
+   "held": 0,
+   "filled_after": 784,
+   "change_rate_pct": 1.66,
+   "held_rate_pct": 0.0,
+   "note": "EPSG:4326 → WGS84, 소수점 6자리, 위경도 뒤바뀜 0건 교환, 범위 밖은 보류"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "DM-05-R01",
+   "dataset": "DM-05",
+   "column": "BLDN_ID → station_id",
+   "condition": "전체",
+   "action": "code_string: 정규식 ^\\d{4}$ 아니면 보류",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-05-R02",
+   "dataset": "DM-05",
+   "column": "BLDN_NM → name",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-05-R03",
+   "dataset": "DM-05",
+   "column": "ROUTE → line",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-05-R04",
+   "dataset": "DM-05",
+   "column": "BLDN_NM → name_norm",
+   "condition": "전체",
+   "action": "name_norm: N1 \\s+→' ' · N2 NFKC · N3 \\([^)]*\\) 제거 · N4 법인격 제거 · N6 [\\s·\\-_.,] 제거 → name_norm 새 컬럼",
+   "affected": 88,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-05-R05",
+   "dataset": "DM-05",
+   "column": "LOT + LAT → lat, lng",
+   "condition": "전체",
+   "action": "coord_wgs84: EPSG:4326 → WGS84, 소수점 6자리, 위경도 뒤바뀜 0건 교환, 범위 밖은 보류",
+   "affected": 13,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-05-R06",
+   "dataset": "DM-05",
+   "column": "station_id",
+   "condition": "역 이름 하나에 노선별 ID 여러 개(예: 홍대입구 3개)",
+   "action": "기본키 = station_id, name 은 키로 쓰지 않음",
+   "affected": 0,
+   "held": 0
+  }
+ ],
+ "seconds": 0,
+ "written_at": "2026-10-13T20:10:29"
+}

@@ -1,0 +1,233 @@
+{
+ "no": 12,
+ "id": "DM-01",
+ "title": "행정동 성별·연령별 주민등록 인구",
+ "raw_files": [
+  "data/raw/demand_api/first_run/population/*/population_raw.csv (56개)"
+ ],
+ "raw_rows": 201612,
+ "outputs": [
+  {
+   "kind": "clean",
+   "file": "data/clean/12_population.csv",
+   "rows": 201612,
+   "columns": 231
+  }
+ ],
+ "dropped_cols": [],
+ "columns": [
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R01",
+   "column_raw": "행정기관코드",
+   "column_clean": "adm_code",
+   "skill": "code_string",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 ^\\d{10}$ 아니면 보류"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R02",
+   "column_raw": "기준연월",
+   "column_clean": "year_month",
+   "skill": "month_iso",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 201612,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 100.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 ^(\\d{4})-?(\\d{2}) → YYYY-MM"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R03",
+   "column_raw": "시도명",
+   "column_clean": "sido_name",
+   "skill": "trim_text",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R04",
+   "column_raw": "시군구명",
+   "column_clean": "sgg_name",
+   "skill": "trim_text",
+   "filled_before": 200292,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 200292,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R05",
+   "column_raw": "읍면동명",
+   "column_clean": "dong_name",
+   "skill": "trim_text",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R06",
+   "column_raw": "계",
+   "column_clean": "total",
+   "skill": "number",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R07",
+   "column_raw": "남자",
+   "column_clean": "male",
+   "skill": "number",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류"
+  },
+  {
+   "dataset_no": 12,
+   "dataset_id": "DM-01",
+   "rule_id": "DM-01-R08",
+   "column_raw": "여자",
+   "column_clean": "female",
+   "skill": "number",
+   "filled_before": 201612,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 201612,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "DM-01-R01",
+   "dataset": "DM-01",
+   "column": "행정기관코드 → adm_code",
+   "condition": "전체",
+   "action": "code_string: 정규식 ^\\d{10}$ 아니면 보류",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R02",
+   "dataset": "DM-01",
+   "column": "기준연월 → year_month",
+   "condition": "전체",
+   "action": "month_iso: 정규식 ^(\\d{4})-?(\\d{2}) → YYYY-MM",
+   "affected": 201612,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R03",
+   "dataset": "DM-01",
+   "column": "시도명 → sido_name",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R04",
+   "dataset": "DM-01",
+   "column": "시군구명 → sgg_name",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R05",
+   "dataset": "DM-01",
+   "column": "읍면동명 → dong_name",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R06",
+   "dataset": "DM-01",
+   "column": "계 → total",
+   "condition": "전체",
+   "action": "number: 정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R07",
+   "dataset": "DM-01",
+   "column": "남자 → male",
+   "condition": "전체",
+   "action": "number: 정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R08",
+   "dataset": "DM-01",
+   "column": "여자 → female",
+   "condition": "전체",
+   "action": "number: 정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "DM-01-R09",
+   "dataset": "DM-01",
+   "column": "나이 컬럼",
+   "condition": "월마다 컬럼 순서·표기(만0세남자 / 0세남자) 다름 222개",
+   "action": "정규식 ^(만)?(\\d+)세(이상)?(남자|여자)$ → age_NNN_sex 로 통일",
+   "affected": 0,
+   "held": 0
+  }
+ ],
+ "seconds": 121,
+ "written_at": "2026-10-13T20:09:14"
+}

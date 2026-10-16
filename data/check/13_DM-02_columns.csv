@@ -1,0 +1,7 @@
+﻿dataset_no,dataset_id,column,rows,missing,missing_pct,unique,edge_space,double_space,broken_chars,code_len,code_nondigit,date_formats,date_out_of_range,num_fail,negative,min,max,multi_value_cells,filled,examples
+13,DM-02,all_corp_cnt,3554,0,0.0,251,0,0,0,,,,,0,0,1720.0,119366.0,,3554,45532 | 66044 | 26742
+13,DM-02,corp_cnt,3554,0,0.0,2224,0,0,0,,,,,0,0,8.0,25663.0,,3554,4896 | 953 | 888
+13,DM-02,tot_worker,3554,0,0.0,3062,0,0,0,,,,,0,0,8.0,191854.0,,3554,56660 | 4750 | 4026
+13,DM-02,all_worker_cnt,3554,0,0.0,252,0,0,0,,,,,0,0,5444.0,751888.0,,3554,264331 | 398132 | 156738
+13,DM-02,adm_cd,3554,0,0.0,3554,0,0,0,8자리:3554,0,,,,,,,,3554,11010530 | 11010540 | 11010550
+13,DM-02,adm_nm,3554,0,0.0,3200,0,0,0,,,,,,,,,,3554,사직동 | 삼청동 | 부암동

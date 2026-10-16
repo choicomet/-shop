@@ -1,0 +1,6 @@
+﻿dataset_no,dataset_id,column,rows,missing,missing_pct,unique,edge_space,double_space,broken_chars,code_len,code_nondigit,date_formats,date_out_of_range,num_fail,negative,min,max,multi_value_cells,filled,examples
+16,DM-05,BLDN_ID,784,0,0.0,784,0,0,0,4자리:784,0,,,,,,,,784,0150 | 0151 | 0152
+16,DM-05,BLDN_NM,784,0,0.0,655,0,0,0,,,,,,,,,,784,서울역 | 시청 | 종각
+16,DM-05,ROUTE,784,0,0.0,39,0,0,0,,,,,,,,,,784,1호선 | 2호선 | 3호선
+16,DM-05,LAT,784,0,0.0,779,0,0,0,,,,,,,,,,784,37.556228 | 37.565715 | 37.570161
+16,DM-05,LOT,784,0,0.0,781,0,0,0,,,,,,,,,,784,126.972135 | 126.977088 | 126.982923

@@ -1,0 +1,5 @@
+﻿dataset_no,dataset_id,column,rows,missing,missing_pct,unique,edge_space,double_space,broken_chars,code_len,code_nondigit,date_formats,date_out_of_range,num_fail,negative,min,max,multi_value_cells,filled,examples
+6,SP-01,year,368,0,0.0,1,0,0,0,,,기타:368,0,,,,,,368,2024.000000000000000
+6,SP-01,sec_seq,368,0,0.0,368,0,0,0,,,,,,,,,,368,1.000000000000000 | 3.000000000000000 | 5.000000000000000
+6,SP-01,sec_nm,368,0,0.0,368,0,0,0,,,,,,,,,,368,명동 | 공덕역 | 여의도
+6,SP-01,buld_nm,368,0,0.0,39,0,0,0,,,,,,,,,260,368,"소규모,오피스,중대형 | 중대형,소규모,오피스 | 오피스,집합"

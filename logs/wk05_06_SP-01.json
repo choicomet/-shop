@@ -1,0 +1,154 @@
+{
+ "no": 6,
+ "id": "SP-01",
+ "title": "부동산원 상권 구획도",
+ "raw_files": [
+  "data/raw/rone_trade_area_shp.zip"
+ ],
+ "raw_rows": 368,
+ "outputs": [
+  {
+   "kind": "clean",
+   "file": "data/clean/06_trade_area.csv",
+   "rows": 368,
+   "columns": 7
+  },
+  {
+   "kind": "clean",
+   "file": "data/clean/06_trade_area_survey_type.csv",
+   "rows": 818,
+   "columns": 3
+  },
+  {
+   "kind": "clean",
+   "file": "data/clean/06_trade_area.geojson",
+   "rows": 368,
+   "columns": 2
+  }
+ ],
+ "dropped_cols": [],
+ "columns": [
+  {
+   "dataset_no": 6,
+   "dataset_id": "SP-01",
+   "rule_id": "SP-01-R01",
+   "column_raw": "sec_seq",
+   "column_clean": "sec_seq",
+   "skill": "number",
+   "filled_before": 368,
+   "blank_only": 0,
+   "changed": 368,
+   "held": 0,
+   "filled_after": 368,
+   "change_rate_pct": 100.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류"
+  },
+  {
+   "dataset_no": 6,
+   "dataset_id": "SP-01",
+   "rule_id": "SP-01-R02",
+   "column_raw": "sec_nm",
+   "column_clean": "sec_nm",
+   "skill": "trim_text",
+   "filled_before": 368,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 368,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 6,
+   "dataset_id": "SP-01",
+   "rule_id": "SP-01-R03",
+   "column_raw": "sec_nm",
+   "column_clean": "sec_nm_norm",
+   "skill": "name_norm",
+   "filled_before": 368,
+   "blank_only": 0,
+   "changed": 3,
+   "held": 0,
+   "filled_after": 368,
+   "change_rate_pct": 0.82,
+   "held_rate_pct": 0.0,
+   "note": "N1 \\s+→' ' · N2 NFKC · N3 \\([^)]*\\) 제거 · N4 법인격 제거 · N6 [\\s·\\-_.,] 제거 → name_norm 새 컬럼"
+  },
+  {
+   "dataset_no": 6,
+   "dataset_id": "SP-01",
+   "rule_id": "SP-01-R04",
+   "column_raw": "year",
+   "column_clean": "year",
+   "skill": "year_int",
+   "filled_before": 368,
+   "blank_only": 0,
+   "changed": 368,
+   "held": 0,
+   "filled_after": 368,
+   "change_rate_pct": 100.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 ^(\\d{4})(\\.0+)?$ → YYYY, 1900~올해 밖은 보류"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "SP-01-R01",
+   "dataset": "SP-01",
+   "column": "sec_seq → sec_seq",
+   "condition": "전체",
+   "action": "number: 정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류",
+   "affected": 368,
+   "held": 0
+  },
+  {
+   "rule_id": "SP-01-R02",
+   "dataset": "SP-01",
+   "column": "sec_nm → sec_nm",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "SP-01-R03",
+   "dataset": "SP-01",
+   "column": "sec_nm → sec_nm_norm",
+   "condition": "전체",
+   "action": "name_norm: N1 \\s+→' ' · N2 NFKC · N3 \\([^)]*\\) 제거 · N4 법인격 제거 · N6 [\\s·\\-_.,] 제거 → name_norm 새 컬럼",
+   "affected": 3,
+   "held": 0
+  },
+  {
+   "rule_id": "SP-01-R04",
+   "dataset": "SP-01",
+   "column": "year → year",
+   "condition": "전체",
+   "action": "year_int: 정규식 ^(\\d{4})(\\.0+)?$ → YYYY, 1900~올해 밖은 보류",
+   "affected": 368,
+   "held": 0
+  },
+  {
+   "rule_id": "SP-01-R05",
+   "dataset": "SP-01",
+   "column": "도형",
+   "condition": "좌표계 EPSG:3857(웹 메르카토르)",
+   "action": "coord_wgs84: 중심점을 WGS84 소수점 6자리로, 면적은 EPSG:5179 로 계산 · 도형은 GeoJSON(WGS84)",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "SP-01-R06",
+   "dataset": "SP-01",
+   "column": "buld_nm",
+   "condition": "한 칸에 여러 값(쉼표) 260개 상권",
+   "action": "split_multi: '상권 × 조사유형' 표로 풂(원문 순서 order 보존)",
+   "affected": 0,
+   "held": 0
+  }
+ ],
+ "seconds": 0,
+ "written_at": "2026-10-16T11:00:48"
+}

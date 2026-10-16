@@ -1,0 +1,7 @@
+﻿dataset_no,dataset_id,column,rows,missing,missing_pct,unique,edge_space,double_space,broken_chars,code_len,code_nondigit,date_formats,date_out_of_range,num_fail,negative,min,max,multi_value_cells,filled,examples
+8,ST-02,대분류코드,247,0,0.0,10,0,0,0,2자리:247,247,,,,,,,,247,G2 | I1 | I2
+8,ST-02,대분류명,247,0,0.0,10,0,0,0,,,,,,,,,,247,소매업 | 숙박업 | 음식점업
+8,ST-02,중분류코드,247,0,0.0,75,0,0,0,4자리:247,247,,,,,,,,247,G202 | G203 | G204
+8,ST-02,중분류명,247,0,0.0,75,0,0,0,,,,,,,,,,247,자동차 부품 및 내장품 소매업 | 모터사이클 및 부품 소매업 | 종합 소매업
+8,ST-02,소분류코드,247,0,0.0,247,0,0,0,6자리:247,247,,,,,,,,247,G20201 | G20202 | G20301
+8,ST-02,소분류명,247,0,0.0,247,0,0,0,,,,,,,,,,247,타이어 소매업 | 자동차 부품 소매업 | 모터사이클 및 부품 소매업

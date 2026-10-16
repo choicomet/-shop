@@ -1,0 +1,41 @@
+@prefix kgo:   <https://example.ac.kr/kg/2026/ontology#> .
+@prefix dset:  <https://example.ac.kr/kg/2026/dataset/> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+dset:CS-01 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_지역별 임대료(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:CS-02 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_층별 임대료 및 효용비율(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:CS-03 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_지역별 공실률(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:CS-04 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_지역별 전환율(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:CS-05 a kgo:Dataset ;
+    dct:title "국토교통부_상업업무용 부동산 매매 실거래가 자료" ;
+    dct:publisher "국토교통부" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:issued "2026-10-16"^^xsd:date .
+
+dset:SP-01 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_전국 17개시도 상권 구획도" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:issued "2026-10-07"^^xsd:date .

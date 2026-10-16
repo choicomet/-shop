@@ -1,0 +1,231 @@
+{
+ "no": 4,
+ "id": "CS-04",
+ "title": "부동산원 전환율",
+ "raw_files": [
+  "data/raw/rone_convrate_raw.csv"
+ ],
+ "raw_rows": 10568,
+ "outputs": [
+  {
+   "kind": "review",
+   "file": "data/review/04_rone_convrate_noname.csv",
+   "rows": 656,
+   "columns": 18
+  },
+  {
+   "kind": "clean",
+   "file": "data/clean/04_rone_convrate_area.csv",
+   "rows": 8916,
+   "columns": 7
+  },
+  {
+   "kind": "clean",
+   "file": "data/clean/04_rone_convrate_region.csv",
+   "rows": 996,
+   "columns": 7
+  }
+ ],
+ "dropped_cols": [
+  "DTACYCLE_CD",
+  "GRP_ID",
+  "ITM_ID",
+  "ITM_FULLNM",
+  "WRTTIME_DESC",
+  "GRP_ID",
+  "GRP_NM",
+  "GRP_FULLNM"
+ ],
+ "columns": [
+  {
+   "dataset_no": 4,
+   "dataset_id": "CS-04",
+   "rule_id": "CS-04-R01",
+   "column_raw": "WRTTIME_IDTFR_ID",
+   "column_clean": "quarter",
+   "skill": "quarter_iso",
+   "filled_before": 10568,
+   "blank_only": 0,
+   "changed": 10568,
+   "held": 0,
+   "filled_after": 10568,
+   "change_rate_pct": 100.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 ^(\\d{4})0([1-4])$ → YYYY-Qn"
+  },
+  {
+   "dataset_no": 4,
+   "dataset_id": "CS-04",
+   "rule_id": "CS-04-R02",
+   "column_raw": "CLS_NM",
+   "column_clean": "area_name",
+   "skill": "trim_text",
+   "filled_before": 9912,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 9912,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 4,
+   "dataset_id": "CS-04",
+   "rule_id": "CS-04-R03",
+   "column_raw": "CLS_FULLNM",
+   "column_clean": "area_fullname",
+   "skill": "trim_text",
+   "filled_before": 9912,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 9912,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  },
+  {
+   "dataset_no": 4,
+   "dataset_id": "CS-04",
+   "rule_id": "CS-04-R04",
+   "column_raw": "ITM_NM",
+   "column_clean": "item",
+   "skill": "label_fix",
+   "filled_before": 10568,
+   "blank_only": 0,
+   "changed": 8360,
+   "held": 0,
+   "filled_after": 10568,
+   "change_rate_pct": 79.11,
+   "held_rate_pct": 0.0,
+   "note": "표기 통일 전환률→전환율"
+  },
+  {
+   "dataset_no": 4,
+   "dataset_id": "CS-04",
+   "rule_id": "CS-04-R05",
+   "column_raw": "DTA_VAL",
+   "column_clean": "value",
+   "skill": "number",
+   "filled_before": 10568,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 10568,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류"
+  },
+  {
+   "dataset_no": 4,
+   "dataset_id": "CS-04",
+   "rule_id": "CS-04-R06",
+   "column_raw": "UI_NM",
+   "column_clean": "unit",
+   "skill": "trim_text",
+   "filled_before": 10568,
+   "blank_only": 0,
+   "changed": 0,
+   "held": 0,
+   "filled_after": 10568,
+   "change_rate_pct": 0.0,
+   "held_rate_pct": 0.0,
+   "note": "정규식 \\s+ → ' ', 앞뒤 공백 제거"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "CS-04-R01",
+   "dataset": "CS-04",
+   "column": "WRTTIME_IDTFR_ID → quarter",
+   "condition": "전체",
+   "action": "quarter_iso: 정규식 ^(\\d{4})0([1-4])$ → YYYY-Qn",
+   "affected": 10568,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R02",
+   "dataset": "CS-04",
+   "column": "CLS_NM → area_name",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R03",
+   "dataset": "CS-04",
+   "column": "CLS_FULLNM → area_fullname",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R04",
+   "dataset": "CS-04",
+   "column": "ITM_NM → item",
+   "condition": "전체",
+   "action": "label_fix: 표기 통일 전환률→전환율",
+   "affected": 8360,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R05",
+   "dataset": "CS-04",
+   "column": "DTA_VAL → value",
+   "condition": "전체",
+   "action": "number: 정규식 [,\\s] 제거 → 숫자, 숫자가 아니면 보류",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R06",
+   "dataset": "CS-04",
+   "column": "UI_NM → unit",
+   "condition": "전체",
+   "action": "trim_text: 정규식 \\s+ → ' ', 앞뒤 공백 제거",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R07",
+   "dataset": "CS-04",
+   "column": "DTACYCLE_CD, GRP_ID, ITM_ID, ITM_FULLNM, WRTTIME_DESC, GRP_ID, GRP_NM, GRP_FULLNM",
+   "condition": "모든 행이 같은 값이거나 전부 빈 값, 또는 다른 컬럼과 같은 정보",
+   "action": "정제본에서 뺌 (원본에는 그대로 있음)",
+   "affected": 8,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R08",
+   "dataset": "CS-04",
+   "column": "행 전체",
+   "condition": "상권 이름(area_name)이 빈 값",
+   "action": "hold_missing_key: 보류 파일로 분리(기본키 없음)",
+   "affected": 656,
+   "held": 656
+  },
+  {
+   "rule_id": "CS-04-R09",
+   "dataset": "CS-04",
+   "column": "구조",
+   "condition": "값 컬럼 하나에 여러 항목(긴 형태)",
+   "action": "split/pivot: 항목을 단위 붙은 컬럼으로 폄 (conversion_rate_pct)",
+   "affected": 0,
+   "held": 0
+  },
+  {
+   "rule_id": "CS-04-R10",
+   "dataset": "CS-04",
+   "column": "구조",
+   "condition": "상권 행과 집계 지역(전국·시도·상위지역) 행이 한 표에 섞임",
+   "action": "split: 상권 표 / 집계 지역 표로 나눔",
+   "affected": 0,
+   "held": 0
+  }
+ ],
+ "seconds": 0,
+ "written_at": "2026-10-13T20:01:11"
+}
