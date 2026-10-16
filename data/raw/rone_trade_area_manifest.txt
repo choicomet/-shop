@@ -1,0 +1,22 @@
+SP-01 한국부동산원 전국 17개시도 상권 구획도
+출처     : https://www.data.go.kr/data/15086933/fileData.do
+수집 방식 : 파일 (OpenAPI 없음)
+확인 시각 : 2026-10-07T11:21:27
+파일     : rone_trade_area_shp.zip
+크기     : 314,284 bytes
+SHA256   : b234e397d8640961d5be03848d9fcedad979b61fc7ed48c5f548c6512319f8a5
+
+ZIP 안 파일 5개
+  상권구획도2024.cpg
+  상권구획도2024.dbf
+  상권구획도2024.prj
+  상권구획도2024.shp
+  상권구획도2024.shx
+
+필수 구성요소 : 모두 있음
+구획(폴리곤) 수 : 368
+속성 컬럼 4개 : ['year', 'sec_seq', 'sec_nm', 'buld_nm']
+
+좌표계 (.prj 원문)
+  PROJCS["WGS_1984_Web_Mercator_Auxiliary_Sphere",GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Mercator_Auxiliary_Sphere"],PARAMETER["False_Easting",0.0],PARAMETER["False_Northing",0.0],PARAMETER["Central_Meridian",0.0],PARAMETER["Standard_Parallel_1",0.0],PARAMETER["Auxiliary_Sphere_Type",0.0],UNIT["Meter",1.0]]
+  → EPSG:3857 (Web Mercator) 로 보임. 점포 좌표와 공간조인할 때 좌표계를 맞춰야 한다.
