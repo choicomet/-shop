@@ -49,6 +49,8 @@
 | `노트북용/extract_mapo_12_16.py` | 12~16번 정제본에서 마포구만 뽑는 노트북용 스크립트 |
 | `web/shop.html` | **#shop 지도 화면** (조건 입력 · 카카오 지도 · 후보 A/B/C 비교). graph.json과 kg_geometry.json을 읽어요 (아래 11장) |
 | `web/kg_geometry.json` | 상권 경계 5개. 지식그래프에서 SPARQL로 뽑은 것 |
+| `web/run_shop.bat` | 지도 화면 실행 (더블클릭하면 8770 포트 서버를 켜고 브라우저를 엶) |
+| `사용방법.md` | 팀원용 실행·화면 사용법 |
 | `web/kakao_key.example.js` | 카카오 지도 키 넣는 예시. 복사해서 `kakao_key.js`로 저장 (GitHub에 안 올라감) |
 
 ---

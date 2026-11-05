@@ -1,6 +1,7 @@
 # 중간발표 지식그래프 프로토타입 (middle-term 브랜치)
 
 마포구 실제 정제 데이터를 RDF/XML → rdflib 트리플 → graph.json(교재 11장 §5.3 형식) → d3 화면으로 만든 결과예요.
+**실행·사용 방법은 [사용방법.md](사용방법.md)를 먼저 보세요.**
 자세한 설명(노드 주소 규칙, 어휘, 검사 결과, "연결로 알게 된 것" 후보, 새 개념 설명)은 [README_설명.md](README_설명.md)에 있어요.
 
 - 지금 들어 있는 데이터셋: **1~16번 전부** (12~16번 조준영 담당분은 노트북 정제본에서 마포구만 뽑아 넣음)
@@ -11,7 +12,7 @@
 
 | 보고 싶은 것 | 여는 방법 |
 |---|---|
-| **#shop 지도 화면** (제안서 예상 구현안 모양, 데이터는 지식그래프) | `web/kakao_key.example.js`를 `kakao_key.js`로 복사해 키 입력 → `web` 폴더에서 `python -m http.server 8770` → `http://localhost:8770/shop.html` (카카오에 등록된 주소라 8770, `127.0.0.1` 말고 `localhost`) |
+| **#shop 지도 화면** (제안서 예상 구현안 모양, 데이터는 지식그래프) | `web/run_shop.bat` 더블클릭 → `http://localhost:8770/shop.html` (카카오 키 파일 필요, [사용방법.md](사용방법.md) 2장) |
 | 그래프 화면 | `web/prototype_standalone.html` 더블클릭 (인터넷 연결 필요: d3·글꼴을 CDN에서 받음) |
 | 교재 15장 방식 화면 | `web` 폴더에서 cmd로 `python -m http.server 8000` → 브라우저에서 `http://localhost:8000` |
 | 5장 RDF/XML | `rdfxml/*.rdf` (데이터셋별 파일, 맨 위 주석에 담당자) |
@@ -26,8 +27,9 @@
 ```
 midterm/
 ├─ README.md                 이 파일
+├─ 사용방법.md               실행·화면 사용법 (팀원용)
 ├─ README_설명.md            전체 설명
-├─ web/                      shop.html(#shop 지도 화면), graph.json, kg_geometry.json(상권 경계), index.html(교재 15장 방식), prototype_standalone.html(더블클릭용)
+├─ web/                      shop.html(#shop 지도 화면), run_shop.bat(실행), graph.json, kg_geometry.json(상권 경계), index.html(교재 15장 방식), prototype_standalone.html(더블클릭용)
 ├─ kg/                       instances.ttl, team-XX_terms.ttl, build_stats.json, 행정동-법정동 조합표
 ├─ rdfxml/                   00_datasets ~ 16_stations (.rdf 18개)
 ├─ input/                    마포구만 고른 정제 행 (값은 6장 정제본 그대로)
