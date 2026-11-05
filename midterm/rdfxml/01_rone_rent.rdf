@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 1. 부동산원 임대료 (2026-Q2, 마포구 상권) · 담당: 최해성 -->
+<!-- 마포구 실제 정제 행 · 중간발표 그래프 프로토타입 · build_mapo_graph.py 가 생성 -->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:kgo="https://example.ac.kr/kg/2026/ontology#"
+    xmlns:kgd="https://example.ac.kr/kg/2026/dataset/"
+    xmlns:tXX="https://example.ac.kr/kg/2026/ontology/team-XX#"
+    xmlns:schema="https://schema.org/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+    xmlns:gsp="http://www.opengis.net/ont/geosparql#"
+    xmlns:prov="http://www.w3.org/ns/prov#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/RONE-RENT-3-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#RentObservation"/>
+    <rdfs:label xml:lang="ko">공덕역 임대료 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <schema:variableMeasured xml:lang="ko">임대료</schema:variableMeasured>
+    <schema:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">59.8392792361021</schema:value>
+    <schema:unitText>천원/㎡</schema:unitText>
+    <schema:isPartOf>T248223134698125</schema:isPartOf>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/1"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/RONE-RENT-394-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#RentObservation"/>
+    <rdfs:label xml:lang="ko">동교/연남 임대료 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <schema:variableMeasured xml:lang="ko">임대료</schema:variableMeasured>
+    <schema:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">56.5753642955235</schema:value>
+    <schema:unitText>천원/㎡</schema:unitText>
+    <schema:isPartOf>T248223134698125</schema:isPartOf>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/1"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/RONE-RENT-270-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#RentObservation"/>
+    <rdfs:label xml:lang="ko">망원역 임대료 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <schema:variableMeasured xml:lang="ko">임대료</schema:variableMeasured>
+    <schema:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">41.3060959911451</schema:value>
+    <schema:unitText>천원/㎡</schema:unitText>
+    <schema:isPartOf>T248223134698125</schema:isPartOf>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-270"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/1"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/RONE-RENT-170-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#RentObservation"/>
+    <rdfs:label xml:lang="ko">신촌/이대 임대료 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <schema:variableMeasured xml:lang="ko">임대료</schema:variableMeasured>
+    <schema:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.7950597033353</schema:value>
+    <schema:unitText>천원/㎡</schema:unitText>
+    <schema:isPartOf>T248223134698125</schema:isPartOf>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/1"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/RONE-RENT-377-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#RentObservation"/>
+    <rdfs:label xml:lang="ko">홍대/합정 임대료 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <schema:variableMeasured xml:lang="ko">임대료</schema:variableMeasured>
+    <schema:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">63.606092441711</schema:value>
+    <schema:unitText>천원/㎡</schema:unitText>
+    <schema:isPartOf>T248223134698125</schema:isPartOf>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/1"/>
+  </kgo:Observation>
+
+</rdf:RDF>

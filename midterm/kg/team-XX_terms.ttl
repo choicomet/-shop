@@ -1,0 +1,238 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix kgo: <https://example.ac.kr/kg/2026/ontology#> .
+@prefix kgd: <https://example.ac.kr/kg/2026/dataset/> .
+@prefix tXX: <https://example.ac.kr/kg/2026/ontology/team-XX#> .
+@prefix schema: <https://schema.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix gsp: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.ac.kr/kg/2026/ontology/team-XX> a owl:Ontology ;
+    rdfs:label "team-XX #shop 상권 온톨로지 (중간발표 임시판)"@ko ;
+    rdfs:comment "팀 번호가 정해지기 전 임시 네임스페이스. 어휘 명세 v2.2의 (임의제작) 용어를 kgo: 에서 옮김."@ko .
+
+tXX:LegalDong a rdfs:Class ;
+    rdfs:subClassOf kgo:AdministrativeArea ;
+    rdfs:label "법정동"@ko ;
+    rdfs:comment "법정동코드 10자리로 식별되는 법정 행정구역."@ko .
+
+tXX:AdminDong a rdfs:Class ;
+    rdfs:subClassOf kgo:AdministrativeArea ;
+    rdfs:label "행정동"@ko ;
+    rdfs:comment "행정안전부 행정동 코드 8자리로 식별되는 행정 구역. 법정동과 일대일로 맞지 않는다."@ko .
+
+tXX:Sigungu a rdfs:Class ;
+    rdfs:subClassOf kgo:AdministrativeArea ;
+    rdfs:label "시군구"@ko ;
+    rdfs:comment "시군구 단위 행정구역."@ko .
+
+tXX:TradeArea a rdfs:Class ;
+    rdfs:subClassOf kgo:Place ;
+    rdfs:label "상권"@ko ;
+    rdfs:comment "한국부동산원이 정한 상권 구획 (상권 구획도 6번, 임대동향 1~4번의 지역 단위)."@ko .
+
+tXX:Store a rdfs:Class ;
+    rdfs:subClassOf kgo:Place ;
+    rdfs:label "점포"@ko ;
+    rdfs:comment "소상공인시장진흥공단 상가정보의 점포 한 곳."@ko .
+
+tXX:FoodPermit a rdfs:Class ;
+    rdfs:subClassOf kgo:Place ;
+    rdfs:label "음식점 인허가 영업소"@ko ;
+    rdfs:comment "휴게·일반음식점 인허가 한 건이 가리키는 영업소."@ko .
+
+tXX:CommercialTrade a rdfs:Class ;
+    rdfs:subClassOf kgo:Event ;
+    rdfs:label "상업업무용 부동산 매매"@ko ;
+    rdfs:comment "국토부 상업업무용 부동산 매매 신고 한 건."@ko .
+
+tXX:RentObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "임대료 관측"@ko ;
+    rdfs:comment "부동산원 상권 임대료 (천원/㎡) 한 분기 값."@ko .
+
+tXX:FloorRentObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "층별 임대료·효용비율 관측"@ko ;
+    rdfs:comment "부동산원 상권 층별 임대료 또는 효용비율 한 분기 값."@ko .
+
+tXX:VacancyObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "공실률 관측"@ko ;
+    rdfs:comment "부동산원 상권 공실률 한 분기 값."@ko .
+
+tXX:ConversionRateObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "전환율 관측"@ko ;
+    rdfs:comment "부동산원 상권 전환율 한 분기 값."@ko .
+
+tXX:StoreCountObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "점포 수 관측"@ko ;
+    rdfs:comment "서울시 상권분석 행정동×업종 점포 수 한 분기 값."@ko .
+
+tXX:adminDongCode a rdf:Property ;
+    rdfs:subPropertyOf dc:identifier ;
+    rdfs:domain kgo:AdministrativeArea ;
+    rdfs:range xsd:string ;
+    rdfs:label "행정동 코드"@ko ;
+    rdfs:comment "행정안전부 행정동 코드 8자리. kgo:areaCode(법정동 10자리)와 다른 체계."@ko .
+
+tXX:branchName a rdf:Property ;
+    rdfs:subPropertyOf schema:name ;
+    rdfs:domain kgo:Place ;
+    rdfs:range xsd:string ;
+    rdfs:label "지점명"@ko ;
+    rdfs:comment "점포의 지점 이름."@ko .
+
+tXX:lotAddress a rdf:Property ;
+    rdfs:subPropertyOf schema:address ;
+    rdfs:domain kgo:Place ;
+    rdfs:range xsd:string ;
+    rdfs:label "지번주소"@ko ;
+    rdfs:comment "지번 주소 문자열."@ko .
+
+tXX:lotNumber a rdf:Property ;
+    rdfs:subPropertyOf schema:address ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "지번(마스킹)"@ko ;
+    rdfs:comment "가려진 지번. 국토부가 앞자리만 공개."@ko .
+
+tXX:landArea a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "대지면적"@ko ;
+    rdfs:comment "대지면적(㎡)."@ko .
+
+tXX:buildingType a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "건물유형"@ko ;
+    rdfs:comment "집합/일반."@ko .
+
+tXX:buildingUse a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "건물용도"@ko ;
+    rdfs:comment "제2종근린생활 등 건물 용도."@ko .
+
+tXX:landUseZone a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "용도지역"@ko ;
+    rdfs:comment "일반상업, 제2종일반주거 등."@ko .
+
+tXX:dealingType a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "거래유형"@ko ;
+    rdfs:comment "중개거래/직거래."@ko .
+
+tXX:agentDistrictName a rdf:Property ;
+    rdfs:subPropertyOf schema:name ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "중개사무소 시군구"@ko ;
+    rdfs:comment "중개사무소가 있는 시군구 이름."@ko .
+
+tXX:shareDealing a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "지분거래 여부"@ko ;
+    rdfs:comment "지분거래 표시."@ko .
+
+tXX:businessStatus a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Place ;
+    rdfs:range xsd:string ;
+    rdfs:label "영업상태"@ko ;
+    rdfs:comment "인허가 영업상태 (영업/정상 등)."@ko .
+
+tXX:permitType a rdf:Property ;
+    rdfs:subPropertyOf schema:additionalType ;
+    rdfs:domain kgo:Place ;
+    rdfs:range xsd:string ;
+    rdfs:label "인허가 종류"@ko ;
+    rdfs:comment "휴게음식점 또는 일반음식점."@ko .
+
+tXX:storeCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "전체 점포 수"@ko ;
+    rdfs:comment "그 분기 전체 점포 수."@ko .
+
+tXX:generalStoreCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "일반 점포 수"@ko ;
+    rdfs:comment "프랜차이즈가 아닌 점포 수."@ko .
+
+tXX:franchiseStoreCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "프랜차이즈 점포 수"@ko ;
+    rdfs:comment "프랜차이즈 점포 수."@ko .
+
+tXX:openedStoreCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "개업 점포 수"@ko ;
+    rdfs:comment "그 분기 개업 점포 수."@ko .
+
+tXX:closedStoreCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "폐업 점포 수"@ko ;
+    rdfs:comment "그 분기 폐업 점포 수."@ko .
+
+tXX:openingRate a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "개업률(%)"@ko ;
+    rdfs:comment "점포 수 대비 개업 비율."@ko .
+
+tXX:closureRate a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "폐업률(%)"@ko ;
+    rdfs:comment "점포 수 대비 폐업 비율."@ko .
+
+tXX:distanceMeters a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "거리(m)"@ko ;
+    rdfs:comment "두 장소 사이 거리(미터)."@ko .
+
+tXX:linkFrom a rdf:Property ;
+    rdfs:subPropertyOf kgo:observedAt ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range kgo:Place ;
+    rdfs:label "근접 시작 장소"@ko ;
+    rdfs:comment "근접 관측의 한쪽 장소."@ko .
+
+tXX:linkTo a rdf:Property ;
+    rdfs:subPropertyOf kgo:observedAt ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range kgo:Place ;
+    rdfs:label "근접 끝 장소"@ko ;
+    rdfs:comment "근접 관측의 다른 쪽 장소."@ko .

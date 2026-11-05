@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 8. 상권업종 코드 (14개 소분류 + 상위 분류) · 담당: 백승환 -->
+<!-- 마포구 실제 정제 행 · 중간발표 그래프 프로토타입 · build_mapo_graph.py 가 생성 -->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:kgo="https://example.ac.kr/kg/2026/ontology#"
+    xmlns:kgd="https://example.ac.kr/kg/2026/dataset/"
+    xmlns:tXX="https://example.ac.kr/kg/2026/ontology/team-XX#"
+    xmlns:schema="https://schema.org/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+    xmlns:gsp="http://www.opengis.net/ont/geosparql#"
+    xmlns:prov="http://www.w3.org/ns/prov#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I2">
+    <rdfs:label xml:lang="ko">음식점업</rdfs:label>
+    <schema:name xml:lang="ko">음식점업</schema:name>
+    <schema:codeValue>I2</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 대분류</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201">
+    <rdfs:label xml:lang="ko">한식 음식점업</rdfs:label>
+    <schema:name xml:lang="ko">한식 음식점업</schema:name>
+    <schema:codeValue>I201</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 중분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I2"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20101">
+    <rdfs:label xml:lang="ko">백반/한정식</rdfs:label>
+    <schema:name xml:lang="ko">백반/한정식</schema:name>
+    <schema:codeValue>I20101</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20102">
+    <rdfs:label xml:lang="ko">국/탕/찌개류</rdfs:label>
+    <schema:name xml:lang="ko">국/탕/찌개류</schema:name>
+    <schema:codeValue>I20102</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20103">
+    <rdfs:label xml:lang="ko">족발/보쌈</rdfs:label>
+    <schema:name xml:lang="ko">족발/보쌈</schema:name>
+    <schema:codeValue>I20103</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20104">
+    <rdfs:label xml:lang="ko">전/부침개</rdfs:label>
+    <schema:name xml:lang="ko">전/부침개</schema:name>
+    <schema:codeValue>I20104</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20105">
+    <rdfs:label xml:lang="ko">국수/칼국수</rdfs:label>
+    <schema:name xml:lang="ko">국수/칼국수</schema:name>
+    <schema:codeValue>I20105</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20106">
+    <rdfs:label xml:lang="ko">냉면/밀면</rdfs:label>
+    <schema:name xml:lang="ko">냉면/밀면</schema:name>
+    <schema:codeValue>I20106</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20107">
+    <rdfs:label xml:lang="ko">돼지고기 구이/찜</rdfs:label>
+    <schema:name xml:lang="ko">돼지고기 구이/찜</schema:name>
+    <schema:codeValue>I20107</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20108">
+    <rdfs:label xml:lang="ko">소고기 구이/찜</rdfs:label>
+    <schema:name xml:lang="ko">소고기 구이/찜</schema:name>
+    <schema:codeValue>I20108</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20109">
+    <rdfs:label xml:lang="ko">곱창 전골/구이</rdfs:label>
+    <schema:name xml:lang="ko">곱창 전골/구이</schema:name>
+    <schema:codeValue>I20109</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20110">
+    <rdfs:label xml:lang="ko">닭/오리고기 구이/찜</rdfs:label>
+    <schema:name xml:lang="ko">닭/오리고기 구이/찜</schema:name>
+    <schema:codeValue>I20110</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20111">
+    <rdfs:label xml:lang="ko">횟집</rdfs:label>
+    <schema:name xml:lang="ko">횟집</schema:name>
+    <schema:codeValue>I20111</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20112">
+    <rdfs:label xml:lang="ko">해산물 구이/찜</rdfs:label>
+    <schema:name xml:lang="ko">해산물 구이/찜</schema:name>
+    <schema:codeValue>I20112</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20199">
+    <rdfs:label xml:lang="ko">기타 한식 음식점</rdfs:label>
+    <schema:name xml:lang="ko">기타 한식 음식점</schema:name>
+    <schema:codeValue>I20199</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I212">
+    <rdfs:label xml:lang="ko">비알코올 음료점업</rdfs:label>
+    <schema:name xml:lang="ko">비알코올 음료점업</schema:name>
+    <schema:codeValue>I212</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 중분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I2"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+  <kgo:Category rdf:about="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I21201">
+    <rdfs:label xml:lang="ko">카페</rdfs:label>
+    <schema:name xml:lang="ko">카페</schema:name>
+    <schema:codeValue>I21201</schema:codeValue>
+    <rdfs:comment xml:lang="ko">소진공 상권업종 소분류</rdfs:comment>
+    <skos:broader rdf:resource="https://example.ac.kr/kg/2026/resource/cat/SEMAS-I212"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/8"/>
+  </kgo:Category>
+
+</rdf:RDF>
