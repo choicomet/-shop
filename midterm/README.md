@@ -11,6 +11,7 @@
 
 | 보고 싶은 것 | 여는 방법 |
 |---|---|
+| **#shop 지도 화면** (제안서 예상 구현안 모양, 데이터는 지식그래프) | `web/kakao_key.example.js`를 `kakao_key.js`로 복사해 키 입력 → `web` 폴더에서 `python -m http.server 8000` → `http://localhost:8000/shop.html` |
 | 그래프 화면 | `web/prototype_standalone.html` 더블클릭 (인터넷 연결 필요: d3·글꼴을 CDN에서 받음) |
 | 교재 15장 방식 화면 | `web` 폴더에서 cmd로 `python -m http.server 8000` → 브라우저에서 `http://localhost:8000` |
 | 5장 RDF/XML | `rdfxml/*.rdf` (데이터셋별 파일, 맨 위 주석에 담당자) |
@@ -26,7 +27,7 @@
 midterm/
 ├─ README.md                 이 파일
 ├─ README_설명.md            전체 설명
-├─ web/                      graph.json, index.html(교재 15장 방식), prototype_standalone.html(더블클릭용)
+├─ web/                      shop.html(#shop 지도 화면), graph.json, kg_geometry.json(상권 경계), index.html(교재 15장 방식), prototype_standalone.html(더블클릭용)
 ├─ kg/                       instances.ttl, team-XX_terms.ttl, build_stats.json, 행정동-법정동 조합표
 ├─ rdfxml/                   00_datasets ~ 16_stations (.rdf 18개)
 ├─ input/                    마포구만 고른 정제 행 (값은 6장 정제본 그대로)
@@ -54,5 +55,6 @@ python src/build_mapo_graph.py
 ## 알아 둘 것
 
 - 행정동↔법정동 선(`sfIntersects`)은 행안부 공식 대응표가 아니라 7번 상가정보에 두 코드가 같이 적힌 조합 기준이에요 (`kg/admindong_legaldong_pairs_from_7.csv`).
+- 카카오 키(`web/kakao_key.js`)는 `.gitignore`에 있어서 GitHub에 올라가지 않아요.
 - 9·10번 인허가는 백승환 GitHub 영업 중 파일 기준이에요. 파일 이름의 날짜(20260630)를 기준일로 쓰지 않았어요.
 - 담당: 1~6번 최해성, 7~11번 백승환, 12~16번 조준영.

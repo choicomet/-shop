@@ -860,6 +860,15 @@ def main():
 
     out = to_graph_json(g)
     (WEBDIR / "graph.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # #shop 지도 화면용 상권 경계. graph.json은 교재 형식이라 도형(WKT)을 넣지 않으므로,
+    # 같은 지식그래프에서 SPARQL로 상권 → gsp:hasGeometry → gsp:asWKT 를 따로 뽑는다 (교재 12장 방식).
+    geo_q = f"""PREFIX gsp: <{NS['gsp']}>
+SELECT ?place ?wkt WHERE {{ ?place gsp:hasGeometry ?geom . ?geom gsp:asWKT ?wkt . }}"""
+    shapes = {}
+    for place, wkt in g.query(geo_q):
+        ring = str(wkt).split("((", 1)[1].rsplit("))", 1)[0]
+        shapes["kgr:" + str(place)[len(KGR):]] = [[float(v) for v in pt.split()] for pt in ring.split(",")]
+    (WEBDIR / "kg_geometry.json").write_text(json.dumps({"query": geo_q, "shapes": shapes}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 노트북에서 더블클릭으로 여는 파일 (graph.json을 안에 넣음. 브라우저는 file:// 에서 fetch 를 막기 때문)
     page = (WEBDIR / "index.html").read_text(encoding="utf-8")
     embed = "<script>window.EMBEDDED_GRAPH = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>\n"

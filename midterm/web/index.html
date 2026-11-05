@@ -179,7 +179,17 @@ function start(data) {
   document.getElementById("meta").innerHTML = `<b>${esc(m.team)}</b> · 트랙 ${esc(m.track)} · 트리플 <b>${(m.triples || 0).toLocaleString()}</b> · 노드 <b>${RAW.nodes.length.toLocaleString()}</b> · 선 <b>${ok.length.toLocaleString()}</b> · 생성 ${esc(m.generated_at)}`;
   buildControls();
   render();
+  focusFromHash();
 }
+
+// #shop 지도 화면의 "그래프에서 보기" 링크: index.html#focus=<노드 id> 로 열면 그 노드와 이웃을 펼쳐서 보여 준다
+function focusFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h.startsWith("focus=")) return;
+  const id = h.slice(6);
+  if (byId && byId.has(id)) reveal(id);
+}
+window.addEventListener("hashchange", focusFromHash);
 
 function buildControls() {
   const cnt = d3.rollup(RAW.nodes, v => v.length, n => n.type);

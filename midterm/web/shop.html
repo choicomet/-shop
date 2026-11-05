@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>#shop 상권 분석 (지식그래프)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 제안서 4쪽 예상 구현안 구성: 위 메뉴 | 왼쪽 창업 조건 | 가운데 카카오 지도 | 오른쪽 후보 비교
+   숫자는 전부 지식그래프(graph.json)에서 읽는다. 상권 경계만 kg_geometry.json (같은 그래프에서 SPARQL로 뽑음) */
+:root {
+  --bg: #f4f6f6; --panel: #ffffff; --ink: #15201f; --muted: #5b6a67; --line: #d9e0de; --soft: #eaf0ef;
+  --head: #1d2b3a; --head-ink: #ffffff; --head-muted: #a9b6c2;
+  --accent: #129a96; --accent-dark: #0d6e6b; --accent-soft: rgba(18, 154, 150, 0.16);
+  --cand-a: #129a96; --cand-b: #3d5bd6; --cand-c: #c0397f;
+  --comp: #f07f2e; --warn: #b35c00; --warn-bg: #fff3e0; --good: #2b7a3d;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+header { background: var(--head); color: var(--head-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 12px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.brand .logo { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 16px; }
+.brand b { color: #5fd3cf; }
+.tagline { font-size: 12px; color: var(--head-muted); line-height: 1.35; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav button { font: inherit; font-size: 14.5px; border: 0; background: none; color: var(--head-muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--head-ink); font-weight: 700; box-shadow: inset 0 -2px 0 #5fd3cf; border-radius: 0; }
+.kgtag { margin-left: auto; font-size: 12px; color: var(--head-muted); }
+.kgtag b { color: var(--head-ink); font-family: var(--font-data); font-weight: 500; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { padding: 14px max(16px, env(safe-area-inset-left, 0px)) 32px; max-width: 1560px; margin: 0 auto; }
+.view[hidden] { display: none; }
+.grid { display: grid; grid-template-columns: 270px minmax(0, 1fr) 420px; gap: 14px; align-items: start; }
+@media (max-width: 1240px) { .grid { grid-template-columns: 250px minmax(0, 1fr); } .side { grid-column: 1 / -1; } }
+@media (max-width: 780px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+h2 { font-size: 20px; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 14px; margin: 0; font-weight: 700; }
+.lead { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--ink); font-weight: 600; }
+label small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+input, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; font-weight: 400; }
+input[type="number"] { font-family: var(--font-data); font-size: 13.5px; }
+.unit { position: relative; }
+.unit input { padding-right: 46px; }
+.unit em { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 12px; color: var(--muted); pointer-events: none; }
+.chk { display: flex; gap: 8px; align-items: center; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.chk input { width: auto; }
+.primary { font: inherit; font-weight: 700; font-size: 15px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 11px 12px; cursor: pointer; }
+.primary:hover { background: var(--accent-dark); }
+.error { color: var(--warn); font-size: 12.5px; min-height: 1em; margin: 0; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+/* 지도 */
+.mapbox { padding: 0; overflow: hidden; position: relative; }
+#map { width: 100%; height: 640px; background: #e9eeec; }
+@media (max-width: 780px) { #map { height: 440px; } }
+.map-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); font-size: 13px; }
+.map-msg div { max-width: 460px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.map-msg code { font-family: var(--font-data); font-size: 12px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+.legend { position: absolute; top: 12px; right: 12px; z-index: 3; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.legend span { display: flex; align-items: center; gap: 7px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.legend i.area { border-radius: 3px; background: var(--accent-soft); border: 1.5px dashed var(--accent); }
+.legend i.st { border-radius: 3px; background: var(--panel); border: 1.5px solid var(--ink); }
+.mapnote { position: absolute; left: 12px; bottom: 12px; z-index: 3; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--muted); max-width: calc(100% - 24px); }
+/* 카카오 커스텀 오버레이 */
+.pin { position: relative; transform: translate(-50%, -100%); display: grid; justify-items: center; cursor: pointer; }
+.pin .head { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); border: 2px solid #fff; }
+.pin .head b { transform: rotate(45deg); color: #fff; font: 700 15px var(--font-body); }
+.pin .tag { margin-top: 4px; color: #fff; font: 700 12px var(--font-body); padding: 2px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--comp); border: 1.5px solid #fff; transform: translate(-50%, -50%); opacity: .9; }
+.station { transform: translate(-9px, -9px); display: flex; align-items: center; gap: 4px; font: 600 11.5px var(--font-body); color: var(--ink); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.station i { width: 18px; height: 18px; border-radius: 4px; background: #fff; border: 1.5px solid var(--ink); display: grid; place-items: center; font-style: normal; font-size: 10px; text-shadow: none; }
+.area-label { transform: translate(-50%, -50%); font: 600 11.5px var(--font-body); color: var(--accent-dark); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; pointer-events: none; }
+/* 후보 비교 */
+.side { display: grid; gap: 14px; }
+.cards { display: grid; gap: 10px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 8px; background: var(--panel); cursor: pointer; }
+.card.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.badge { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+.card-head b { font-size: 16px; }
+.card-head .sub { font-size: 12px; color: var(--muted); }
+.score { margin-left: auto; text-align: right; font-size: 11px; color: var(--muted); line-height: 1.2; }
+.score strong { display: block; font-family: var(--font-data); font-size: 18px; color: var(--ink); font-weight: 500; }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.kv div { background: var(--soft); border-radius: 8px; padding: 6px 8px; min-width: 0; }
+.kv span { display: block; font-size: 11px; color: var(--muted); }
+.kv strong { font-family: var(--font-data); font-weight: 500; font-size: 13px; }
+.reasons { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 12.5px; }
+.reasons li::before { content: "+ "; color: var(--good); font-weight: 700; }
+.reasons li.warn::before { content: "! "; color: var(--warn); }
+details.kg { border-top: 1px dashed var(--line); padding-top: 6px; font-size: 12px; }
+details.kg summary { cursor: pointer; color: var(--accent-dark); font-weight: 600; }
+details.kg ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+details.kg code { font-family: var(--font-data); font-size: 11px; color: var(--muted); word-break: break-all; }
+.linkbtn { font: inherit; font-size: 11.5px; border: 0; background: none; color: var(--accent-dark); text-decoration: underline; cursor: pointer; padding: 0; }
+.card-foot { display: flex; flex-wrap: wrap; gap: 6px; }
+.ghost { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.ghost[aria-pressed="true"] { background: var(--soft); }
+.excluded { font-size: 12.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+.groups { display: grid; gap: 10px; }
+.group { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.group-head { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: var(--soft); }
+.group-head .ico { width: 30px; height: 30px; border-radius: 8px; background: var(--panel); color: var(--accent-dark); display: grid; place-items: center; font-size: 15px; flex: none; }
+.group-head p { margin: 0; font-size: 11.5px; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 128px; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+td { font-family: var(--font-data); }
+td:first-child { font-family: var(--font-body); color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.src { cursor: help; border-bottom: 1px dotted var(--muted); }
+.na { color: var(--warn); font-family: var(--font-body); font-size: 11.5px; background: var(--warn-bg); padding: 1px 5px; border-radius: 4px; }
+.banner { margin-top: 2px; border-radius: 10px; background: var(--accent-soft); padding: 12px 14px; display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.banner b { color: var(--accent-dark); }
+.totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 12px; }
+@media (max-width: 520px) { .totals { grid-template-columns: minmax(0, 1fr); } }
+.total span { font-size: 11.5px; color: var(--muted); display: block; }
+.total strong { font-family: var(--font-data); font-size: 16px; font-weight: 500; }
+.bar { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.bar.over i { background: var(--warn); }
+/* 입지 탐색 · 보관함 · 그래프 */
+.dongtable tbody tr { cursor: pointer; }
+.dongtable tbody tr:hover td { background: var(--soft); }
+.dongtable td:first-child { color: var(--ink); font-weight: 600; }
+.saved { display: grid; gap: 8px; }
+.saved-item { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+#kgframe { width: 100%; height: 760px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.sources { margin-top: 14px; font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
+.loading { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">⚡</span><span><b>#</b>shop</span></div>
+  <div class="tagline">좋은 시작이,<br>좋은 내일을 만듭니다.</div>
+  <nav role="tablist" aria-label="메뉴">
+    <button role="tab" aria-selected="true" data-view="analysis">상권 분석</button>
+    <button role="tab" aria-selected="false" data-view="explore">입지 탐색</button>
+    <button role="tab" aria-selected="false" data-view="graph">지식그래프</button>
+    <button role="tab" aria-selected="false" data-view="saved">내 보관함</button>
+  </nav>
+  <div class="kgtag" id="kgtag">지식그래프 불러오는 중…</div>
+</header>
+
+<main>
+  <section class="view" id="view-analysis">
+    <div class="grid">
+      <aside class="panel">
+        <h2>창업 조건</h2>
+        <p class="lead">원하는 조건을 설정하고, 맞춤 상권을 분석해 보세요.</p>
+        <form id="cond" novalidate>
+          <label for="budget">총예산
+            <div class="unit"><input id="budget" type="number" min="0" step="100" value="8000"><em>만원</em></div>
+          </label>
+          <label for="deposit">보증금 (예상)
+            <div class="unit"><input id="deposit" type="number" min="0" step="100" value="3000"><em>만원</em></div>
+          </label>
+          <label for="interior">인테리어·설비비 <small>직접 입력 (공공데이터 없음)</small>
+            <div class="unit"><input id="interior" type="number" min="0" step="100" value="0"><em>만원</em></div>
+          </label>
+          <label for="rentcap">월 임대료 상한
+            <div class="unit"><input id="rentcap" type="number" min="0" step="10" value="300"><em>만원</em></div>
+          </label>
+          <div class="row2">
+            <label for="amin">희망 면적
+              <div class="unit"><input id="amin" type="number" min="1" step="1" value="40"><em>㎡</em></div>
+            </label>
+            <label for="amax">&nbsp;
+              <div class="unit"><input id="amax" type="number" min="1" step="1" value="60"><em>㎡</em></div>
+            </label>
+          </div>
+          <label for="region">지역
+            <select id="region"><option>서울 마포구</option></select>
+          </label>
+          <label for="btype">업종
+            <select id="btype"><option value="카페" selected>카페</option><option value="한식">한식</option></select>
+          </label>
+          <label for="floor">희망 층
+            <select id="floor"><option value="1층" selected>1층</option><option value="2층">2층</option><option value="지하1층">지하 1층</option></select>
+          </label>
+          <label class="chk" for="norent"><input id="norent" type="checkbox"> 임대료 정보가 없는 동도 후보에 포함</label>
+          <p class="error" id="err" role="alert"></p>
+          <button class="primary" type="submit">🔍 상권 분석</button>
+          <p class="hint">지역은 지식그래프에 들어 있는 서울 마포구(행정동 16곳)만 고를 수 있어요. 업종도 그래프에 넣은 카페·한식 두 가지예요.</p>
+        </form>
+      </aside>
+
+      <section class="panel mapbox" aria-label="지도">
+        <div id="map"></div>
+        <div class="map-msg" id="mapmsg" hidden></div>
+        <div class="legend" aria-label="지도 범례">
+          <span><i class="area"></i>분석 지역 (부동산원 상권)</span>
+          <span><i style="background:var(--comp)"></i>경쟁 업소 (7번 상가정보)</span>
+          <span><i class="st"></i>지하철역 (16번)</span>
+          <label class="chk" for="allcomp" style="margin-top:4px"><input id="allcomp" type="checkbox"> 마포구 전체 경쟁 업소</label>
+        </div>
+        <div class="mapnote" id="mapnote"></div>
+      </section>
+
+      <section class="side">
+        <div class="panel">
+          <h2>후보 비교</h2>
+          <p class="lead">선택한 지역의 주요 지표를 한눈에 비교해 보세요.</p>
+          <div class="cards" id="cards"><p class="loading">지식그래프 불러오는 중…</p></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:10px">비교 항목</h3>
+          <div class="groups" id="groups"></div>
+          <div class="banner">📊 <span>데이터로 보는 더 나은 선택. 항목 이름에 마우스를 올리면 <b>어느 데이터셋의 어떤 그래프 노드</b>에서 온 값인지 보여요. 값이 없으면 0이 아니라 "확인 필요"로 표시해요.</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-explore" hidden>
+    <div class="panel" style="display:grid;gap:12px">
+      <div><h2>행정동별 지표 (서울 마포구 · <span id="ex-type"></span>)</h2>
+      <p class="lead" style="margin:0">모든 값은 지식그래프에서 행정동 노드에 붙은 관측값과 점포를 따라가서 읽었어요. 줄을 누르면 상권 분석 화면에서 그 동을 보여 줘요.</p></div>
+      <div class="tablewrap"><table class="dongtable" id="dtable"></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-graph" hidden>
+    <p class="hint" style="margin:0 0 8px">후보 카드의 "그래프에서 보기"를 누르면 그 노드와 이웃이 여기에 펼쳐져요. (graph.json을 읽는 교재 15장 방식 화면)</p>
+    <iframe id="kgframe" title="지식그래프"></iframe>
+  </section>
+
+  <section class="view" id="view-saved" hidden>
+    <div class="panel" style="display:grid;gap:12px">
+      <h2>내 보관함</h2>
+      <div class="saved" id="saved"></div>
+      <p class="hint">프로토타입이라 이 브라우저에만 저장돼요. 다른 사람이나 다른 브라우저에서는 보이지 않아요.</p>
+    </div>
+  </section>
+
+  <div class="sources" id="sources"></div>
+</main>
+
+<!-- 카카오 지도 키: kakao_key.js 에 window.KAKAO_JS_KEY = "키"; 한 줄. 이 파일은 GitHub에 올리지 않는다 (.gitignore) -->
+<script src="kakao_key.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = (v, d = 0) => v == null || !isFinite(v) ? null : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const man = (won) => won == null ? null : fmt(won / 1e4) + "만원";
+  const na = '<span class="na">확인 필요</span>';
+  const show = (v) => v == null ? na : v;
+
+  // 데이터셋 번호 → 이름·담당 (graph.json 노드의 props.source = "kgd:번호")
+  const DATASETS = { 1: "부동산원 임대료", 2: "부동산원 층별 임대료·효용비율", 3: "부동산원 공실률", 4: "부동산원 전환율", 5: "국토부 실거래가",
+    6: "부동산원 상권 구획도", 7: "소진공 상가정보", 8: "소진공 업종 코드", 9: "휴게음식점 인허가", 10: "일반음식점 인허가",
+    11: "서울 점포-행정동", 12: "주민등록 인구", 13: "SGIS 사업체", 14: "서울 추정매출", 15: "서울 길단위인구", 16: "서울 역사마스터" };
+  const OWNER = (n) => n >= 1 && n <= 6 ? "최해성" : n >= 7 && n <= 11 ? "백승환" : n >= 12 && n <= 16 ? "조준영" : "공통";
+  const dsNo = (node) => node && node.props && node.props.source ? +String(node.props.source).replace("kgd:", "") : null;
+  const dsText = (node) => { const n = dsNo(node); return n ? `${n}번 ${DATASETS[n]} (${OWNER(n)})` : "지식그래프"; };
+
+  // 업종 묶음 = 그래프의 분류 노드 (그래프 화면 index.html 과 같은 규칙)
+  const FOCUS = {
+    "카페": { semas: (id) => /SEMAS-I21201$/.test(id), svc: "kgr:cat/SEOULSVC-CS100010", svcName: "커피-음료" },
+    "한식": { semas: (id) => /SEMAS-I201\d+$/.test(id), svc: "kgr:cat/SEOULSVC-CS100001", svcName: "한식음식점" },
+  };
+  const FLOORS = ["1층", "2층", "지하1층"];
+  const CAND = ["var(--cand-a)", "var(--cand-b)", "var(--cand-c)"];
+  const CANDHEX = ["#129a96", "#3d5bd6", "#c0397f"];
+  const L = ["A", "B", "C"];
+
+  let TP = "tXX"; const T_ = (name) => TP + ":" + name;   // 팀 용어 접두어 (graph.json meta.team 에서 정함)
+  let G, byId, outE, inE, DONGS = [], AREAS = new Map(), STATIONS = [], SHAPES = {};
+  const state = { budget: 8000, deposit: 3000, interior: 0, rentcap: 300, amin: 40, amax: 60, type: "카페", floor: "1층", norent: false,
+    rows: [], ranked: [], selected: null, allcomp: false };
+
+  // ───────── 1. 지식그래프 읽기: graph.json 의 노드·선을 따라가서 행정동·상권 단위 값을 모은다 ─────────
+  function index(g) {
+    G = g; byId = new Map(g.nodes.map((n) => [n.id, n]));
+    outE = new Map(); inE = new Map();
+    for (const e of g.edges) {
+      if (!byId.has(e.source) || !byId.has(e.target)) continue;
+      (outE.get(e.source) || outE.set(e.source, []).get(e.source)).push(e);
+      (inE.get(e.target) || inE.set(e.target, []).get(e.target)).push(e);
+    }
+  }
+  const ins = (id, label, sub) => (inE.get(id) || []).filter((e) => e.label === label).map((e) => byId.get(e.source)).filter((n) => !sub || n.props?.subtype === sub);
+  const outs = (id, label) => (outE.get(id) || []).filter((e) => e.label === label).map((e) => byId.get(e.target));
+  const catOf = (id) => outs(id, "hasCategory")[0];
+
+  function readArea(ta) {   // 상권 노드: 관측값 ← observedAt, 역 ← nearby
+    const obs = ins(ta.id, "observedAt");
+    const one = (sub) => obs.find((o) => o.props.subtype === sub) || null;
+    const floor = {};
+    for (const o of obs.filter((o) => o.props.subtype === "FloorRentObservation" && o.props["schema:variableMeasured"] === "층별 임대료")) floor[o.props["schema:floorLevel"]] = o;
+    const share = {};   // 상권 노드 설명(rdfs:comment)에 적힌 "이 상권 경계 안 점포의 행정동별 비율"
+    for (const m of String(ta.props["rdfs:comment"] || "").matchAll(/([가-힣0-9]+동) ([\d.]+)%/g)) share[m[1]] = +m[2];
+    const stations = (inE.get(ta.id) || []).filter((e) => e.label === "nearby").map((e) => ({ st: byId.get(e.source), dist: Math.round((1 - e.weight) * 1000) }));
+    return { node: ta, rent: one("RentObservation"), vacancy: one("VacancyObservation"), conv: one("ConversionRateObservation"), floor, share, stations };
+  }
+
+  function readDong(d) {   // 행정동 노드: 관측값 ← observedAt, 점포 ← locatedIn, 상권 ← locatedIn
+    const obs = ins(d.id, "observedAt");
+    const bySub = (sub) => obs.filter((o) => o.props.subtype === sub);
+    const stores = ins(d.id, "locatedIn", "Store");
+    const areas = ins(d.id, "locatedIn", "TradeArea").map((ta) => AREAS.get(ta.id));
+    const lat = stores.reduce((a, s) => a + s.lat, 0) / (stores.length || 1), lng = stores.reduce((a, s) => a + s.lng, 0) / (stores.length || 1);
+    const short = d.label;
+    // 이 동에 걸친 상권 중 이 동의 비율이 가장 큰 상권 하나를 임대료 기준으로 쓴다
+    const area = areas.length ? areas.slice().sort((a, b) => (b.share[short] || 0) - (a.share[short] || 0))[0] : null;
+    return { node: d, name: short, stores, areas, area, lat, lng,
+      pop: bySub("PopulationObservation")[0] || null, biz: bySub("BusinessCountObservation")[0] || null,
+      flow: bySub("FootTrafficObservation")[0] || null, sales: bySub("SalesObservation"), svc: bySub("StoreCountObservation") };
+  }
+
+  function build(g, geo) {
+    TP = "t" + String((g.meta || {}).team || "team-XX").replace("team-", "");
+    index(g); SHAPES = geo.shapes || {};
+    for (const n of g.nodes) if (n.props?.subtype === "TradeArea") AREAS.set(n.id, readArea(n));
+    DONGS = g.nodes.filter((n) => n.props?.subtype === "AdminDong").map(readDong).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    STATIONS = g.nodes.filter((n) => n.props?.subtype === "SubwayStation");
+    const m = g.meta || {};
+    $("kgtag").innerHTML = `지식그래프 ${esc(m.team)} · 트리플 <b>${(m.triples || 0).toLocaleString()}</b> · 노드 <b>${g.nodes.length.toLocaleString()}</b> · 선 <b>${g.edges.length.toLocaleString()}</b>`;
+  }
+
+  // ───────── 2. 조건에 맞춰 행정동마다 지표 계산 ─────────
+  function rowFor(D) {
+    const F = FOCUS[state.type];
+    const comp = D.stores.filter((s) => { const c = catOf(s.id); return c && F.semas(c.id); });
+    const salesNode = D.sales.find((o) => catOf(o.id)?.id === F.svc) || null;
+    const svcNode = D.svc.find((o) => catOf(o.id)?.id === F.svc) || null;
+    const sales = salesNode ? salesNode.props[T_("salesAmount")] ?? null : null;
+    const svcStores = svcNode ? svcNode.props[T_("storeCount")] ?? null : null;
+    const perStore = sales != null && svcStores ? sales / svcStores : null;
+    const flow = D.flow ? D.flow.props[T_("footTraffic")] ?? null : null;
+    const flowPerComp = flow != null && comp.length ? flow / comp.length : null;
+    const A = D.area;
+    const floorNode = A ? A.floor[state.floor] || null : null;
+    const area = (state.amin + state.amax) / 2;
+    const monthly = floorNode ? floorNode.props["schema:value"] * area / 10 : null;          // 천원/㎡ × ㎡ ÷ 10 = 만원
+    const convPct = A && A.conv ? A.conv.props["schema:value"] : null;
+    const fp = D.flow ? D.flow.props : null;
+    const youth = fp && fp[T_("footTraffic")] ? ((fp[T_("age20FootTraffic")] || 0) + (fp[T_("age30FootTraffic")] || 0)) / fp[T_("footTraffic")] : null;
+    return { D, comp, salesNode, svcNode, sales, svcStores, perStore, flow, flowPerComp, floorNode, monthly, convPct, youth,
+      openRate: svcNode ? svcNode.props[T_("openingRate")] ?? null : null, closeRate: svcNode ? svcNode.props[T_("closureRate")] ?? null : null,
+      vacancy: A && A.vacancy ? A.vacancy.props["schema:value"] : null };
+  }
+  function pctRank(rows, f, invert) {
+    const vals = rows.map(f).filter((v) => v != null).sort((a, b) => a - b);
+    return rows.map((r) => {
+      const v = f(r); if (v == null || vals.length < 2) return null;
+      let lo = 0; while (lo < vals.length && vals[lo] < v) lo++;
+      let hi = lo; while (hi < vals.length && vals[hi] === v) hi++;
+      const p = ((lo + hi - 1) / 2) / (vals.length - 1) * 100;
+      return invert ? 100 - p : p;
+    });
+  }
+  const rankOf = (rows, f, r, desc = true) => {
+    const vals = rows.map(f).filter((v) => v != null).sort((a, b) => desc ? b - a : a - b);
+    const v = f(r); return v == null ? null : vals.indexOf(v) + 1;
+  };
+  function evaluate() {
+    const rows = DONGS.map(rowFor);
+    const dem = pctRank(rows, (r) => r.perStore, false);       // 수요: 업종 한 곳당 추정매출 (14번 ÷ 11번)
+    const com = pctRank(rows, (r) => r.flowPerComp, false);    // 경쟁: 동종 점포 1곳당 길단위인구 (15번 ÷ 7번), 클수록 덜 붐빔
+    const cos = pctRank(rows, (r) => r.monthly, true);         // 비용: 예상 월 임대료 (2번), 쌀수록 좋음
+    rows.forEach((r, k) => {
+      r.sDem = dem[k]; r.sCom = com[k]; r.sCost = cos[k];
+      const parts = [dem[k], com[k], cos[k]].filter((v) => v != null);
+      r.score = parts.length >= 2 ? parts.reduce((a, b) => a + b, 0) / parts.length : null;
+    });
+    state.rows = rows;
+    const ok = rows.filter((r) => r.score != null && (r.monthly != null ? r.monthly <= state.rentcap : state.norent)).sort((a, b) => b.score - a.score);
+    state.ranked = ok.slice(0, 3);
+    state.counts = { all: rows.length, rent: rows.filter((r) => r.monthly != null).length, over: rows.filter((r) => r.monthly != null && r.monthly > state.rentcap).length };
+    if (!state.ranked.some((r) => r.D.name === state.selected)) state.selected = state.ranked[0]?.D.name ?? null;
+  }
+
+  function reasons(r) {
+    const rows = state.rows, out = [], t = state.type;
+    const rd = rankOf(rows, (x) => x.perStore, r);
+    if (rd != null) out.push([rd <= 5 ? "" : "warn", `${t} 한 곳당 추정매출 ${man(r.perStore)} · 마포구 16동 중 ${rd}위`]);
+    const rc = rankOf(rows, (x) => x.flowPerComp, r);
+    if (rc != null) out.push([rc <= 6 ? "" : "warn", `동종 점포 1곳당 길단위인구 ${fmt(r.flowPerComp)}명 · ${rc}위 (점포 ${r.comp.length}곳)`]);
+    if (r.monthly != null) out.push(["", `예상 월 임대료 ${fmt(r.monthly)}만원 (상한 ${fmt(state.rentcap)}만원 이내)`]);
+    else out.push(["warn", "임대료 확인 필요: 부동산원 조사 상권과 겹치지 않는 동"]);
+    if (r.D.area) {
+      const sh = r.D.area.share[r.D.name];
+      if (sh != null && sh < 10) out.push(["warn", `임대료 기준 상권 ${r.D.area.node.label}는 이 동과 조금만 겹쳐요 (상권 안 점포 중 이 동 ${fmt(sh, 1)}%)`]);
+    }
+    if (r.vacancy != null && r.vacancy >= 10) out.push(["warn", `연결된 상권 ${r.D.area.node.label} 공실률 ${fmt(r.vacancy, 1)}%`]);
+    if (r.closeRate != null && r.openRate != null && r.closeRate > r.openRate) out.push(["warn", `폐업률 ${r.closeRate}% > 개업률 ${r.openRate}% (2026-Q2)`]);
+    return out;
+  }
+
+  // 근거 경로: 카드의 숫자가 그래프의 어느 노드에서 어느 선을 따라 왔는지
+  function evidence(r) {
+    const D = r.D, list = [];
+    const step = (node, text, via) => list.push({ node, text, via });
+    if (r.salesNode) step(r.salesNode, `추정매출 ${man(r.sales)}`, `—observedAt→ ${D.name}, —hasCategory→ ${FOCUS[state.type].svcName}`);
+    if (r.svcNode) step(r.svcNode, `점포 수 ${fmt(r.svcStores)}곳 (서울시 기준)`, `—observedAt→ ${D.name}`);
+    step(D.node, `동종 점포 ${r.comp.length}곳 (소진공 기준)`, `← locatedIn 점포 노드 ${r.comp.length}개 (—hasCategory→ ${state.type} 분류)`);
+    if (D.flow) step(D.flow, `길단위인구 ${fmt(r.flow)}명`, `—observedAt→ ${D.name}`);
+    if (r.floorNode) step(r.floorNode, `${state.floor} 임대료 ${fmt(r.floorNode.props["schema:value"], 1)}천원/㎡`, `—observedAt→ 상권 ${D.area.node.label} —locatedIn→ ${D.name}`);
+    if (D.pop) step(D.pop, `주민등록 인구 ${fmt(D.pop.props[T_("totalPopulation")])}명`, `—observedAt→ ${D.name}`);
+    return list;
+  }
+
+  // ───────── 3. 화면: 후보 카드 · 비교 항목 ─────────
+  function renderCards() {
+    const el = $("cards");
+    if (!state.ranked.length) {
+      el.innerHTML = `<p class="excluded">조건에 맞는 동이 없어요. 월 임대료 상한을 올리거나 "임대료 정보가 없는 동도 후보에 포함"을 켜 보세요.</p>`;
+      return;
+    }
+    const c = state.counts;
+    el.innerHTML = state.ranked.map((r, k) => {
+      const ev = evidence(r);
+      return `<article class="card${r.D.name === state.selected ? " sel" : ""}" data-dong="${esc(r.D.name)}" tabindex="0">
+        <div class="card-head">
+          <span class="badge" style="background:${CAND[k]}">${L[k]}</span>
+          <div><b>${esc(r.D.name)}</b><div class="sub">${r.D.area ? "임대료 기준 상권 " + esc(r.D.area.node.label) : "조사 상권 없음"} · ${esc(state.type)}</div></div>
+          <div class="score">종합 점수<strong>${fmt(r.score)}</strong></div>
+        </div>
+        <div class="kv">
+          <div><span>수요 · 한 곳당 매출</span><strong>${show(man(r.perStore))}</strong></div>
+          <div><span>경쟁 · 동종 점포</span><strong>${r.comp.length}곳</strong></div>
+          <div><span>비용 · 월 임대료</span><strong>${show(r.monthly == null ? null : fmt(r.monthly) + "만원")}</strong></div>
+        </div>
+        <ul class="reasons">${reasons(r).map(([cls, t]) => `<li class="${cls}">${esc(t)}</li>`).join("")}</ul>
+        <details class="kg"><summary>지식그래프 근거 ${ev.length}개</summary><ol>${ev.map((x) =>
+          `<li>${esc(x.text)} <span class="hint">· ${esc(dsText(x.node))}</span><br><code>${esc(x.node.id)}</code> <span class="hint">${esc(x.via)}</span> <button type="button" class="linkbtn" data-focus="${esc(x.node.id)}">그래프에서 보기</button></li>`).join("")}</ol></details>
+        <div class="card-foot"><button type="button" class="ghost" data-save="${esc(r.D.name)}">보관함에 저장</button></div>
+      </article>`;
+    }).join("") + `<p class="hint">점수 = 마포구 16동 안에서 수요·경쟁·비용 순위를 0~100으로 바꿔 평균 (두 가지 이상 있는 동만). 임대료 있는 동 ${c.rent}곳 중 상한 초과 ${c.over}곳 제외.</p>`;
+    el.querySelectorAll(".card").forEach((card) => {
+      const pick = () => { state.selected = card.dataset.dong; renderCards(); renderGroups(); drawMap(true); };
+      card.addEventListener("click", (e) => { if (e.target.closest("button, summary, details")) return; pick(); });
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === card) pick(); });
+    });
+    el.querySelectorAll("[data-focus]").forEach((b) => b.addEventListener("click", () => openGraph(b.dataset.focus)));
+    el.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => saveItem(b.dataset.save, b)));
+  }
+
+  function srcAttr(node, how) { return node ? ` class="src" title="${esc(dsText(node) + " · " + node.id + (how ? "\n" + how : ""))}"` : ` class="src" title="${esc(how || "")}"`; }
+  function renderGroups() {
+    const R = state.ranked;
+    if (!R.length) { $("groups").innerHTML = ""; return; }
+    const head = `<tr><th></th>${R.map((r, k) => `<th style="color:${CAND[k]}">${L[k]} ${esc(r.D.name)}</th>`).join("")}</tr>`;
+    const line = (label, f, nodeF, how) => `<tr><td><span${srcAttr(nodeF(R[0]), how)}>${label}</span></td>${R.map((r) => `<td>${show(f(r))}</td>`).join("")}</tr>`;
+    const P = (r, k) => r.D.flow ? r.D.flow.props[k] : null;
+    const demand = [
+      line("주민등록 인구 (2026-09)", (r) => r.D.pop ? fmt(r.D.pop.props[T_("totalPopulation")]) + "명" : null, (r) => r.D.pop),
+      line("길단위인구 (2026-Q2)", (r) => r.flow == null ? null : fmt(r.flow / 1e4) + "만명", (r) => r.D.flow),
+      line("길단위인구 중 20·30대", (r) => r.youth == null ? null : fmt(r.youth * 100, 1) + "%", (r) => r.D.flow, "(20대 + 30대) ÷ 전체"),
+      line("사업체 / 종사자 (2024)", (r) => r.D.biz ? fmt(r.D.biz.props[T_("businessCount")]) + " / " + fmt(r.D.biz.props["schema:numberOfEmployees"]) : null, (r) => r.D.biz, "SGIS 동 이름으로 행정동에 연결"),
+      line(`${state.type} 추정매출 (2026-Q2)`, (r) => r.sales == null ? null : fmt(r.sales / 1e8, 1) + "억원", (r) => r.salesNode, "서울시 카드매출 기반 추정치"),
+      line("한 곳당 추정매출", (r) => man(r.perStore), (r) => r.salesNode, "14번 매출 ÷ 11번 점포 수 (둘 다 서울시 같은 업종 코드)"),
+    ].join("");
+    const compete = [
+      line("동종 점포 (소진공)", (r) => r.comp.length + "곳", (r) => r.D.node, "이 행정동 ← locatedIn 점포 중 업종 분류가 맞는 것"),
+      line("점포 수 (서울시)", (r) => r.svcStores == null ? null : fmt(r.svcStores) + "곳", (r) => r.svcNode),
+      line("개업률 / 폐업률", (r) => r.openRate == null ? null : `${r.openRate}% / ${r.closeRate}%`, (r) => r.svcNode),
+      line("동종 점포 1곳당 길단위인구", (r) => r.flowPerComp == null ? null : fmt(r.flowPerComp) + "명", (r) => r.D.flow, "15번 길단위인구 ÷ 7번 동종 점포 수"),
+    ].join("");
+    const area = (state.amin + state.amax) / 2;
+    const cost = [
+      line("기준 상권 (상권 안 점포 중 이 동 비율)", (r) => r.D.area ? esc(r.D.area.node.label) + (r.D.area.share[r.D.name] != null ? ` (${fmt(r.D.area.share[r.D.name], 1)}%)` : "") : null, (r) => r.D.area?.node, "이 동에 걸친 상권 중 이 동 비율이 가장 큰 상권 (6번 경계 × 7번 점포 좌표)"),
+      line(`${state.floor} 임대료 (2026-Q2)`, (r) => r.floorNode ? fmt(r.floorNode.props["schema:value"], 1) + "천원/㎡" : null, (r) => r.floorNode),
+      line(`예상 월 임대료 (${fmt(area)}㎡)`, (r) => r.monthly == null ? null : fmt(r.monthly) + "만원", (r) => r.floorNode, "층별 임대료 × 면적 ÷ 10"),
+      line("공실률", (r) => r.vacancy == null ? null : fmt(r.vacancy, 1) + "%", (r) => r.D.area?.vacancy),
+      line("보증금 월세 환산", (r) => r.convPct == null ? null : fmt(state.deposit * r.convPct / 100 / 12) + "만원/월", (r) => r.D.area?.conv, "보증금 × 전환율 ÷ 12 (참고값)"),
+    ].join("");
+    const sel = R.find((r) => r.D.name === state.selected) || R[0];
+    const init = state.deposit + state.interior;
+    const pctI = state.budget ? init / state.budget : 0;
+    const pctM = sel.monthly != null && state.rentcap ? sel.monthly / state.rentcap : null;
+    const g = (ico, title, desc, rows) => `<div class="group"><div class="group-head"><span class="ico">${ico}</span><div><h3>${title}</h3><p>${desc}</p></div></div><div class="tablewrap"><table>${head}${rows}</table></div></div>`;
+    $("groups").innerHTML =
+      g("👥", "수요 지표", "주민·유동인구, 사업체, 업종 추정매출 (12~15번)", demand) +
+      g("🏪", "경쟁 현황", "동종 점포 수와 개업·폐업 (7·11번)", compete) +
+      g("💰", "예산 검토", "상권 임대료·공실률·전환율 (1~4번)", cost +
+        "") +
+      `<div class="group"><div class="group-head"><span class="ico">🧾</span><div><h3>내 예산 (${esc(sel.D.name)})</h3><p>보증금·인테리어는 입력값, 월 임대료는 위 계산</p></div></div>
+        <div class="totals">
+          <div class="total"><span>초기 비용 (보증금+인테리어)</span><strong>${fmt(init)}만원</strong><div class="bar${pctI > 1 ? " over" : ""}"><i style="width:${Math.min(100, pctI * 100)}%"></i></div><span>총예산의 ${fmt(pctI * 100)}%</span></div>
+          <div class="total"><span>예상 월 임대료</span><strong>${show(sel.monthly == null ? null : fmt(sel.monthly) + "만원")}</strong>${pctM == null ? "" : `<div class="bar${pctM > 1 ? " over" : ""}"><i style="width:${Math.min(100, pctM * 100)}%"></i></div><span>상한의 ${fmt(pctM * 100)}%</span>`}</div>
+          <div class="total"><span>남는 예산</span><strong>${fmt(state.budget - init)}만원</strong><span>운영자금 몇 달을 버틸지 판단</span></div>
+        </div></div>`;
+  }
+
+  // ───────── 4. 카카오 지도 ─────────
+  let map = null, layers = [];
+  function mapMessage(html) { const m = $("mapmsg"); m.hidden = !html; m.innerHTML = html ? `<div>${html}</div>` : ""; }
+  function loadKakao() {
+    const key = window.KAKAO_JS_KEY;
+    if (!key) {
+      mapMessage(`카카오 지도 키가 없어요.<br><code>web/kakao_key.js</code> 파일을 만들고 아래 한 줄을 넣어 주세요.<br><code>window.KAKAO_JS_KEY = "노트북 .env의 KAKAO_JS_KEY 값";</code><br><br>지도만 빠지고 후보 비교와 표는 그대로 동작해요.`);
+      return;
+    }
+    if (location.protocol === "file:") mapMessage(`파일을 더블클릭해서 열면 카카오가 지도를 막아요.<br><code>web</code> 폴더에서 <code>python -m http.server 8000</code> 실행 후 <code>http://localhost:8000/shop.html</code>로 열어 주세요.`);
+    const s = document.createElement("script");
+    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
+    s.onload = () => window.kakao.maps.load(() => {
+      try {
+        const k = window.kakao.maps;
+        map = new k.Map($("map"), { center: new k.LatLng(37.5560, 126.9180), level: 6 });
+        map.addControl(new k.ZoomControl(), k.ControlPosition.RIGHT);
+        mapMessage("");
+        drawMap(true);
+      } catch (err) { mapMessage("카카오 지도를 그리지 못했어요: " + esc(err.message)); }
+    });
+    s.onerror = () => mapMessage(`카카오 지도 스크립트를 못 받았어요. 인터넷 연결과, Kakao Developers의 #shop 앱 → 플랫폼(Web)에 <code>${esc(location.origin)}</code>이 등록돼 있는지 확인해 주세요.`);
+    document.head.appendChild(s);
+  }
+  function overlay(lat, lng, html, z, onClick) {
+    const k = window.kakao.maps;
+    const div = document.createElement("div"); div.innerHTML = html; const el = div.firstElementChild;
+    if (onClick) el.addEventListener("click", onClick);
+    const o = new k.CustomOverlay({ position: new k.LatLng(lat, lng), content: el, zIndex: z, yAnchor: 0, xAnchor: 0 });
+    o.setMap(map); layers.push(o); return o;
+  }
+  function drawMap(fit) {
+    if (!map) return;
+    const k = window.kakao.maps;
+    layers.forEach((o) => o.setMap(null)); layers = [];
+    const sel = state.ranked.find((r) => r.D.name === state.selected);
+    const candAreas = new Set(state.ranked.map((r) => r.D.area?.node.id).filter(Boolean));
+    // 상권 경계 (지식그래프 gsp:asWKT)
+    for (const [id, ring] of Object.entries(SHAPES)) {
+      const on = candAreas.has(id), isSel = sel && sel.D.area && sel.D.area.node.id === id;
+      const poly = new k.Polygon({ path: ring.map(([x, y]) => new k.LatLng(y, x)), strokeWeight: isSel ? 3 : 2, strokeColor: on ? "#129a96" : "#7d8b88",
+        strokeOpacity: on ? 0.95 : 0.6, strokeStyle: "shortdash", fillColor: on ? "#129a96" : "#9aa8a4", fillOpacity: isSel ? 0.28 : on ? 0.16 : 0.06 });
+      poly.setMap(map); layers.push(poly);
+      const a = AREAS.get(id);
+      if (a) overlay(a.node.lat, a.node.lng, `<div class="area-label">${esc(a.node.label)}</div>`, 2);
+    }
+    // 지하철역 (16번, 상권 500m 이내만 그래프에 있음)
+    for (const s of STATIONS) overlay(s.lat, s.lng, `<div class="station" title="${esc(s.label)}"><i>🚇</i>${esc(s.label.replace(/ \(.*\)$/, ""))}</div>`, 3);
+    // 경쟁 업소 (7번 점포 중 같은 업종): 선택한 후보 동만, 또는 마포구 전체
+    const pts = state.allcomp ? state.rows.flatMap((r) => r.comp) : sel ? sel.comp : [];
+    for (const s of pts) overlay(s.lat, s.lng, `<div class="dot" title="${esc(s.label)}"></div>`, 4);
+    // 후보 핀 (행정동 경계가 그래프에 없어서, 그 동 점포 좌표의 평균 위치에 꽂음)
+    state.ranked.forEach((r, i) => overlay(r.D.lat, r.D.lng,
+      `<div class="pin"><div class="head" style="background:${CANDHEX[i]}"><b>${L[i]}</b></div><div class="tag" style="background:${CANDHEX[i]}">${L[i]} ${esc(r.D.name)}</div></div>`, 10,
+      () => { state.selected = r.D.name; renderCards(); renderGroups(); drawMap(false); }));
+    $("mapnote").textContent = `${state.type} 경쟁 업소 ${pts.length.toLocaleString()}곳 표시 · 후보 핀은 그 동 점포 좌표의 평균 위치 (행정동 경계는 아직 그래프에 없음)`;
+    if (fit && state.ranked.length) {
+      const b = new k.LatLngBounds();
+      state.ranked.forEach((r) => b.extend(new k.LatLng(r.D.lat, r.D.lng)));
+      if (sel) for (const s of sel.comp) b.extend(new k.LatLng(s.lat, s.lng));
+      map.setBounds(b, 40, 40, 40, 40);
+    }
+  }
+
+  // ───────── 5. 입지 탐색 · 보관함 · 그래프 탭 ─────────
+  function renderExplore() {
+    $("ex-type").textContent = state.type;
+    const rows = state.rows.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    $("dtable").innerHTML = `<thead><tr><th>행정동</th><th>점수</th><th>주민 인구</th><th>길단위인구</th><th>동종 점포(7번)</th><th>점포(11번)</th><th>개업/폐업률</th><th>추정매출</th><th>한 곳당 매출</th><th>기준 상권</th><th>${esc(state.floor)} 임대료</th><th>공실률</th></tr></thead><tbody>` +
+      rows.map((r) => `<tr data-dong="${esc(r.D.name)}"><td>${esc(r.D.name)}</td><td>${show(fmt(r.score))}</td><td>${show(r.D.pop ? fmt(r.D.pop.props[T_("totalPopulation")]) : null)}</td><td>${show(r.flow == null ? null : fmt(r.flow / 1e4) + "만")}</td><td>${r.comp.length}</td><td>${show(fmt(r.svcStores))}</td><td>${r.openRate == null ? na : r.openRate + "% / " + r.closeRate + "%"}</td><td>${show(r.sales == null ? null : fmt(r.sales / 1e8, 1) + "억")}</td><td>${show(man(r.perStore))}</td><td>${r.D.area ? esc(r.D.area.node.label) : na}</td><td>${show(r.floorNode ? fmt(r.floorNode.props["schema:value"], 1) : null)}</td><td>${show(r.vacancy == null ? null : fmt(r.vacancy, 1) + "%")}</td></tr>`).join("") + "</tbody>";
+    $("dtable").querySelectorAll("tbody tr").forEach((tr) => tr.addEventListener("click", () => {
+      const r = state.rows.find((x) => x.D.name === tr.dataset.dong);
+      if (!state.ranked.includes(r)) { state.ranked = [r, ...state.ranked.filter((x) => x !== r)].slice(0, 3); }
+      state.selected = r.D.name; switchView("analysis"); renderCards(); renderGroups(); drawMap(true);
+    }));
+  }
+  const SKEY = "shop-kg-saved";
+  function getSaved() { try { return JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch { return []; } }
+  function saveItem(dong, btn) {
+    const r = state.rows.find((x) => x.D.name === dong);
+    const item = { dong, type: state.type, floor: state.floor, score: r.score, monthly: r.monthly, perStore: r.perStore, at: new Date().toISOString().slice(0, 10) };
+    const list = getSaved().filter((x) => !(x.dong === dong && x.type === state.type)); list.unshift(item);
+    try { localStorage.setItem(SKEY, JSON.stringify(list.slice(0, 20))); btn.textContent = "저장됨"; btn.setAttribute("aria-pressed", "true"); }
+    catch { btn.textContent = "이 브라우저는 저장을 막아요"; }
+    renderSaved();
+  }
+  function renderSaved() {
+    const list = getSaved();
+    $("saved").innerHTML = list.length ? list.map((x) => `<div class="saved-item"><b>${esc(x.dong)}</b><span>${esc(x.type)} · ${esc(x.floor)}</span><span>점수 ${show(fmt(x.score))}</span><span>월 임대료 ${show(x.monthly == null ? null : fmt(x.monthly) + "만원")}</span><span>한 곳당 매출 ${show(man(x.perStore))}</span><span class="hint">${esc(x.at)}</span></div>`).join("")
+      : `<p class="hint">아직 저장한 후보가 없어요. 후보 카드의 "보관함에 저장"을 눌러 보세요.</p>`;
+  }
+  function openGraph(id) {
+    const f = $("kgframe"), hash = "focus=" + encodeURIComponent(id);
+    if (!f.getAttribute("src")) f.setAttribute("src", "index.html#" + hash);
+    else f.contentWindow.location.hash = hash;
+    switchView("graph");
+  }
+  function switchView(v) {
+    document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + v));
+    if (v === "graph" && !$("kgframe").getAttribute("src")) $("kgframe").setAttribute("src", "index.html");
+    if (v === "analysis" && map) setTimeout(() => { map.relayout(); drawMap(false); }, 0);
+  }
+  document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+  // ───────── 6. 조건 입력 ─────────
+  function readForm() {
+    const num = (id) => Number($(id).value);
+    const v = { budget: num("budget"), deposit: num("deposit"), interior: num("interior"), rentcap: num("rentcap"), amin: num("amin"), amax: num("amax") };
+    for (const [k, x] of Object.entries(v)) if (!isFinite(x) || x < 0 || $(k).value === "") return "숫자를 0 이상으로 넣어 주세요.";
+    if (v.amin <= 0 || v.amax < v.amin) return "면적은 최소가 0보다 크고 최대보다 작아야 해요.";
+    if (v.deposit + v.interior > v.budget) return `보증금+인테리어(${fmt(v.deposit + v.interior)}만원)가 총예산보다 커요.`;
+    Object.assign(state, v, { type: $("btype").value, floor: $("floor").value, norent: $("norent").checked });
+    return "";
+  }
+  function run(fit = true) {
+    const err = readForm(); $("err").textContent = err;
+    if (err) return;
+    evaluate(); renderCards(); renderGroups(); renderExplore(); drawMap(fit);
+  }
+  $("cond").addEventListener("submit", (e) => { e.preventDefault(); run(true); });
+  ["btype", "floor", "norent"].forEach((id) => $(id).addEventListener("change", () => run(true)));
+  $("allcomp").addEventListener("change", () => { state.allcomp = $("allcomp").checked; drawMap(false); });
+
+  // ───────── 시작 ─────────
+  Promise.all([fetch("graph.json"), fetch("kg_geometry.json")])
+    .then(([a, b]) => { if (!a.ok || !b.ok) throw new Error(`graph.json ${a.status}, kg_geometry.json ${b.status}`); return Promise.all([a.json(), b.json()]); })
+    .then(([g, geo]) => {
+      build(g, geo);
+      $("sources").innerHTML = `<div><b>데이터</b>: 지식그래프 <code>graph.json</code> (마포구 1~16번 데이터셋 → RDF/XML → 트리플 → graph.json). 상권 경계는 같은 그래프에서 SPARQL로 뽑은 <code>kg_geometry.json</code>.</div>
+        <div>담당: 1~6번 최해성 · 7~11번 백승환 · 12~16번 조준영. 시점: 임대료·점포·매출·길단위인구 2026-Q2, 주민 인구 2026-09, 사업체 2024. 매출은 서울시 추정치예요.</div>`;
+      renderSaved();
+      run(false);
+      loadKakao();
+    })
+    .catch((err) => {
+      $("cards").innerHTML = `<p class="excluded">지식그래프를 못 읽었어요 (${esc(err.message)}). <code>web</code> 폴더에서 <code>python -m http.server 8000</code>을 실행하고 <code>http://localhost:8000/shop.html</code>로 열어 주세요.</p>`;
+      $("kgtag").textContent = "지식그래프 못 읽음";
+    });
+})();
+</script>
+</body>
+</html>
