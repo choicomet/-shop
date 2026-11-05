@@ -1,5 +1,6 @@
 # 2단계: input/ 의 마포구 정제 행 → RDF/XML(데이터셋별) → rdflib 트리플 → kg/instances.ttl → web/graph.json
-#   python src/build_mapo_graph.py
+#   python src/build_mapo_graph.py                     # 마포구 (input/ → rdfxml/, kg/, web/)
+#   python src/build_mapo_graph.py --sgg 11680 --inp input_seoul/11680 --out seoul_build/11680   # 다른 구 (서울판, build_seoul.py 가 부름)
 #
 # 지키는 규칙 (교재 10·11장)
 #   - 노드 주소: kgr:{종류}/{출처코드}-{원본 식별자}  (iri() 함수 하나에서만 만든다)
@@ -30,7 +31,20 @@ REGION_RULE_PENDING = False         # 행정동·법정동 노드를 둘 다 만
 # ────────────────────────────────────────────────────────────────────
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
-INP, XMLDIR, KGDIR, WEBDIR = HERE / "input", HERE / "rdfxml", HERE / "kg", HERE / "web"
+# 서울 확장 (11/05): 시군구마다 따로 돌릴 수 있게 명령줄 옵션을 받는다. 옵션 없이 돌리면 지금까지처럼 마포구 (input/ → rdfxml/, kg/, web/).
+#   python src/build_mapo_graph.py --sgg 11680 --inp input_seoul/11680 --out seoul/11680
+import argparse
+_ap = argparse.ArgumentParser(description="정제 행 → RDF/XML → 트리플 → graph.json")
+_ap.add_argument("--sgg", default=SGG_CODE10[:5], help="시군구 코드 5자리 (기본: 마포구 11440)")
+_ap.add_argument("--inp", default=None, help="입력 폴더 (기본: input/)")
+_ap.add_argument("--out", default=None, help="출력 폴더 (기본: 이 폴더의 rdfxml/ kg/ web/)")
+ARGS = _ap.parse_args() if __name__ == "__main__" else _ap.parse_args([])
+SGG_CODE10 = ARGS.sgg + "00000"
+INP = pathlib.Path(ARGS.inp) if ARGS.inp else HERE / "input"
+OUTROOT = pathlib.Path(ARGS.out) if ARGS.out else HERE
+XMLDIR, KGDIR, WEBDIR = OUTROOT / "rdfxml", OUTROOT / "kg", OUTROOT / "web"
+STANDALONE = ARGS.out is None          # 더블클릭용 화면 파일은 마포구 기본 실행에서만 만든다
+GU = "마포구"                           # 시군구 이름. build_regions 에서 법정동 참고표로 다시 정한다
 
 BASE = "https://example.ac.kr/kg/2026/"
 NS = {
@@ -139,10 +153,12 @@ def short_hash(*parts, n=8):
 
 
 def read(name):
-    p = INP / name
-    if not p.exists():
-        return None
-    return pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    # 서울판 입력은 파일 이름에 "_mapo" 가 없다 (예: 12_population.csv). 둘 다 찾는다.
+    for n in (name, name.replace("_mapo", "")):
+        p = INP / n
+        if p.exists():
+            return pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    return None
 
 
 class Doc:
@@ -179,7 +195,7 @@ class Doc:
         XMLDIR.mkdir(parents=True, exist_ok=True)
         out = ['<?xml version="1.0" encoding="UTF-8"?>',
                f"<!-- {escape(self.title)} · 담당: {escape(self.owner)} -->",
-               "<!-- 마포구 실제 정제 행 · 중간발표 그래프 프로토타입 · build_mapo_graph.py 가 생성 -->"]
+               f"<!-- {GU} 실제 정제 행 · 중간발표 그래프 프로토타입 · build_mapo_graph.py 가 생성 -->"]
         if self.note:
             out.append(f"<!-- {escape(self.note)} -->")
         out.append("<rdf:RDF")
@@ -260,14 +276,17 @@ def ds(no):
 
 # ───────────────────────── 0. 행정구역 ─────────────────────────
 def build_regions(stores, docs):
-    d = Doc("00_regions.rdf", "행정구역 노드 (마포구 · 법정동 26 · 행정동 16)", "공통",
+    global GU
+    ref = read("ref_legal_dong_mapo.csv")
+    GU = ref.loc[ref["area_code"] == SGG_CODE10, "full_name"].iloc[0].split()[-1]
+    n_legal, n_adm = int((ref["area_code"] != SGG_CODE10).sum()), stores["adm_dong_code"].nunique()
+    d = Doc("00_regions.rdf", f"행정구역 노드 ({GU} · 법정동 {n_legal} · 행정동 {n_adm})", "공통",
             "행정동·법정동 두 종류를 모두 만드는 방식 (위험점검 1번 A안, 11/05 확정). 행정동↔법정동 선은 공식 대응표가 아니라 7번 상가정보 조합 기준")
     docs.append(d)
-    ref = read("ref_legal_dong_mapo.csv")
     sgg = iri("area", "LEGALDONG", SGG_CODE10)
     d.node(sgg, "kgo:AdministrativeArea", t("Sigungu"))
-    d.label(sgg, "마포구")
-    d.lit(sgg, "schema:name", "서울특별시 마포구", lang="ko")
+    d.label(sgg, GU)
+    d.lit(sgg, "schema:name", f"서울특별시 {GU}", lang="ko")
     d.lit(sgg, "kgo:areaCode", SGG_CODE10, "xsd:string")
     d.ref(sgg, "prov:wasDerivedFrom", "kgd:REF-LEGALDONG")
     for code, full in zip(ref["area_code"], ref["full_name"]):
@@ -283,7 +302,7 @@ def build_regions(stores, docs):
     for code, name in zip(adm["adm_dong_code"], adm["adm_dong_name"]):
         s = d.node(iri("area", "ADMINDONG", code), "kgo:AdministrativeArea", t("AdminDong"))
         d.label(s, name)
-        d.lit(s, "schema:name", f"서울특별시 마포구 {name}", lang="ko")
+        d.lit(s, "schema:name", f"서울특별시 {GU} {name}", lang="ko")
         d.lit(s, t("adminDongCode"), code, "xsd:string")
         d.ref(s, "kgo:locatedIn", sgg)
         d.ref(s, "prov:wasDerivedFrom", ds(7))
@@ -308,7 +327,7 @@ def build_rone(docs):
     ta, share = read("06_trade_area.csv"), read("06_trade_area_dong_share.csv")
     gj = json.loads((INP / "06_trade_area.geojson").read_text(encoding="utf-8"))
     geom = {str(f["properties"]["sec_seq"]): f["geometry"] for f in gj["features"]}
-    d6 = Doc("06_tradeAreas.rdf", "6. 부동산원 상권 구획도 (마포구 점포가 들어 있는 상권 5곳)", "최해성")
+    d6 = Doc("06_tradeAreas.rdf", f"6. 부동산원 상권 구획도 ({GU} 점포가 들어 있는 상권 {len(ta)}곳)", "최해성")
     docs.append(d6)
     by_name = {}
     for r in ta.itertuples():
@@ -335,9 +354,12 @@ def build_rone(docs):
     owner = "최해성"
     for no, fname, col, item, unit, cls, code in RONE:
         df = read(fname)
+        if df.empty:  # 이 구 상권이 부동산원 조사 대상이 아님 (예: 도봉구 쌍문역) → 빈 파일만 남긴다
+            docs.append(Doc(f"{no:02d}_{fname[3:-9]}.rdf", f"{no}. 부동산원 {item} ({GU} 상권은 조사 행 없음)", owner))
+            continue
         q = latest(df["quarter"])
         df = df[df["quarter"] == q]
-        doc = Doc(f"{no:02d}_{fname[3:-9]}.rdf", f"{no}. 부동산원 {item} ({q}, 마포구 상권)", owner)
+        doc = Doc(f"{no:02d}_{fname[3:-9]}.rdf", f"{no}. 부동산원 {item} ({q}, {GU} 상권)", owner)
         docs.append(doc)
         for r in df.itertuples():
             place, sec = by_name[r.area_name]
@@ -351,9 +373,12 @@ def build_rone(docs):
             doc.ref(s, "kgo:observedAt", place)
             doc.ref(s, "prov:wasDerivedFrom", ds(no))
     df = read("02_rone_floor_area.csv")
+    if df.empty:
+        docs.append(Doc("02_floorRent.rdf", f"2. 부동산원 층별 임대료·효용비율 ({GU} 상권은 조사 행 없음)", owner))
+        return by_name
     q = latest(df["quarter"])
     df = df[df["quarter"] == q]
-    doc = Doc("02_floorRent.rdf", f"2. 부동산원 층별 임대료·효용비율 ({q}, 마포구 상권)", owner)
+    doc = Doc("02_floorRent.rdf", f"2. 부동산원 층별 임대료·효용비율 ({q}, {GU} 상권)", owner)
     docs.append(doc)
     for r in df.itertuples():
         place, sec = by_name[r.area_name]
@@ -378,7 +403,7 @@ def build_trades(docs):
     df = read("05_molit_trade.csv")
     year = latest(df["deal_date"])[:4]
     df = df[df["deal_date"].str.startswith(year)].sort_values("trade_seq", key=lambda s: s.astype(int))
-    doc = Doc("05_trades.rdf", f"5. 국토부 상업업무용 매매 실거래가 ({year}년, 마포구, 해제 거래 제외)", "최해성",
+    doc = Doc("05_trades.rdf", f"5. 국토부 상업업무용 매매 실거래가 ({year}년, {GU}, 해제 거래 제외)", "최해성",
               "원본에 거래 번호가 없어 노드 주소 = 거래 내용 10개 칸의 md5 앞 10자리 (같은 내용이 또 있으면 -2, -3)")
     docs.append(doc)
     seen = Counter()
@@ -424,7 +449,7 @@ def build_stores(stores, docs):
     st = stores.copy()
     st["focus"] = [focus_of_store(m, s) for m, s in zip(st["cat_m_code"], st["cat_s_code"])]
     st = st[st["focus"].notna()]
-    doc = Doc("07_stores.rdf", f"7. 소진공 상가정보 (마포구, {'·'.join(FOCUS)} {len(st):,}곳)", "백승환")
+    doc = Doc("07_stores.rdf", f"7. 소진공 상가정보 ({GU}, {'·'.join(FOCUS)} {len(st):,}곳)", "백승환")
     docs.append(doc)
     for r in st.itertuples():
         s = doc.node(iri("place", "SEMAS", r.store_id), "kgo:Place", t("Store"))
@@ -476,7 +501,7 @@ def build_permits(docs):
     for no, kind in [(9, "휴게음식점"), (10, "일반음식점")]:
         part = df[df["license_type"] == kind]
         doc = Doc(f"{no:02d}_{'restCafe' if no == 9 else 'restaurant'}Permits.rdf",
-                  f"{no}. {kind} 인허가 (백승환 GitHub 영업 중 파일, 마포구, {len(part):,}건)", "백승환")
+                  f"{no}. {kind} 인허가 (백승환 GitHub 영업 중 파일, {GU}, {len(part):,}건)", "백승환")
         docs.append(doc)
         for r in part.itertuples():
             s = doc.node(iri("place", "LOCALDATA", r.license_id), "kgo:Place", t("FoodPermit"))
@@ -535,7 +560,7 @@ def build_store_stats(docs):
     df = read("11_seoul_store_dong.csv")
     q = latest(df["quarter"])
     df = df[(df["quarter"] == q) & df["service_code"].isin(focus_svc())]
-    doc = Doc("11_storeStats.rdf", f"11. 서울 상권분석 점포-행정동 ({q}, 마포구, {'·'.join(FOCUS)})", "백승환")
+    doc = Doc("11_storeStats.rdf", f"11. 서울 상권분석 점포-행정동 ({q}, {GU}, {'·'.join(FOCUS)})", "백승환")
     docs.append(doc)
     for r in df.itertuples():
         s = doc.node(iri("obs", "SEOULSTORE", f"{r.adm_dong_code}-{r.service_code}-{q_compact(q)}"), "kgo:Observation", t("StoreCountObservation"))
@@ -556,7 +581,7 @@ def build_sales(docs):
         return False
     q = latest(df["quarter"])
     df = df[(df["quarter"] == q) & df["service_code"].isin(focus_svc())]
-    doc = Doc("14_salesStats.rdf", f"14. 서울 추정매출-행정동 ({q}, 마포구, {'·'.join(FOCUS)})", "조준영")
+    doc = Doc("14_salesStats.rdf", f"14. 서울 추정매출-행정동 ({q}, {GU}, {'·'.join(FOCUS)})", "조준영")
     docs.append(doc)
     mcols = [c for c in df.columns if c.endswith("_selng_amt") or c.endswith("_selng_co")]
     for r in df.to_dict("records"):
@@ -581,7 +606,7 @@ def build_population(docs, adm_names):
     df = df[df["adm_dong_code"] != ""]
     ym = latest(df["year_month"])
     df = df[df["year_month"] == ym]
-    doc = Doc("12_populationStats.rdf", f"12. 행정동 주민등록 인구 ({ym}, 마포구, 계·남·여)", "조준영",
+    doc = Doc("12_populationStats.rdf", f"12. 행정동 주민등록 인구 ({ym}, {GU}, 계·남·여)", "조준영",
               "나이·성별 222개 컬럼은 이번 프로토타입에 넣지 않음 (트리플 수 조절)")
     docs.append(doc)
     for r in df.itertuples():
@@ -603,14 +628,15 @@ def build_sgis(docs, adm_names):
         return False
     # SGIS 코드는 행안부 행정동 코드와 체계가 달라 그대로 이으면 엉뚱한 동에 붙는다 (위험점검 4번).
     # 마포구 행정동 이름과 SGIS 읍면동 이름이 정확히 같은 것만 잇는다. 안 맞는 것은 보고서에 남긴다.
-    name2code = {n: c for c, n in adm_names.items()}
+    # 단, 가운뎃점 표기만 다른 것은 같은 이름으로 본다: 7번은 "종로1.2.3.4가동", SGIS는 "종로1·2·3·4가동" (값 추정 아님, 표기 통일)
+    name2code = {n.replace(".", "·"): c for c, n in adm_names.items()}
     df = df.copy()
-    df["short"] = df["dong_name"].str.split().str[-1]
+    df["short"] = df["dong_name"].str.split().str[-1].str.replace(".", "·", regex=False)
     sgg_guess = df[df["short"].isin(name2code)]["stat_sgg_code"].value_counts()
     sgg = sgg_guess.index[0] if len(sgg_guess) else None
     part = df[df["stat_sgg_code"] == sgg] if sgg else df.iloc[0:0]
     yr = latest(part["year"]) if len(part) else ""
-    doc = Doc("13_businessStats.rdf", f"13. SGIS 사업체·종사자 ({yr}, 마포구, 이름으로 행정동 연결)", "조준영")
+    doc = Doc("13_businessStats.rdf", f"13. SGIS 사업체·종사자 ({yr}, {GU}, 이름으로 행정동 연결)", "조준영")
     docs.append(doc)
     unmatched = []
     for r in part[part["year"] == yr].itertuples():
@@ -635,7 +661,7 @@ def build_flow(docs):
         return False
     q = latest(df["quarter"])
     df = df[df["quarter"] == q]
-    doc = Doc("15_footTrafficStats.rdf", f"15. 서울 길단위인구-행정동 ({q}, 마포구)", "조준영")
+    doc = Doc("15_footTrafficStats.rdf", f"15. 서울 길단위인구-행정동 ({q}, {GU})", "조준영")
     docs.append(doc)
     mcols = [c for c in df.columns if c.endswith("_flpop_co")]
     for r in df.to_dict("records"):
@@ -661,7 +687,7 @@ def build_stations(docs, trade_geoms):
     tf = Transformer.from_crs("EPSG:4326", "EPSG:5179", always_xy=True).transform
     polys = {sec: transform(tf, shape(g)) for sec, g in trade_geoms.items()}
     NEAR_M = 500                      # 역에서 상권 경계까지 500m 이내면 nearby (교재 nearby = "반경 N m 이내")
-    doc = Doc("16_stations.rdf", f"16. 서울 역사마스터 (마포구 상권 경계에서 {NEAR_M}m 이내 역)", "조준영",
+    doc = Doc("16_stations.rdf", f"16. 서울 역사마스터 ({GU} 상권 경계에서 {NEAR_M}m 이내 역)", "조준영",
               f"역은 행정구역 코드가 없어 행정동에 직접 못 붙인다. 상권 경계까지 거리 {NEAR_M}m 이내를 kgo:nearby 로 잇는다.")
     docs.append(doc)
     for r in df.itertuples():
@@ -868,12 +894,12 @@ SELECT ?place ?wkt WHERE {{ ?place gsp:hasGeometry ?geom . ?geom gsp:asWKT ?wkt 
     for place, wkt in g.query(geo_q):
         ring = str(wkt).split("((", 1)[1].rsplit("))", 1)[0]
         shapes["kgr:" + str(place)[len(KGR):]] = [[float(v) for v in pt.split()] for pt in ring.split(",")]
-    (WEBDIR / "kg_geometry.json").write_text(json.dumps({"query": geo_q, "shapes": shapes}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (WEBDIR / "kg_geometry.json").write_text(json.dumps({"query": geo_q, "shapes": dict(sorted(shapes.items()))}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 노트북에서 더블클릭으로 여는 파일 (graph.json을 안에 넣음. 브라우저는 file:// 에서 fetch 를 막기 때문)
-    page = (WEBDIR / "index.html").read_text(encoding="utf-8")
+    page = (HERE / "web" / "index.html").read_text(encoding="utf-8")
     embed = "<script>window.EMBEDDED_GRAPH = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script>\n"
     page = page.replace('<script src="https://cdnjs', embed + '<script src="https://cdnjs', 1)
-    (WEBDIR / "prototype_standalone.html").write_text('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
+    if STANDALONE: (WEBDIR / "prototype_standalone.html").write_text('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n' + page + "\n</body>\n</html>\n", encoding="utf-8")
 

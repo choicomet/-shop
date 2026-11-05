@@ -183,7 +183,7 @@ tr:last-child td { border-bottom: 0; }
             </label>
           </div>
           <label for="region">지역
-            <select id="region"><option>서울 마포구</option></select>
+            <select id="region"><option value="all">서울 전체</option></select>
           </label>
           <label for="btype">업종
             <select id="btype"><option value="카페" selected>카페</option><option value="한식">한식</option></select>
@@ -194,7 +194,7 @@ tr:last-child td { border-bottom: 0; }
           <label class="chk" for="norent"><input id="norent" type="checkbox"> 임대료 정보가 없는 동도 후보에 포함</label>
           <p class="error" id="err" role="alert"></p>
           <button class="primary" type="submit">🔍 상권 분석</button>
-          <p class="hint">지역은 지식그래프에 들어 있는 서울 마포구(행정동 16곳)만 고를 수 있어요. 업종도 그래프에 넣은 카페·한식 두 가지예요.</p>
+          <p class="hint">지역은 서울 25개 구 중 하나, 또는 "서울 전체"(행정동 427곳을 한꺼번에 순위)를 고를 수 있어요. 점수는 고른 지역 안에서 매겨요. 업종은 그래프에 넣은 카페·한식 두 가지예요.</p>
         </form>
       </aside>
 
@@ -205,7 +205,7 @@ tr:last-child td { border-bottom: 0; }
           <span><i class="area"></i>분석 지역 (부동산원 상권)</span>
           <span><i style="background:var(--comp)"></i>경쟁 업소 (7번 상가정보)</span>
           <span><i class="st"></i>지하철역 (16번)</span>
-          <label class="chk" for="allcomp" style="margin-top:4px"><input id="allcomp" type="checkbox"> 마포구 전체 경쟁 업소</label>
+          <label class="chk" for="allcomp" style="margin-top:4px"><input id="allcomp" type="checkbox"> 후보 동이 있는 구 전체 경쟁 업소</label>
         </div>
         <div class="mapnote" id="mapnote"></div>
       </section>
@@ -227,14 +227,14 @@ tr:last-child td { border-bottom: 0; }
 
   <section class="view" id="view-explore" hidden>
     <div class="panel" style="display:grid;gap:12px">
-      <div><h2>행정동별 지표 (서울 마포구 · <span id="ex-type"></span>)</h2>
+      <div><h2>행정동별 지표 (<span id="ex-region"></span> · <span id="ex-type"></span>)</h2>
       <p class="lead" style="margin:0">모든 값은 지식그래프에서 행정동 노드에 붙은 관측값과 점포를 따라가서 읽었어요. 줄을 누르면 상권 분석 화면에서 그 동을 보여 줘요.</p></div>
       <div class="tablewrap"><table class="dongtable" id="dtable"></table></div>
     </div>
   </section>
 
   <section class="view" id="view-graph" hidden>
-    <p class="hint" style="margin:0 0 8px">후보 카드의 "그래프에서 보기"를 누르면 그 노드와 이웃이 여기에 펼쳐져요. (graph.json을 읽는 교재 15장 방식 화면)</p>
+    <p class="hint" style="margin:0 0 8px">지금 보는 그래프: <b id="graph-gu"></b> (구마다 그래프 파일이 따로 있어요. 지역을 바꾸거나 다른 구 후보의 "그래프에서 보기"를 누르면 그 구 그래프로 바뀌어요). 후보 카드의 "그래프에서 보기"를 누르면 그 노드와 이웃이 여기에 펼쳐져요. (graph.json을 읽는 교재 15장 방식 화면)</p>
     <iframe id="kgframe" title="지식그래프"></iframe>
   </section>
 
@@ -279,71 +279,63 @@ tr:last-child td { border-bottom: 0; }
   const CANDHEX = ["#129a96", "#3d5bd6", "#c0397f"];
   const L = ["A", "B", "C"];
 
-  let TP = "tXX"; const T_ = (name) => TP + ":" + name;   // 팀 용어 접두어 (graph.json meta.team 에서 정함)
-  let G, byId, outE, inE, DONGS = [], AREAS = new Map(), STATIONS = [], SHAPES = {};
+  let TP = "tXX"; const T_ = (name) => TP + ":" + name;   // 팀 용어 접두어 (meta.team 에서 정함)
+  let SUM, GUS = [], ALL = [], DONGS = [], AREAS = new Map(), STATIONS = new Map(), SHAPES = {};
+  const GUPTS = new Map();   // 구코드 → { 행정동 id → { 카페: [점포], 한식: [점포] } } (그 구 graph.json 을 읽은 뒤 채움)
   const state = { budget: 8000, deposit: 3000, interior: 0, rentcap: 300, amin: 40, amax: 60, type: "카페", floor: "1층", norent: false,
-    rows: [], ranked: [], selected: null, allcomp: false };
+    region: "all", rows: [], ranked: [], selected: null, allcomp: false };
 
-  // ───────── 1. 지식그래프 읽기: graph.json 의 노드·선을 따라가서 행정동·상권 단위 값을 모은다 ─────────
-  function index(g) {
-    G = g; byId = new Map(g.nodes.map((n) => [n.id, n]));
-    outE = new Map(); inE = new Map();
-    for (const e of g.edges) {
-      if (!byId.has(e.source) || !byId.has(e.target)) continue;
-      (outE.get(e.source) || outE.set(e.source, []).get(e.source)).push(e);
-      (inE.get(e.target) || inE.set(e.target, []).get(e.target)).push(e);
-    }
+  // ───────── 1. 지식그래프 읽기 ─────────
+  // seoul/dongs.json = 25개 구 graph.json 에서 행정동 → 관측값·점포·상권을 따라가 필요한 노드만 옮긴 요약 (src/build_seoul.py).
+  // 서울 전체 그래프는 커서 브라우저가 한 번에 못 읽으므로 순위는 이 요약으로 매기고, 점포 점은 후보 동의 구 그래프에서 읽는다.
+  function build(sum, geo) {
+    SUM = sum; GUS = sum.gus; SHAPES = geo.shapes || {};
+    TP = "t" + String((sum.meta || {}).team || "team-XX").replace("team-", "");
+    for (const [id, st] of Object.entries(sum.stations)) STATIONS.set(id, st);
+    for (const [id, a] of Object.entries(sum.areas))
+      AREAS.set(id, Object.assign({}, a, { stations: a.stations.map((x) => ({ st: STATIONS.get(x.st), dist: x.dist })) }));
+    ALL = sum.dongs.map((d) => Object.assign({}, d, { areas: d.areas.map((id) => AREAS.get(id)), area: d.area ? AREAS.get(d.area) : null }))
+      .sort((a, b) => a.sgg.localeCompare(b.sgg) || a.name.localeCompare(b.name, "ko"));
+    const m = sum.meta || {};
+    $("kgtag").innerHTML = `지식그래프 ${esc(m.team)} · 서울 ${GUS.length}개 구 · 트리플 <b>${(m.triples || 0).toLocaleString()}</b> · 노드 <b>${(m.nodes || 0).toLocaleString()}</b> · 선 <b>${(m.edges || 0).toLocaleString()}</b>`;
+    $("region").innerHTML = `<option value="all">서울 전체 (행정동 ${ALL.length}곳)</option>` +
+      GUS.map((g) => `<option value="${g.sgg}">서울 ${esc(g.name)} (${g.dongs}곳)</option>`).join("");
   }
-  const ins = (id, label, sub) => (inE.get(id) || []).filter((e) => e.label === label).map((e) => byId.get(e.source)).filter((n) => !sub || n.props?.subtype === sub);
-  const outs = (id, label) => (outE.get(id) || []).filter((e) => e.label === label).map((e) => byId.get(e.target));
-  const catOf = (id) => outs(id, "hasCategory")[0];
+  const guName = (sgg) => (GUS.find((g) => g.sgg === sgg) || {}).name || sgg;
+  const regionLabel = () => state.region === "all" ? "서울 전체" : guName(state.region);
+  const findDong = (id) => state.rows.find((r) => r.D.id === id);
 
-  function readArea(ta) {   // 상권 노드: 관측값 ← observedAt, 역 ← nearby
-    const obs = ins(ta.id, "observedAt");
-    const one = (sub) => obs.find((o) => o.props.subtype === sub) || null;
-    const floor = {};
-    for (const o of obs.filter((o) => o.props.subtype === "FloorRentObservation" && o.props["schema:variableMeasured"] === "층별 임대료")) floor[o.props["schema:floorLevel"]] = o;
-    const share = {};   // 상권 노드 설명(rdfs:comment)에 적힌 "이 상권 경계 안 점포의 행정동별 비율"
-    for (const m of String(ta.props["rdfs:comment"] || "").matchAll(/([가-힣0-9]+동) ([\d.]+)%/g)) share[m[1]] = +m[2];
-    const stations = (inE.get(ta.id) || []).filter((e) => e.label === "nearby").map((e) => ({ st: byId.get(e.source), dist: Math.round((1 - e.weight) * 1000) }));
-    return { node: ta, rent: one("RentObservation"), vacancy: one("VacancyObservation"), conv: one("ConversionRateObservation"), floor, share, stations };
+  // 구 graph.json 을 읽어 행정동별 같은 업종 점포(7번)를 모은다: 점포 —locatedIn→ 행정동, 점포 —hasCategory→ 분류
+  function loadGu(sgg) {
+    if (GUPTS.has(sgg)) return GUPTS.get(sgg);
+    const p = fetch(`seoul/${sgg}.json`).then((r) => { if (!r.ok) throw new Error(`seoul/${sgg}.json ${r.status}`); return r.json(); }).then((g) => {
+      const node = new Map(g.nodes.map((n) => [n.id, n])), dongOf = new Map(), catOf = new Map();
+      for (const e of g.edges) {
+        if (e.label === "locatedIn" && e.target.includes("/ADMINDONG-")) dongOf.set(e.source, e.target);
+        else if (e.label === "hasCategory") catOf.set(e.source, e.target);
+      }
+      const out = {};
+      for (const n of g.nodes) {
+        if (n.props?.subtype !== "Store") continue;
+        const d = dongOf.get(n.id), c = catOf.get(n.id);
+        if (!d || !c) continue;
+        for (const [t, F] of Object.entries(FOCUS)) if (F.semas(c)) ((out[d] ||= {})[t] ||= []).push({ id: n.id, label: n.label, lat: n.lat, lng: n.lng });
+      }
+      p.done = out; return out;
+    });
+    GUPTS.set(sgg, p); return p;
   }
-
-  function readDong(d) {   // 행정동 노드: 관측값 ← observedAt, 점포 ← locatedIn, 상권 ← locatedIn
-    const obs = ins(d.id, "observedAt");
-    const bySub = (sub) => obs.filter((o) => o.props.subtype === sub);
-    const stores = ins(d.id, "locatedIn", "Store");
-    const areas = ins(d.id, "locatedIn", "TradeArea").map((ta) => AREAS.get(ta.id));
-    const lat = stores.reduce((a, s) => a + s.lat, 0) / (stores.length || 1), lng = stores.reduce((a, s) => a + s.lng, 0) / (stores.length || 1);
-    const short = d.label;
-    // 이 동에 걸친 상권 중 이 동의 비율이 가장 큰 상권 하나를 임대료 기준으로 쓴다
-    const area = areas.length ? areas.slice().sort((a, b) => (b.share[short] || 0) - (a.share[short] || 0))[0] : null;
-    return { node: d, name: short, stores, areas, area, lat, lng,
-      pop: bySub("PopulationObservation")[0] || null, biz: bySub("BusinessCountObservation")[0] || null,
-      flow: bySub("FootTrafficObservation")[0] || null, sales: bySub("SalesObservation"), svc: bySub("StoreCountObservation") };
-  }
-
-  function build(g, geo) {
-    TP = "t" + String((g.meta || {}).team || "team-XX").replace("team-", "");
-    index(g); SHAPES = geo.shapes || {};
-    for (const n of g.nodes) if (n.props?.subtype === "TradeArea") AREAS.set(n.id, readArea(n));
-    DONGS = g.nodes.filter((n) => n.props?.subtype === "AdminDong").map(readDong).sort((a, b) => a.name.localeCompare(b.name, "ko"));
-    STATIONS = g.nodes.filter((n) => n.props?.subtype === "SubwayStation");
-    const m = g.meta || {};
-    $("kgtag").innerHTML = `지식그래프 ${esc(m.team)} · 트리플 <b>${(m.triples || 0).toLocaleString()}</b> · 노드 <b>${g.nodes.length.toLocaleString()}</b> · 선 <b>${g.edges.length.toLocaleString()}</b>`;
-  }
+  const ptsOf = (D) => { const p = GUPTS.get(D.sgg); return p && p.done ? ((p.done[D.id] || {})[state.type] || []) : null; };
 
   // ───────── 2. 조건에 맞춰 행정동마다 지표 계산 ─────────
   function rowFor(D) {
-    const F = FOCUS[state.type];
-    const comp = D.stores.filter((s) => { const c = catOf(s.id); return c && F.semas(c.id); });
-    const salesNode = D.sales.find((o) => catOf(o.id)?.id === F.svc) || null;
-    const svcNode = D.svc.find((o) => catOf(o.id)?.id === F.svc) || null;
+    const T = D.types[state.type], comp = T.comp;   // comp = 이 행정동 ← locatedIn 점포 중 업종 분류가 맞는 것의 수 (요약 단계에서 셈)
+    const salesNode = T.sales, svcNode = T.svc;
     const sales = salesNode ? salesNode.props[T_("salesAmount")] ?? null : null;
     const svcStores = svcNode ? svcNode.props[T_("storeCount")] ?? null : null;
     const perStore = sales != null && svcStores ? sales / svcStores : null;
     const flow = D.flow ? D.flow.props[T_("footTraffic")] ?? null : null;
-    const flowPerComp = flow != null && comp.length ? flow / comp.length : null;
+    const flowPerComp = flow != null && comp ? flow / comp : null;
     const A = D.area;
     const floorNode = A ? A.floor[state.floor] || null : null;
     const area = (state.amin + state.amax) / 2;
@@ -370,6 +362,7 @@ tr:last-child td { border-bottom: 0; }
     const v = f(r); return v == null ? null : vals.indexOf(v) + 1;
   };
   function evaluate() {
+    DONGS = state.region === "all" ? ALL : ALL.filter((d) => d.sgg === state.region);
     const rows = DONGS.map(rowFor);
     const dem = pctRank(rows, (r) => r.perStore, false);       // 수요: 업종 한 곳당 추정매출 (14번 ÷ 11번)
     const com = pctRank(rows, (r) => r.flowPerComp, false);    // 경쟁: 동종 점포 1곳당 길단위인구 (15번 ÷ 7번), 클수록 덜 붐빔
@@ -383,15 +376,16 @@ tr:last-child td { border-bottom: 0; }
     const ok = rows.filter((r) => r.score != null && (r.monthly != null ? r.monthly <= state.rentcap : state.norent)).sort((a, b) => b.score - a.score);
     state.ranked = ok.slice(0, 3);
     state.counts = { all: rows.length, rent: rows.filter((r) => r.monthly != null).length, over: rows.filter((r) => r.monthly != null && r.monthly > state.rentcap).length };
-    if (!state.ranked.some((r) => r.D.name === state.selected)) state.selected = state.ranked[0]?.D.name ?? null;
+    if (!state.ranked.some((r) => r.D.id === state.selected)) state.selected = state.ranked[0]?.D.id ?? null;
   }
 
   function reasons(r) {
     const rows = state.rows, out = [], t = state.type;
     const rd = rankOf(rows, (x) => x.perStore, r);
-    if (rd != null) out.push([rd <= 5 ? "" : "warn", `${t} 한 곳당 추정매출 ${man(r.perStore)} · 마포구 16동 중 ${rd}위`]);
+    const n = rows.length;   // 상위 약 1/3 이면 장점, 아니면 주의 (마포구 16동 기준 5위·6위와 같은 비율)
+    if (rd != null) out.push([rd <= Math.ceil(n * 5 / 16) ? "" : "warn", `${t} 한 곳당 추정매출 ${man(r.perStore)} · ${regionLabel()} ${n}동 중 ${rd}위`]);
     const rc = rankOf(rows, (x) => x.flowPerComp, r);
-    if (rc != null) out.push([rc <= 6 ? "" : "warn", `동종 점포 1곳당 길단위인구 ${fmt(r.flowPerComp)}명 · ${rc}위 (점포 ${r.comp.length}곳)`]);
+    if (rc != null) out.push([rc <= Math.ceil(n * 6 / 16) ? "" : "warn", `동종 점포 1곳당 길단위인구 ${fmt(r.flowPerComp)}명 · ${rc}위 (점포 ${r.comp}곳)`]);
     if (r.monthly != null) out.push(["", `예상 월 임대료 ${fmt(r.monthly)}만원 (상한 ${fmt(state.rentcap)}만원 이내)`]);
     else out.push(["warn", "임대료 확인 필요: 부동산원 조사 상권과 겹치지 않는 동"]);
     if (r.D.area) {
@@ -409,7 +403,7 @@ tr:last-child td { border-bottom: 0; }
     const step = (node, text, via) => list.push({ node, text, via });
     if (r.salesNode) step(r.salesNode, `추정매출 ${man(r.sales)}`, `—observedAt→ ${D.name}, —hasCategory→ ${FOCUS[state.type].svcName}`);
     if (r.svcNode) step(r.svcNode, `점포 수 ${fmt(r.svcStores)}곳 (서울시 기준)`, `—observedAt→ ${D.name}`);
-    step(D.node, `동종 점포 ${r.comp.length}곳 (소진공 기준)`, `← locatedIn 점포 노드 ${r.comp.length}개 (—hasCategory→ ${state.type} 분류)`);
+    step(D.node, `동종 점포 ${r.comp}곳 (소진공 기준)`, `← locatedIn 점포 노드 ${r.comp}개 (—hasCategory→ ${state.type} 분류)`);
     if (D.flow) step(D.flow, `길단위인구 ${fmt(r.flow)}명`, `—observedAt→ ${D.name}`);
     if (r.floorNode) step(r.floorNode, `${state.floor} 임대료 ${fmt(r.floorNode.props["schema:value"], 1)}천원/㎡`, `—observedAt→ 상권 ${D.area.node.label} —locatedIn→ ${D.name}`);
     if (D.pop) step(D.pop, `주민등록 인구 ${fmt(D.pop.props[T_("totalPopulation")])}명`, `—observedAt→ ${D.name}`);
@@ -426,29 +420,29 @@ tr:last-child td { border-bottom: 0; }
     const c = state.counts;
     el.innerHTML = state.ranked.map((r, k) => {
       const ev = evidence(r);
-      return `<article class="card${r.D.name === state.selected ? " sel" : ""}" data-dong="${esc(r.D.name)}" tabindex="0">
+      return `<article class="card${r.D.id === state.selected ? " sel" : ""}" data-dong="${esc(r.D.id)}" tabindex="0">
         <div class="card-head">
           <span class="badge" style="background:${CAND[k]}">${L[k]}</span>
-          <div><b>${esc(r.D.name)}</b><div class="sub">${r.D.area ? "임대료 기준 상권 " + esc(r.D.area.node.label) : "조사 상권 없음"} · ${esc(state.type)}</div></div>
+          <div><b>${esc(r.D.name)}</b><div class="sub">${esc(r.D.gu)} · ${r.D.area ? "임대료 기준 상권 " + esc(r.D.area.node.label) : "조사 상권 없음"} · ${esc(state.type)}</div></div>
           <div class="score">종합 점수<strong>${fmt(r.score)}</strong></div>
         </div>
         <div class="kv">
           <div><span>수요 · 한 곳당 매출</span><strong>${show(man(r.perStore))}</strong></div>
-          <div><span>경쟁 · 동종 점포</span><strong>${r.comp.length}곳</strong></div>
+          <div><span>경쟁 · 동종 점포</span><strong>${r.comp}곳</strong></div>
           <div><span>비용 · 월 임대료</span><strong>${show(r.monthly == null ? null : fmt(r.monthly) + "만원")}</strong></div>
         </div>
         <ul class="reasons">${reasons(r).map(([cls, t]) => `<li class="${cls}">${esc(t)}</li>`).join("")}</ul>
         <details class="kg"><summary>지식그래프 근거 ${ev.length}개</summary><ol>${ev.map((x) =>
-          `<li>${esc(x.text)} <span class="hint">· ${esc(dsText(x.node))}</span><br><code>${esc(x.node.id)}</code> <span class="hint">${esc(x.via)}</span> <button type="button" class="linkbtn" data-focus="${esc(x.node.id)}">그래프에서 보기</button></li>`).join("")}</ol></details>
-        <div class="card-foot"><button type="button" class="ghost" data-save="${esc(r.D.name)}">보관함에 저장</button></div>
+          `<li>${esc(x.text)} <span class="hint">· ${esc(dsText(x.node))}</span><br><code>${esc(x.node.id)}</code> <span class="hint">${esc(x.via)}</span> <button type="button" class="linkbtn" data-focus="${esc(x.node.id)}" data-sgg="${esc(r.D.sgg)}">그래프에서 보기</button></li>`).join("")}</ol></details>
+        <div class="card-foot"><button type="button" class="ghost" data-save="${esc(r.D.id)}">보관함에 저장</button></div>
       </article>`;
-    }).join("") + `<p class="hint">점수 = 마포구 16동 안에서 수요·경쟁·비용 순위를 0~100으로 바꿔 평균 (두 가지 이상 있는 동만). 임대료 있는 동 ${c.rent}곳 중 상한 초과 ${c.over}곳 제외.</p>`;
+    }).join("") + `<p class="hint">점수 = ${esc(regionLabel())} ${c.all}동 안에서 수요·경쟁·비용 순위를 0~100으로 바꿔 평균 (두 가지 이상 있는 동만). 임대료 있는 동 ${c.rent}곳 중 상한 초과 ${c.over}곳 제외${state.norent ? "" : `, 임대료 없는 동 ${c.all - c.rent}곳은 후보에서 뺌`}.</p>`;
     el.querySelectorAll(".card").forEach((card) => {
       const pick = () => { state.selected = card.dataset.dong; renderCards(); renderGroups(); drawMap(true); };
       card.addEventListener("click", (e) => { if (e.target.closest("button, summary, details")) return; pick(); });
       card.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === card) pick(); });
     });
-    el.querySelectorAll("[data-focus]").forEach((b) => b.addEventListener("click", () => openGraph(b.dataset.focus)));
+    el.querySelectorAll("[data-focus]").forEach((b) => b.addEventListener("click", () => openGraph(b.dataset.focus, b.dataset.sgg)));
     el.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => saveItem(b.dataset.save, b)));
   }
 
@@ -456,7 +450,7 @@ tr:last-child td { border-bottom: 0; }
   function renderGroups() {
     const R = state.ranked;
     if (!R.length) { $("groups").innerHTML = ""; return; }
-    const head = `<tr><th></th>${R.map((r, k) => `<th style="color:${CAND[k]}">${L[k]} ${esc(r.D.name)}</th>`).join("")}</tr>`;
+    const head = `<tr><th></th>${R.map((r, k) => `<th style="color:${CAND[k]}">${L[k]} ${esc(r.D.name)}<br><small>${esc(r.D.gu)}</small></th>`).join("")}</tr>`;
     const line = (label, f, nodeF, how) => `<tr><td><span${srcAttr(nodeF(R[0]), how)}>${label}</span></td>${R.map((r) => `<td>${show(f(r))}</td>`).join("")}</tr>`;
     const P = (r, k) => r.D.flow ? r.D.flow.props[k] : null;
     const demand = [
@@ -468,7 +462,7 @@ tr:last-child td { border-bottom: 0; }
       line("한 곳당 추정매출", (r) => man(r.perStore), (r) => r.salesNode, "14번 매출 ÷ 11번 점포 수 (둘 다 서울시 같은 업종 코드)"),
     ].join("");
     const compete = [
-      line("동종 점포 (소진공)", (r) => r.comp.length + "곳", (r) => r.D.node, "이 행정동 ← locatedIn 점포 중 업종 분류가 맞는 것"),
+      line("동종 점포 (소진공)", (r) => r.comp + "곳", (r) => r.D.node, "이 행정동 ← locatedIn 점포 중 업종 분류가 맞는 것"),
       line("점포 수 (서울시)", (r) => r.svcStores == null ? null : fmt(r.svcStores) + "곳", (r) => r.svcNode),
       line("개업률 / 폐업률", (r) => r.openRate == null ? null : `${r.openRate}% / ${r.closeRate}%`, (r) => r.svcNode),
       line("동종 점포 1곳당 길단위인구", (r) => r.flowPerComp == null ? null : fmt(r.flowPerComp) + "명", (r) => r.D.flow, "15번 길단위인구 ÷ 7번 동종 점포 수"),
@@ -481,7 +475,7 @@ tr:last-child td { border-bottom: 0; }
       line("공실률", (r) => r.vacancy == null ? null : fmt(r.vacancy, 1) + "%", (r) => r.D.area?.vacancy),
       line("보증금 월세 환산", (r) => r.convPct == null ? null : fmt(state.deposit * r.convPct / 100 / 12) + "만원/월", (r) => r.D.area?.conv, "보증금 × 전환율 ÷ 12 (참고값)"),
     ].join("");
-    const sel = R.find((r) => r.D.name === state.selected) || R[0];
+    const sel = R.find((r) => r.D.id === state.selected) || R[0];
     const init = state.deposit + state.interior;
     const pctI = state.budget ? init / state.budget : 0;
     const pctM = sel.monthly != null && state.rentcap ? sel.monthly / state.rentcap : null;
@@ -491,7 +485,7 @@ tr:last-child td { border-bottom: 0; }
       g("🏪", "경쟁 현황", "동종 점포 수와 개업·폐업 (7·11번)", compete) +
       g("💰", "예산 검토", "상권 임대료·공실률·전환율 (1~4번)", cost +
         "") +
-      `<div class="group"><div class="group-head"><span class="ico">🧾</span><div><h3>내 예산 (${esc(sel.D.name)})</h3><p>보증금·인테리어는 입력값, 월 임대료는 위 계산</p></div></div>
+      `<div class="group"><div class="group-head"><span class="ico">🧾</span><div><h3>내 예산 (${esc(sel.D.gu + " " + sel.D.name)})</h3><p>보증금·인테리어는 입력값, 월 임대료는 위 계산</p></div></div>
         <div class="totals">
           <div class="total"><span>초기 비용 (보증금+인테리어)</span><strong>${fmt(init)}만원</strong><div class="bar${pctI > 1 ? " over" : ""}"><i style="width:${Math.min(100, pctI * 100)}%"></i></div><span>총예산의 ${fmt(pctI * 100)}%</span></div>
           <div class="total"><span>예상 월 임대료</span><strong>${show(sel.monthly == null ? null : fmt(sel.monthly) + "만원")}</strong>${pctM == null ? "" : `<div class="bar${pctM > 1 ? " over" : ""}"><i style="width:${Math.min(100, pctM * 100)}%"></i></div><span>상한의 ${fmt(pctM * 100)}%</span>`}</div>
@@ -514,7 +508,7 @@ tr:last-child td { border-bottom: 0; }
     s.onload = () => window.kakao.maps.load(() => {
       try {
         const k = window.kakao.maps;
-        map = new k.Map($("map"), { center: new k.LatLng(37.5560, 126.9180), level: 6 });
+        map = new k.Map($("map"), { center: new k.LatLng(37.5600, 126.9900), level: 8 });
         map.addControl(new k.ZoomControl(), k.ControlPosition.RIGHT);
         mapMessage("");
         drawMap(true);
@@ -534,31 +528,45 @@ tr:last-child td { border-bottom: 0; }
     if (!map) return;
     const k = window.kakao.maps;
     layers.forEach((o) => o.setMap(null)); layers = [];
-    const sel = state.ranked.find((r) => r.D.name === state.selected);
+    const sel = state.ranked.find((r) => r.D.id === state.selected);
     const candAreas = new Set(state.ranked.map((r) => r.D.area?.node.id).filter(Boolean));
-    // 상권 경계 (지식그래프 gsp:asWKT)
+    // 상권 경계 (지식그래프 gsp:asWKT): 고른 지역의 행정동에 걸친 상권만 (서울 전체면 72곳 모두)
+    const shown = new Set(DONGS.flatMap((d) => d.areas.map((a) => a.node.id)));
+    const stations = new Map();
     for (const [id, ring] of Object.entries(SHAPES)) {
+      if (!shown.has(id)) continue;
       const on = candAreas.has(id), isSel = sel && sel.D.area && sel.D.area.node.id === id;
       const poly = new k.Polygon({ path: ring.map(([x, y]) => new k.LatLng(y, x)), strokeWeight: isSel ? 3 : 2, strokeColor: on ? "#129a96" : "#7d8b88",
         strokeOpacity: on ? 0.95 : 0.6, strokeStyle: "shortdash", fillColor: on ? "#129a96" : "#9aa8a4", fillOpacity: isSel ? 0.28 : on ? 0.16 : 0.06 });
       poly.setMap(map); layers.push(poly);
       const a = AREAS.get(id);
-      if (a) overlay(a.node.lat, a.node.lng, `<div class="area-label">${esc(a.node.label)}</div>`, 2);
+      if (a) { overlay(a.node.lat, a.node.lng, `<div class="area-label">${esc(a.node.label)}</div>`, 2); a.stations.forEach((x) => x.st && stations.set(x.st.id, x.st)); }
     }
-    // 지하철역 (16번, 상권 500m 이내만 그래프에 있음)
-    for (const s of STATIONS) overlay(s.lat, s.lng, `<div class="station" title="${esc(s.label)}"><i>🚇</i>${esc(s.label.replace(/ \(.*\)$/, ""))}</div>`, 3);
-    // 경쟁 업소 (7번 점포 중 같은 업종): 선택한 후보 동만, 또는 마포구 전체
-    const pts = state.allcomp ? state.rows.flatMap((r) => r.comp) : sel ? sel.comp : [];
+    // 지하철역 (16번): 보이는 상권 경계 500m 이내 역 (그래프의 nearby 선)
+    for (const s of stations.values()) overlay(s.lat, s.lng, `<div class="station" title="${esc(s.label)}"><i>🚇</i>${esc(s.label.replace(/ \(.*\)$/, ""))}</div>`, 3);
+    // 경쟁 업소 (7번 점포 중 같은 업종): 선택한 후보 동만, 또는 그 동이 있는 구 전체. 점포 좌표는 그 구 graph.json 에서 읽음
+    const gu = sel ? sel.D.sgg : state.region !== "all" ? state.region : null;
+    let pts = [], note = "";
+    if (gu) {
+      const p = GUPTS.get(gu);
+      if (p && p.done) {
+        pts = state.allcomp ? Object.values(p.done).flatMap((x) => x[state.type] || []) : sel ? ptsOf(sel.D) : [];
+        note = `${state.type} 경쟁 업소 ${pts.length.toLocaleString()}곳 표시 (${state.allcomp ? guName(gu) + " 전체" : sel.D.name})`;
+      } else {
+        note = `${guName(gu)} 지식그래프에서 경쟁 업소를 읽는 중…`;
+        loadGu(gu).then(() => drawMap(fit)).catch((err) => { $("mapnote").textContent = "경쟁 업소를 못 읽었어요: " + err.message; });
+      }
+    }
     for (const s of pts) overlay(s.lat, s.lng, `<div class="dot" title="${esc(s.label)}"></div>`, 4);
     // 후보 핀 (행정동 경계가 그래프에 없어서, 그 동 점포 좌표의 평균 위치에 꽂음)
     state.ranked.forEach((r, i) => overlay(r.D.lat, r.D.lng,
       `<div class="pin"><div class="head" style="background:${CANDHEX[i]}"><b>${L[i]}</b></div><div class="tag" style="background:${CANDHEX[i]}">${L[i]} ${esc(r.D.name)}</div></div>`, 10,
-      () => { state.selected = r.D.name; renderCards(); renderGroups(); drawMap(false); }));
-    $("mapnote").textContent = `${state.type} 경쟁 업소 ${pts.length.toLocaleString()}곳 표시 · 후보 핀은 그 동 점포 좌표의 평균 위치 (행정동 경계는 아직 그래프에 없음)`;
+      () => { state.selected = r.D.id; renderCards(); renderGroups(); drawMap(false); }));
+    $("mapnote").textContent = `${note} · 후보 핀은 그 동 점포 좌표의 평균 위치 (행정동 경계는 아직 그래프에 없음)`;
     if (fit && state.ranked.length) {
       const b = new k.LatLngBounds();
       state.ranked.forEach((r) => b.extend(new k.LatLng(r.D.lat, r.D.lng)));
-      if (sel) for (const s of sel.comp) b.extend(new k.LatLng(s.lat, s.lng));
+      if (sel && !state.allcomp) for (const s of pts) b.extend(new k.LatLng(s.lat, s.lng));
       map.setBounds(b, 40, 40, 40, 40);
     }
   }
@@ -567,20 +575,21 @@ tr:last-child td { border-bottom: 0; }
   function renderExplore() {
     $("ex-type").textContent = state.type;
     const rows = state.rows.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-    $("dtable").innerHTML = `<thead><tr><th>행정동</th><th>점수</th><th>주민 인구</th><th>길단위인구</th><th>동종 점포(7번)</th><th>점포(11번)</th><th>개업/폐업률</th><th>추정매출</th><th>한 곳당 매출</th><th>기준 상권</th><th>${esc(state.floor)} 임대료</th><th>공실률</th></tr></thead><tbody>` +
-      rows.map((r) => `<tr data-dong="${esc(r.D.name)}"><td>${esc(r.D.name)}</td><td>${show(fmt(r.score))}</td><td>${show(r.D.pop ? fmt(r.D.pop.props[T_("totalPopulation")]) : null)}</td><td>${show(r.flow == null ? null : fmt(r.flow / 1e4) + "만")}</td><td>${r.comp.length}</td><td>${show(fmt(r.svcStores))}</td><td>${r.openRate == null ? na : r.openRate + "% / " + r.closeRate + "%"}</td><td>${show(r.sales == null ? null : fmt(r.sales / 1e8, 1) + "억")}</td><td>${show(man(r.perStore))}</td><td>${r.D.area ? esc(r.D.area.node.label) : na}</td><td>${show(r.floorNode ? fmt(r.floorNode.props["schema:value"], 1) : null)}</td><td>${show(r.vacancy == null ? null : fmt(r.vacancy, 1) + "%")}</td></tr>`).join("") + "</tbody>";
+    $("ex-region").textContent = `${regionLabel()} · 행정동 ${rows.length}곳`;
+    $("dtable").innerHTML = `<thead><tr><th>행정동</th><th>구</th><th>점수</th><th>주민 인구</th><th>길단위인구</th><th>동종 점포(7번)</th><th>점포(11번)</th><th>개업/폐업률</th><th>추정매출</th><th>한 곳당 매출</th><th>기준 상권</th><th>${esc(state.floor)} 임대료</th><th>공실률</th></tr></thead><tbody>` +
+      rows.map((r) => `<tr data-dong="${esc(r.D.id)}"><td>${esc(r.D.name)}</td><td>${esc(r.D.gu)}</td><td>${show(fmt(r.score))}</td><td>${show(r.D.pop ? fmt(r.D.pop.props[T_("totalPopulation")]) : null)}</td><td>${show(r.flow == null ? null : fmt(r.flow / 1e4) + "만")}</td><td>${r.comp}</td><td>${show(fmt(r.svcStores))}</td><td>${r.openRate == null ? na : r.openRate + "% / " + r.closeRate + "%"}</td><td>${show(r.sales == null ? null : fmt(r.sales / 1e8, 1) + "억")}</td><td>${show(man(r.perStore))}</td><td>${r.D.area ? esc(r.D.area.node.label) : na}</td><td>${show(r.floorNode ? fmt(r.floorNode.props["schema:value"], 1) : null)}</td><td>${show(r.vacancy == null ? null : fmt(r.vacancy, 1) + "%")}</td></tr>`).join("") + "</tbody>";
     $("dtable").querySelectorAll("tbody tr").forEach((tr) => tr.addEventListener("click", () => {
-      const r = state.rows.find((x) => x.D.name === tr.dataset.dong);
+      const r = findDong(tr.dataset.dong);
       if (!state.ranked.includes(r)) { state.ranked = [r, ...state.ranked.filter((x) => x !== r)].slice(0, 3); }
-      state.selected = r.D.name; switchView("analysis"); renderCards(); renderGroups(); drawMap(true);
+      state.selected = r.D.id; switchView("analysis"); renderCards(); renderGroups(); drawMap(true);
     }));
   }
   const SKEY = "shop-kg-saved";
   function getSaved() { try { return JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch { return []; } }
-  function saveItem(dong, btn) {
-    const r = state.rows.find((x) => x.D.name === dong);
-    const item = { dong, type: state.type, floor: state.floor, score: r.score, monthly: r.monthly, perStore: r.perStore, at: new Date().toISOString().slice(0, 10) };
-    const list = getSaved().filter((x) => !(x.dong === dong && x.type === state.type)); list.unshift(item);
+  function saveItem(id, btn) {
+    const r = findDong(id), dong = r.D.gu + " " + r.D.name;
+    const item = { id, dong, type: state.type, floor: state.floor, score: r.score, monthly: r.monthly, perStore: r.perStore, at: new Date().toISOString().slice(0, 10) };
+    const list = getSaved().filter((x) => !((x.id || x.dong) === id && x.type === state.type)); list.unshift(item);
     try { localStorage.setItem(SKEY, JSON.stringify(list.slice(0, 20))); btn.textContent = "저장됨"; btn.setAttribute("aria-pressed", "true"); }
     catch { btn.textContent = "이 브라우저는 저장을 막아요"; }
     renderSaved();
@@ -590,19 +599,21 @@ tr:last-child td { border-bottom: 0; }
     $("saved").innerHTML = list.length ? list.map((x) => `<div class="saved-item"><b>${esc(x.dong)}</b><span>${esc(x.type)} · ${esc(x.floor)}</span><span>점수 ${show(fmt(x.score))}</span><span>월 임대료 ${show(x.monthly == null ? null : fmt(x.monthly) + "만원")}</span><span>한 곳당 매출 ${show(man(x.perStore))}</span><span class="hint">${esc(x.at)}</span></div>`).join("")
       : `<p class="hint">아직 저장한 후보가 없어요. 후보 카드의 "보관함에 저장"을 눌러 보세요.</p>`;
   }
-  function openGraph(id) {
-    const f = $("kgframe"), hash = "focus=" + encodeURIComponent(id);
-    if (!f.getAttribute("src")) f.setAttribute("src", "index.html#" + hash);
-    else f.contentWindow.location.hash = hash;
+  // 그래프 탭: 구 그래프 하나를 연다 (index.html?g=seoul/구코드.json). 근거 노드를 누르면 그 노드 id 로 펼침
+  const graphGu = () => state.region !== "all" ? state.region : (state.rows.find((r) => r.D.id === state.selected)?.D.sgg || "11440");
+  function openGraph(id, sgg) {
+    const f = $("kgframe"), src = `index.html?g=seoul/${sgg || graphGu()}.json`, hash = id ? "#focus=" + encodeURIComponent(id) : "";
+    if (f.dataset.src !== src) { f.dataset.src = src; f.setAttribute("src", src + hash); }
+    else if (id) f.contentWindow.location.hash = hash.slice(1);
     switchView("graph");
   }
   function switchView(v) {
     document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
     document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + v));
-    if (v === "graph" && !$("kgframe").getAttribute("src")) $("kgframe").setAttribute("src", "index.html");
+    if (v === "graph") { $("graph-gu").textContent = guName($("kgframe").dataset.src?.match(/\d{5}/)?.[0]); }
     if (v === "analysis" && map) setTimeout(() => { map.relayout(); drawMap(false); }, 0);
   }
-  document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+  document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => b.dataset.view === "graph" ? openGraph(null) : switchView(b.dataset.view)));
 
   // ───────── 6. 조건 입력 ─────────
   function readForm() {
@@ -611,7 +622,7 @@ tr:last-child td { border-bottom: 0; }
     for (const [k, x] of Object.entries(v)) if (!isFinite(x) || x < 0 || $(k).value === "") return "숫자를 0 이상으로 넣어 주세요.";
     if (v.amin <= 0 || v.amax < v.amin) return "면적은 최소가 0보다 크고 최대보다 작아야 해요.";
     if (v.deposit + v.interior > v.budget) return `보증금+인테리어(${fmt(v.deposit + v.interior)}만원)가 총예산보다 커요.`;
-    Object.assign(state, v, { type: $("btype").value, floor: $("floor").value, norent: $("norent").checked });
+    Object.assign(state, v, { type: $("btype").value, floor: $("floor").value, norent: $("norent").checked, region: $("region").value });
     return "";
   }
   function run(fit = true) {
@@ -620,22 +631,22 @@ tr:last-child td { border-bottom: 0; }
     evaluate(); renderCards(); renderGroups(); renderExplore(); drawMap(fit);
   }
   $("cond").addEventListener("submit", (e) => { e.preventDefault(); run(true); });
-  ["btype", "floor", "norent"].forEach((id) => $(id).addEventListener("change", () => run(true)));
+  ["region", "btype", "floor", "norent"].forEach((id) => $(id).addEventListener("change", () => run(true)));
   $("allcomp").addEventListener("change", () => { state.allcomp = $("allcomp").checked; drawMap(false); });
 
   // ───────── 시작 ─────────
-  Promise.all([fetch("graph.json"), fetch("kg_geometry.json")])
-    .then(([a, b]) => { if (!a.ok || !b.ok) throw new Error(`graph.json ${a.status}, kg_geometry.json ${b.status}`); return Promise.all([a.json(), b.json()]); })
-    .then(([g, geo]) => {
-      build(g, geo);
-      $("sources").innerHTML = `<div><b>데이터</b>: 지식그래프 <code>graph.json</code> (마포구 1~16번 데이터셋 → RDF/XML → 트리플 → graph.json). 상권 경계는 같은 그래프에서 SPARQL로 뽑은 <code>kg_geometry.json</code>.</div>
+  Promise.all([fetch("seoul/dongs.json"), fetch("seoul/geometry.json")])
+    .then(([a, b]) => { if (!a.ok || !b.ok) throw new Error(`seoul/dongs.json ${a.status}, seoul/geometry.json ${b.status}`); return Promise.all([a.json(), b.json()]); })
+    .then(([sum, geo]) => {
+      build(sum, geo);
+      $("sources").innerHTML = `<div><b>데이터</b>: 서울 25개 구 지식그래프 <code>seoul/구코드.json</code> (구마다 1~16번 데이터셋 → RDF/XML → 트리플 → graph.json). 순위는 25개 그래프에서 행정동 노드의 관측값·점포·상권을 따라가 모은 <code>seoul/dongs.json</code>으로 매기고, 점포 점은 후보 동이 있는 구 그래프에서 읽어요. 상권 경계는 같은 그래프에서 SPARQL로 뽑은 <code>seoul/geometry.json</code>.</div>
         <div>담당: 1~6번 최해성 · 7~11번 백승환 · 12~16번 조준영. 시점: 임대료·점포·매출·길단위인구 2026-Q2, 주민 인구 2026-09, 사업체 2024. 매출은 서울시 추정치예요.</div>`;
       renderSaved();
       run(false);
       loadKakao();
     })
     .catch((err) => {
-      $("cards").innerHTML = `<p class="excluded">지식그래프를 못 읽었어요 (${esc(err.message)}). <code>web</code> 폴더에서 <code>python -m http.server 8770</code>을 실행하고 <code>http://localhost:8770/shop.html</code>로 열어 주세요.</p>`;
+      $("cards").innerHTML = `<p class="excluded">지식그래프 요약을 못 읽었어요 (${esc(err.message)}). <code>web</code> 폴더에서 <code>python -m http.server 8770</code>을 실행하고 <code>http://localhost:8770/shop.html</code>로 열어 주세요.</p>`;
       $("kgtag").textContent = "지식그래프 못 읽음";
     });
 })();

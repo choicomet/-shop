@@ -185,6 +185,14 @@ function start(data) {
   adj = new Map(RAW.nodes.map(n => [n.id, []]));
   for (const e of ok) { adj.get(e.source).push([e, e.target, "out"]); adj.get(e.target).push([e, e.source, "in"]); }
   const m = RAW.meta || {};
+  // 구 이름은 그래프의 시군구 노드에서 읽는다 (서울판 seoul/{구코드}.json 을 열면 그 구 이름으로 바뀜)
+  const gu = (RAW.nodes.find(n => n.props?.subtype === "Sigungu") || {}).label;
+  if (gu) {
+    document.title = `${gu} 상권 지식그래프`;
+    document.querySelector("h1").textContent = `${gu} 상권 지식그래프`;
+    document.querySelector('#dong option[value=""]').textContent = `${gu} 전체`;
+    document.getElementById("svg").setAttribute("aria-label", `${gu} 지식그래프 노드와 선`);
+  }
   document.getElementById("meta").innerHTML = `<b>${esc(m.team)}</b> · 트랙 ${esc(m.track)} · 트리플 <b>${(m.triples || 0).toLocaleString()}</b> · 노드 <b>${RAW.nodes.length.toLocaleString()}</b> · 선 <b>${ok.length.toLocaleString()}</b> · 생성 ${esc(m.generated_at)}`;
   buildControls();
   render();
@@ -411,8 +419,13 @@ function showDetail(n) {
 
 window.addEventListener("resize", () => render());
 if (window.EMBEDDED_GRAPH) start(window.EMBEDDED_GRAPH);
-else fetch("graph.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start)
-  .catch(err => { document.getElementById("meta").textContent = "graph.json을 못 읽었어요 (" + err.message + "). 같은 폴더에서 python -m http.server 로 열거나 standalone 파일을 쓰세요."; });
+else {
+  // ?g=seoul/11680.json 처럼 주면 그 구 그래프를 연다 (#shop 지도 화면의 서울판). 없으면 마포구 graph.json
+  const g = new URLSearchParams(location.search).get("g");
+  const src = g && /^seoul\/\d{5}\.json$/.test(g) ? g : "graph.json";
+  fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start)
+  .catch(err => { document.getElementById("meta").textContent = "" + src + "을 못 읽었어요 (" + err.message + "). 같은 폴더에서 python -m http.server 로 열거나 standalone 파일을 쓰세요."; });
+}
 </script>
 
 </body>
