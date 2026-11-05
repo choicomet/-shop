@@ -11,7 +11,7 @@
 
 | 보고 싶은 것 | 여는 방법 |
 |---|---|
-| **#shop 지도 화면** (제안서 예상 구현안 모양, 데이터는 지식그래프) | `web/kakao_key.example.js`를 `kakao_key.js`로 복사해 키 입력 → `web` 폴더에서 `python -m http.server 8000` → `http://localhost:8000/shop.html` |
+| **#shop 지도 화면** (제안서 예상 구현안 모양, 데이터는 지식그래프) | `web/kakao_key.example.js`를 `kakao_key.js`로 복사해 키 입력 → `web` 폴더에서 `python -m http.server 8770` → `http://localhost:8770/shop.html` (카카오에 등록된 주소라 8770, `127.0.0.1` 말고 `localhost`) |
 | 그래프 화면 | `web/prototype_standalone.html` 더블클릭 (인터넷 연결 필요: d3·글꼴을 CDN에서 받음) |
 | 교재 15장 방식 화면 | `web` 폴더에서 cmd로 `python -m http.server 8000` → 브라우저에서 `http://localhost:8000` |
 | 5장 RDF/XML | `rdfxml/*.rdf` (데이터셋별 파일, 맨 위 주석에 담당자) |

@@ -508,7 +508,7 @@ tr:last-child td { border-bottom: 0; }
       mapMessage(`카카오 지도 키가 없어요.<br><code>web/kakao_key.js</code> 파일을 만들고 아래 한 줄을 넣어 주세요.<br><code>window.KAKAO_JS_KEY = "노트북 .env의 KAKAO_JS_KEY 값";</code><br><br>지도만 빠지고 후보 비교와 표는 그대로 동작해요.`);
       return;
     }
-    if (location.protocol === "file:") mapMessage(`파일을 더블클릭해서 열면 카카오가 지도를 막아요.<br><code>web</code> 폴더에서 <code>python -m http.server 8000</code> 실행 후 <code>http://localhost:8000/shop.html</code>로 열어 주세요.`);
+    if (location.protocol === "file:") mapMessage(`파일을 더블클릭해서 열면 카카오가 지도를 막아요.<br><code>web</code> 폴더에서 <code>python -m http.server 8770</code> 실행 후 <code>http://localhost:8770/shop.html</code>로 열어 주세요 (카카오에 등록된 주소).`);
     const s = document.createElement("script");
     s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
     s.onload = () => window.kakao.maps.load(() => {
@@ -520,7 +520,7 @@ tr:last-child td { border-bottom: 0; }
         drawMap(true);
       } catch (err) { mapMessage("카카오 지도를 그리지 못했어요: " + esc(err.message)); }
     });
-    s.onerror = () => mapMessage(`카카오 지도 스크립트를 못 받았어요. 인터넷 연결과, Kakao Developers의 #shop 앱 → 플랫폼(Web)에 <code>${esc(location.origin)}</code>이 등록돼 있는지 확인해 주세요.`);
+    s.onerror = () => mapMessage(`카카오 지도 스크립트를 못 받았어요. 지금 주소 <code>${esc(location.origin)}</code>가 카카오 #shop 앱에 등록돼 있지 않을 수 있어요. 등록된 주소는 <code>http://localhost:8770</code>이에요 (<code>127.0.0.1</code>은 안 됨).`);
     document.head.appendChild(s);
   }
   function overlay(lat, lng, html, z, onClick) {
@@ -635,7 +635,7 @@ tr:last-child td { border-bottom: 0; }
       loadKakao();
     })
     .catch((err) => {
-      $("cards").innerHTML = `<p class="excluded">지식그래프를 못 읽었어요 (${esc(err.message)}). <code>web</code> 폴더에서 <code>python -m http.server 8000</code>을 실행하고 <code>http://localhost:8000/shop.html</code>로 열어 주세요.</p>`;
+      $("cards").innerHTML = `<p class="excluded">지식그래프를 못 읽었어요 (${esc(err.message)}). <code>web</code> 폴더에서 <code>python -m http.server 8770</code>을 실행하고 <code>http://localhost:8770/shop.html</code>로 열어 주세요.</p>`;
       $("kgtag").textContent = "지식그래프 못 읽음";
     });
 })();
