@@ -540,9 +540,12 @@ tr:last-child td { border-bottom: 0; }
         strokeOpacity: on ? 0.95 : 0.6, strokeStyle: "shortdash", fillColor: on ? "#129a96" : "#9aa8a4", fillOpacity: isSel ? 0.28 : on ? 0.16 : 0.06 });
       poly.setMap(map); layers.push(poly);
       const a = AREAS.get(id);
-      if (a) { overlay(a.node.lat, a.node.lng, `<div class="area-label">${esc(a.node.label)}</div>`, 2); a.stations.forEach((x) => x.st && stations.set(x.st.id, x.st)); }
+      if (!a) continue;
+      overlay(a.node.lat, a.node.lng, `<div class="area-label">${esc(a.node.label)}</div>`, 2);
+      // 서울 전체에서는 역이 수백 곳이라 지도가 덮이므로 후보 상권 근처 역만, 구를 고르면 그 구 상권 근처 역 모두
+      if (state.region !== "all" || on) a.stations.forEach((x) => x.st && stations.set(x.st.id, x.st));
     }
-    // 지하철역 (16번): 보이는 상권 경계 500m 이내 역 (그래프의 nearby 선)
+    // 지하철역 (16번): 상권 경계 500m 이내 역 (그래프의 nearby 선). 서울 전체는 후보 상권 근처만
     for (const s of stations.values()) overlay(s.lat, s.lng, `<div class="station" title="${esc(s.label)}"><i>🚇</i>${esc(s.label.replace(/ \(.*\)$/, ""))}</div>`, 3);
     // 경쟁 업소 (7번 점포 중 같은 업종): 선택한 후보 동만, 또는 그 동이 있는 구 전체. 점포 좌표는 그 구 graph.json 에서 읽음
     const gu = sel ? sel.D.sgg : state.region !== "all" ? state.region : null;
