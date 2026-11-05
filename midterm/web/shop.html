@@ -570,6 +570,7 @@ tr:last-child td { border-bottom: 0; }
       const b = new k.LatLngBounds();
       state.ranked.forEach((r) => b.extend(new k.LatLng(r.D.lat, r.D.lng)));
       if (sel && !state.allcomp) for (const s of pts) b.extend(new k.LatLng(s.lat, s.lng));
+      map.relayout();   // 지도 칸 크기가 만들 때와 달라졌으면(화면 폭·글꼴 로딩) 카카오가 옛 크기로 확대 수준을 계산하므로 먼저 크기를 다시 잼
       map.setBounds(b, 40, 40, 40, 40);
     }
   }
@@ -616,6 +617,7 @@ tr:last-child td { border-bottom: 0; }
     if (v === "graph") { $("graph-gu").textContent = guName($("kgframe").dataset.src?.match(/\d{5}/)?.[0]); }
     if (v === "analysis" && map) setTimeout(() => { map.relayout(); drawMap(false); }, 0);
   }
+  let resizeT; window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (map) { map.relayout(); drawMap(true); } }, 200); });
   document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => b.dataset.view === "graph" ? openGraph(null) : switchView(b.dataset.view)));
 
   // ───────── 6. 조건 입력 ─────────
