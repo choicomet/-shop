@@ -3,9 +3,9 @@
 마포구 실제 정제 데이터를 RDF/XML → rdflib 트리플 → graph.json(교재 11장 §5.3 형식) → d3 화면으로 만든 결과예요.
 자세한 설명(노드 주소 규칙, 어휘, 검사 결과, "연결로 알게 된 것" 후보, 새 개념 설명)은 [README_설명.md](README_설명.md)에 있어요.
 
-- 지금 들어 있는 데이터셋: **1~11번** (12~16번 조준영 담당분은 노트북 정제본에서 뽑아 추가 예정)
+- 지금 들어 있는 데이터셋: **1~16번 전부** (12~16번 조준영 담당분은 노트북 정제본에서 마포구만 뽑아 넣음)
 - 범위: 서울 마포구, 업종 카페·한식, 데이터셋마다 가장 최근 시점
-- 숫자: RDF/XML 14개 파일 · 트리플 148,282개 · graph.json 노드 8,416개 · 선 21,124개
+- 숫자: RDF/XML 18개 파일 · 트리플 151,184개 · graph.json 노드 8,516개 · 선 21,262개
 
 ## 바로 확인하기
 
@@ -28,7 +28,7 @@ midterm/
 ├─ README_설명.md            전체 설명
 ├─ web/                      graph.json, index.html(교재 15장 방식), prototype_standalone.html(더블클릭용)
 ├─ kg/                       instances.ttl, team-XX_terms.ttl, build_stats.json, 행정동-법정동 조합표
-├─ rdfxml/                   00_datasets ~ 11_storeStats (.rdf 14개)
+├─ rdfxml/                   00_datasets ~ 16_stations (.rdf 18개)
 ├─ input/                    마포구만 고른 정제 행 (값은 6장 정제본 그대로)
 ├─ src/
 │  ├─ prepare_inputs.py      1단계: 정제본(data/clean) → input/ (마포구만)

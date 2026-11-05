@@ -8,20 +8,20 @@
   "한식"
  ],
  "datasets_included": {
-  "12": false,
-  "13": false,
-  "14": false,
-  "15": false,
-  "16": false
+  "12": true,
+  "13": true,
+  "14": true,
+  "15": true,
+  "16": true
  },
- "triples_total": 148282,
- "team_terms_triples": 189,
+ "triples_total": 151184,
+ "team_terms_triples": 653,
  "instances_by_hub_class": {
   "Dataset": 17,
   "AdministrativeArea": 43,
-  "Observation": 77,
+  "Observation": 183,
   "Event": 296,
-  "Place": 7978,
+  "Place": 7998,
   "Category": 22
  },
  "files": [
@@ -115,17 +115,52 @@
    "resources": 34,
    "triples": 460,
    "bytes": 46391
+  },
+  {
+   "file": "12_populationStats.rdf",
+   "owner": "조준영",
+   "resources": 16,
+   "triples": 160,
+   "bytes": 15734
+  },
+  {
+   "file": "13_businessStats.rdf",
+   "owner": "조준영",
+   "resources": 16,
+   "triples": 144,
+   "bytes": 13878
+  },
+  {
+   "file": "14_salesStats.rdf",
+   "owner": "조준영",
+   "resources": 34,
+   "triples": 1772,
+   "bytes": 197639
+  },
+  {
+   "file": "15_footTrafficStats.rdf",
+   "owner": "조준영",
+   "resources": 16,
+   "triples": 448,
+   "bytes": 49695
+  },
+  {
+   "file": "16_stations.rdf",
+   "owner": "조준영",
+   "resources": 46,
+   "triples": 388,
+   "bytes": 33769
   }
  ],
  "graph_json": {
-  "nodes": 8416,
-  "edges": 21124,
+  "nodes": 8516,
+  "edges": 21262,
   "node_types": {
    "AdministrativeArea": 43,
    "Category": 22,
    "Event": 296,
-   "Observation": 77,
-   "Place": 7978
+   "Observation": 157,
+   "Place": 7998
   },
   "node_subtypes": {
    "AdminDong": 16,
@@ -133,24 +168,31 @@
    "LegalDong": 26,
    "-": 22,
    "CommercialTrade": 296,
+   "PopulationObservation": 16,
    "ConversionRateObservation": 5,
    "FloorRentObservation": 30,
    "RentObservation": 5,
    "VacancyObservation": 5,
+   "FootTrafficObservation": 16,
+   "SalesObservation": 32,
    "StoreCountObservation": 32,
+   "BusinessCountObservation": 16,
    "FoodPermit": 3314,
    "TradeArea": 5,
-   "Store": 4659
+   "Store": 4659,
+   "SubwayStation": 20
   },
   "edge_labels": {
    "broader": 16,
-   "hasCategory": 8005,
+   "hasCategory": 8037,
    "locatedIn": 12987,
-   "observedAt": 77,
+   "nearby": 26,
+   "observedAt": 157,
    "sfIntersects": 39
   }
  },
  "report": {
+  "13번 SGIS 이름 연결 실패": [],
   "끊긴 연결(대상 노드 없음)": {}
  }
 }

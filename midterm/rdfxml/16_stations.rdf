@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 16. 서울 역사마스터 (마포구 상권 경계에서 500m 이내 역) · 담당: 조준영 -->
+<!-- 마포구 실제 정제 행 · 중간발표 그래프 프로토타입 · build_mapo_graph.py 가 생성 -->
+<!-- 역은 행정구역 코드가 없어 행정동에 직접 못 붙인다. 상권 경계까지 거리 500m 이내를 kgo:nearby 로 잇는다. -->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:kgo="https://example.ac.kr/kg/2026/ontology#"
+    xmlns:kgd="https://example.ac.kr/kg/2026/dataset/"
+    xmlns:tXX="https://example.ac.kr/kg/2026/ontology/team-XX#"
+    xmlns:schema="https://schema.org/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+    xmlns:gsp="http://www.opengis.net/ont/geosparql#"
+    xmlns:prov="http://www.w3.org/ns/prov#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0238">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">합정역 (2호선)</rdfs:label>
+    <schema:name xml:lang="ko">합정</schema:name>
+    <dc:identifier>0238</dc:identifier>
+    <schema:containedInPlace>2호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.549457</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.913808</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0238-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">합정 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0238"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0239">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">홍대입구역 (2호선)</rdfs:label>
+    <schema:name xml:lang="ko">홍대입구</schema:name>
+    <dc:identifier>0239</dc:identifier>
+    <schema:containedInPlace>2호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.55679</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.923708</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0239-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0239"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0239-RONE394">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 394 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0239"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.9</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0240">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">신촌역 (2호선)</rdfs:label>
+    <schema:name xml:lang="ko">신촌</schema:name>
+    <dc:identifier>0240</dc:identifier>
+    <schema:containedInPlace>2호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.555131</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.936926</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0240-RONE170">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">신촌 ↔ 상권 170 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0240"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0241">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">이대역 (2호선)</rdfs:label>
+    <schema:name xml:lang="ko">이대</schema:name>
+    <dc:identifier>0241</dc:identifier>
+    <schema:containedInPlace>2호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.556733</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.946013</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0241-RONE170">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">이대 ↔ 상권 170 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0241"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1252">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">신촌역 (경의중앙선)</rdfs:label>
+    <schema:name xml:lang="ko">신촌</schema:name>
+    <dc:identifier>1252</dc:identifier>
+    <schema:containedInPlace>경의중앙선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.559733</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.942597</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1252-RONE170">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">신촌 ↔ 상권 170 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1252"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1262">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">공덕역 (경의중앙선)</rdfs:label>
+    <schema:name xml:lang="ko">공덕</schema:name>
+    <dc:identifier>1262</dc:identifier>
+    <schema:containedInPlace>경의중앙선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.542596</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.952099</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1262-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">공덕 ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1262"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1263">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">서강대역 (경의중앙선)</rdfs:label>
+    <schema:name xml:lang="ko">서강대</schema:name>
+    <dc:identifier>1263</dc:identifier>
+    <schema:containedInPlace>경의중앙선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.551881</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.935711</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1263-RONE170">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">서강대 ↔ 상권 170 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1263"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.5</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">홍대입구역 (경의중앙선)</rdfs:label>
+    <schema:name xml:lang="ko">홍대입구</schema:name>
+    <dc:identifier>1264</dc:identifier>
+    <schema:containedInPlace>경의중앙선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.557641</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.926683</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1264-RONE170">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 170 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">467.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1264-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1264-RONE394">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 394 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">112.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1265">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">가좌역 (경의중앙선)</rdfs:label>
+    <schema:name xml:lang="ko">가좌</schema:name>
+    <dc:identifier>1265</dc:identifier>
+    <schema:containedInPlace>경의중앙선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.568491</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.915487</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1265-RONE394">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">가좌 ↔ 상권 394 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1265"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">416.3</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2529">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">마포역 (5호선)</rdfs:label>
+    <schema:name xml:lang="ko">마포</schema:name>
+    <dc:identifier>2529</dc:identifier>
+    <schema:containedInPlace>5호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.539574</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.945932</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2529-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">마포 ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2529"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2530">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">공덕역 (5호선)</rdfs:label>
+    <schema:name xml:lang="ko">공덕</schema:name>
+    <dc:identifier>2530</dc:identifier>
+    <schema:containedInPlace>5호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.544431</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.951372</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2530-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">공덕 ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2530"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2531">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">애오개역 (5호선)</rdfs:label>
+    <schema:name xml:lang="ko">애오개</schema:name>
+    <dc:identifier>2531</dc:identifier>
+    <schema:containedInPlace>5호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.553736</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.95682</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2531-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">애오개 ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2531"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">310.9</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2621">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">마포구청역 (6호선)</rdfs:label>
+    <schema:name xml:lang="ko">마포구청</schema:name>
+    <dc:identifier>2621</dc:identifier>
+    <schema:containedInPlace>6호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.563515</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.903343</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-270"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2621-RONE270">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">마포구청 ↔ 상권 270 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2621"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-270"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">407.7</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2622">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">망원역 (6호선)</rdfs:label>
+    <schema:name xml:lang="ko">망원</schema:name>
+    <dc:identifier>2622</dc:identifier>
+    <schema:containedInPlace>6호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.556094</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.910052</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-270"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2622-RONE270">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">망원 ↔ 상권 270 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2622"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-270"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2622-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">망원 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2622"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">247.7</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2623">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">합정역 (6호선)</rdfs:label>
+    <schema:name xml:lang="ko">합정</schema:name>
+    <dc:identifier>2623</dc:identifier>
+    <schema:containedInPlace>6호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.549209</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.913366</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2623-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">합정 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2623"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2624">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">상수역 (6호선)</rdfs:label>
+    <schema:name xml:lang="ko">상수</schema:name>
+    <dc:identifier>2624</dc:identifier>
+    <schema:containedInPlace>6호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.547716</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.922852</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2624-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">상수 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2624"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.3</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2626">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">대흥(서강대앞)역 (6호선)</rdfs:label>
+    <schema:name xml:lang="ko">대흥(서강대앞)</schema:name>
+    <dc:identifier>2626</dc:identifier>
+    <schema:containedInPlace>6호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.547771</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.942069</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2626-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">대흥(서강대앞) ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2626"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">474.4</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2627">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">공덕역 (6호선)</rdfs:label>
+    <schema:name xml:lang="ko">공덕</schema:name>
+    <dc:identifier>2627</dc:identifier>
+    <schema:containedInPlace>6호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.543555</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.951678</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2627-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">공덕 ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2627"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4202">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">공덕역 (공항철도1호선)</rdfs:label>
+    <schema:name xml:lang="ko">공덕</schema:name>
+    <dc:identifier>4202</dc:identifier>
+    <schema:containedInPlace>공항철도1호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.54253</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.952024</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4202-RONE3">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">공덕 ↔ 상권 3 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4202"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-3"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Place rdf:about="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203">
+    <rdf:type rdf:resource="https://schema.org/SubwayStation"/>
+    <rdfs:label xml:lang="ko">홍대입구역 (공항철도1호선)</rdfs:label>
+    <schema:name xml:lang="ko">홍대입구</schema:name>
+    <dc:identifier>4203</dc:identifier>
+    <schema:containedInPlace>공항철도1호선</schema:containedInPlace>
+    <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">37.557438</geo:lat>
+    <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">126.926715</geo:long>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <kgo:nearby rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+  </kgo:Place>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4203-RONE170">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 170 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-170"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">460.6</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4203-RONE377">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 377 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-377"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4203-RONE394">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#ProximityLink"/>
+    <rdfs:label xml:lang="ko">홍대입구 ↔ 상권 394 거리</rdfs:label>
+    <tXX:linkFrom rdf:resource="https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203"/>
+    <tXX:linkTo rdf:resource="https://example.ac.kr/kg/2026/resource/place/RONE-394"/>
+    <tXX:distanceMeters rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">130.3</tXX:distanceMeters>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/16"/>
+  </kgo:Observation>
+
+</rdf:RDF>

@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 15. 서울 길단위인구-행정동 (2026-Q2, 마포구) · 담당: 조준영 -->
+<!-- 마포구 실제 정제 행 · 중간발표 그래프 프로토타입 · build_mapo_graph.py 가 생성 -->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:kgo="https://example.ac.kr/kg/2026/ontology#"
+    xmlns:kgd="https://example.ac.kr/kg/2026/dataset/"
+    xmlns:tXX="https://example.ac.kr/kg/2026/ontology/team-XX#"
+    xmlns:schema="https://schema.org/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+    xmlns:gsp="http://www.opengis.net/ont/geosparql#"
+    xmlns:prov="http://www.w3.org/ns/prov#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440555-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">아현동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7721984</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3272640</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4449344</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1670076</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">854432</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1389246</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1465800</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1084668</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1257762</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1991963</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1648221</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">946658</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">935561</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1235292</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">964290</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1120974</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1127417</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1127284</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1129795</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1115963</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1044975</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1055576</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440555"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440565-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">공덕동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11942527</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5442700</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6499827</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1676229</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1689835</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2223946</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2046852</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1892630</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2413035</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3296880</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2526531</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1359148</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1316431</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1863796</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1579742</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1720818</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1711047</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1720195</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1712739</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1695341</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1676053</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1706337</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440565"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440585-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">도화동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3821090</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1757277</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2063813</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">427024</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">505654</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">793619</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">700591</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">598179</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">796021</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">818735</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">749263</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">503391</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">516298</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">749084</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">484320</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">543337</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">541793</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">544627</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">544222</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">550681</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">555088</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">541342</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440590-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">용강동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5519888</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2555370</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2964517</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1064698</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">578464</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">938384</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1122481</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">859196</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">956665</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1407424</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1117057</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">669674</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">680155</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">959012</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">686567</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">795662</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">800393</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">799914</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">803596</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">801886</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">770202</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">748235</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440590"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440600-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">대흥동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7877256</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3482745</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4394510</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1255931</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2333702</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1211765</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1144446</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">912053</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1019360</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1719030</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1616295</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1052847</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1077293</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1460092</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">951699</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1129198</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1141412</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1149909</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1152115</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1130477</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1111004</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1063139</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440610-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">염리동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5815079</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2581114</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3233964</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1213419</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">774851</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">947801</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1142533</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">831088</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">905388</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1586758</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1205988</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">668787</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">653680</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">924870</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">774996</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">837285</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">844504</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">848770</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">846538</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">834482</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">800948</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">802552</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440630-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">신수동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4809104</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2321068</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2488036</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">863436</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">828699</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">744451</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">798149</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">702242</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">872126</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1261170</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1001924</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">571979</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">567821</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">797513</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">608697</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">683618</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">685886</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">685680</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">684743</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">678761</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">690494</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">699922</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440630"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440655-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">서강동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6024315</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2837751</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3186565</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">974266</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1534064</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">998377</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">918239</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">719019</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">880350</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1561340</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1217039</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">723204</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">745127</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1017690</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">759913</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">848990</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">853023</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">857647</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">858498</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">860663</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">881547</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">863950</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440655"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440660-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">서교동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17256069</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7636658</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9619412</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1902692</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5773699</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3587615</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2590844</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1743113</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1658108</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2960930</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2830207</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2555228</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2944057</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3891938</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2073706</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2340417</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2352932</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2359850</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2392365</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2561103</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2768117</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2481286</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440680-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">합정동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4447950</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2034702</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2413249</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">446817</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">967137</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1089859</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">787865</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">541615</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">614658</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">940135</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">860011</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">616350</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">621425</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">863150</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">546877</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">617624</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">626904</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">624611</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">635611</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">653651</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">657147</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">632400</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440690-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">망원1동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6672015</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2941803</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3730212</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">617070</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1271324</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1514191</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1180742</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">893725</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1194962</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1858814</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1282962</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">719346</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">756691</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1132778</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">921426</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">906543</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">907492</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">906396</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">897662</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">935479</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1060923</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1057520</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440700-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">망원2동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5594024</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2504264</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3089760</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">731054</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">763586</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1056560</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">997271</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">911220</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1134332</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1641744</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1138089</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">578859</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">589438</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">886050</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">759843</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">781332</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">776966</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">775207</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">762115</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">777731</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">846921</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">873752</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440710-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">연남동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6518927</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2814910</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3704018</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">624214</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1644239</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1418391</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1101285</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">779447</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">951351</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1629353</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1254081</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">794701</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840872</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1169437</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">830483</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">901159</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">899154</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">900384</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">895765</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">928662</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1007653</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">986150</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440720-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">성산1동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5869504</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2609196</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3260308</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">762739</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">958638</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1157021</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1129744</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">904300</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">957062</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1572833</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1239326</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">686417</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">677125</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">935549</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">758250</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">834066</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">829550</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">833523</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">831268</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">830711</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">847313</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">863070</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440730-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">성산2동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6292712</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2736147</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3556565</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">936994</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1001752</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1140947</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1082659</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">956416</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1173941</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1909591</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1331668</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">634774</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">625234</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">934387</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">857057</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">893966</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">890703</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">889085</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">877782</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">878346</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">924422</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">938407</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+  <kgo:Observation rdf:about="https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440740-2026Q2">
+    <rdf:type rdf:resource="https://example.ac.kr/kg/2026/ontology/team-XX#FootTrafficObservation"/>
+    <rdfs:label xml:lang="ko">상암동 길단위인구 2026-Q2</rdfs:label>
+    <schema:observationDate>2026-Q2</schema:observationDate>
+    <tXX:footTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5388309</tXX:footTraffic>
+    <tXX:maleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2586029</tXX:maleFootTraffic>
+    <tXX:femaleFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2802281</tXX:femaleFootTraffic>
+    <tXX:age10FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">826840</tXX:age10FootTraffic>
+    <tXX:age20FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">815095</tXX:age20FootTraffic>
+    <tXX:age30FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1079939</tXX:age30FootTraffic>
+    <tXX:age40FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1102425</tXX:age40FootTraffic>
+    <tXX:age50FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">801359</tXX:age50FootTraffic>
+    <tXX:age60PlusFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">762653</tXX:age60PlusFootTraffic>
+    <tXX:time00to06FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1140206</tXX:time00to06FootTraffic>
+    <tXX:time06to11FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1181927</tXX:time06to11FootTraffic>
+    <tXX:time11to14FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">791892</tXX:time11to14FootTraffic>
+    <tXX:time14to17FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">758823</tXX:time14to17FootTraffic>
+    <tXX:time17to21FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">906157</tXX:time17to21FootTraffic>
+    <tXX:time21to24FootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">609303</tXX:time21to24FootTraffic>
+    <tXX:monFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">807735</tXX:monFootTraffic>
+    <tXX:tueFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">817415</tXX:tueFootTraffic>
+    <tXX:wedFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">817256</tXX:wedFootTraffic>
+    <tXX:thuFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">839674</tXX:thuFootTraffic>
+    <tXX:friFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">794854</tXX:friFootTraffic>
+    <tXX:satFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">668837</tXX:satFootTraffic>
+    <tXX:sunFootTraffic rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">642539</tXX:sunFootTraffic>
+    <kgo:observedAt rdf:resource="https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440740"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.ac.kr/kg/2026/dataset/15"/>
+  </kgo:Observation>
+
+</rdf:RDF>

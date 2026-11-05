@@ -76,6 +76,31 @@ tXX:StoreCountObservation a rdfs:Class ;
     rdfs:label "점포 수 관측"@ko ;
     rdfs:comment "서울시 상권분석 행정동×업종 점포 수 한 분기 값."@ko .
 
+tXX:SalesObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "추정매출 관측"@ko ;
+    rdfs:comment "서울시 상권분석 행정동×업종 추정매출 한 분기 값."@ko .
+
+tXX:FootTrafficObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "길단위인구 관측"@ko ;
+    rdfs:comment "서울시 상권분석 행정동 길단위인구 한 분기 값."@ko .
+
+tXX:PopulationObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "주민등록 인구 관측"@ko ;
+    rdfs:comment "행정안전부 행정동 주민등록 인구 한 달 값."@ko .
+
+tXX:BusinessCountObservation a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "사업체·종사자 관측"@ko ;
+    rdfs:comment "SGIS 읍면동 사업체·종사자 수 한 해 값."@ko .
+
+tXX:ProximityLink a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "근접 관측"@ko ;
+    rdfs:comment "두 장소 사이 거리(m)를 기록한 관측. kgo:nearby 선의 거리 근거."@ko .
+
 tXX:adminDongCode a rdf:Property ;
     rdfs:subPropertyOf dc:identifier ;
     rdfs:domain kgo:AdministrativeArea ;
@@ -216,6 +241,34 @@ tXX:closureRate a rdf:Property ;
     rdfs:label "폐업률(%)"@ko ;
     rdfs:comment "점포 수 대비 폐업 비율."@ko .
 
+tXX:totalPopulation a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "총인구"@ko ;
+    rdfs:comment "주민등록 총인구."@ko .
+
+tXX:malePopulation a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "남자 인구"@ko ;
+    rdfs:comment "주민등록 남자 인구."@ko .
+
+tXX:femalePopulation a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "여자 인구"@ko ;
+    rdfs:comment "주민등록 여자 인구."@ko .
+
+tXX:businessCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "사업체 수"@ko ;
+    rdfs:comment "SGIS 사업체 수."@ko .
+
 tXX:distanceMeters a rdf:Property ;
     rdfs:subPropertyOf schema:value ;
     rdfs:domain kgo:Observation ;
@@ -236,3 +289,493 @@ tXX:linkTo a rdf:Property ;
     rdfs:range kgo:Place ;
     rdfs:label "근접 끝 장소"@ko ;
     rdfs:comment "근접 관측의 다른 쪽 장소."@ko .
+
+tXX:salesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "분기 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 분기 매출액 (원본 컬럼 THSMON_SELNG_AMT)."@ko .
+
+tXX:salesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "분기 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 분기 매출 건수 (원본 컬럼 THSMON_SELNG_CO)."@ko .
+
+tXX:weekdaySalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "주중 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 주중 매출액 (원본 컬럼 MDWK_SELNG_AMT)."@ko .
+
+tXX:weekendSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "주말 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 주말 매출액 (원본 컬럼 WKEND_SELNG_AMT)."@ko .
+
+tXX:monSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "월요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 월요일 매출액 (원본 컬럼 MON_SELNG_AMT)."@ko .
+
+tXX:tueSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "화요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 화요일 매출액 (원본 컬럼 TUES_SELNG_AMT)."@ko .
+
+tXX:wedSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "수요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 수요일 매출액 (원본 컬럼 WED_SELNG_AMT)."@ko .
+
+tXX:thuSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "목요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 목요일 매출액 (원본 컬럼 THUR_SELNG_AMT)."@ko .
+
+tXX:friSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "금요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 금요일 매출액 (원본 컬럼 FRI_SELNG_AMT)."@ko .
+
+tXX:satSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "토요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 토요일 매출액 (원본 컬럼 SAT_SELNG_AMT)."@ko .
+
+tXX:sunSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "일요일 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 일요일 매출액 (원본 컬럼 SUN_SELNG_AMT)."@ko .
+
+tXX:time00to06SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "00~06시 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 00~06시 매출액 (원본 컬럼 TMZON_00_06_SELNG_AMT)."@ko .
+
+tXX:time06to11SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "06~11시 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 06~11시 매출액 (원본 컬럼 TMZON_06_11_SELNG_AMT)."@ko .
+
+tXX:time11to14SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "11~14시 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 11~14시 매출액 (원본 컬럼 TMZON_11_14_SELNG_AMT)."@ko .
+
+tXX:time14to17SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "14~17시 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 14~17시 매출액 (원본 컬럼 TMZON_14_17_SELNG_AMT)."@ko .
+
+tXX:time17to21SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "17~21시 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 17~21시 매출액 (원본 컬럼 TMZON_17_21_SELNG_AMT)."@ko .
+
+tXX:time21to24SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "21~24시 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 21~24시 매출액 (원본 컬럼 TMZON_21_24_SELNG_AMT)."@ko .
+
+tXX:maleSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "남성 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 남성 매출액 (원본 컬럼 ML_SELNG_AMT)."@ko .
+
+tXX:femaleSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "여성 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 여성 매출액 (원본 컬럼 FML_SELNG_AMT)."@ko .
+
+tXX:age10SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "10대 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 10대 매출액 (원본 컬럼 AGRDE_10_SELNG_AMT)."@ko .
+
+tXX:age20SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "20대 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 20대 매출액 (원본 컬럼 AGRDE_20_SELNG_AMT)."@ko .
+
+tXX:age30SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "30대 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 30대 매출액 (원본 컬럼 AGRDE_30_SELNG_AMT)."@ko .
+
+tXX:age40SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "40대 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 40대 매출액 (원본 컬럼 AGRDE_40_SELNG_AMT)."@ko .
+
+tXX:age50SalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "50대 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 50대 매출액 (원본 컬럼 AGRDE_50_SELNG_AMT)."@ko .
+
+tXX:age60PlusSalesAmount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "60대 이상 매출액"@ko ;
+    rdfs:comment "서울시 추정매출 60대 이상 매출액 (원본 컬럼 AGRDE_60_ABOVE_SELNG_AMT)."@ko .
+
+tXX:weekdaySalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "주중 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 주중 매출 건수 (원본 컬럼 MDWK_SELNG_CO)."@ko .
+
+tXX:weekendSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "주말 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 주말 매출 건수 (원본 컬럼 WKEND_SELNG_CO)."@ko .
+
+tXX:monSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "월요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 월요일 매출 건수 (원본 컬럼 MON_SELNG_CO)."@ko .
+
+tXX:tueSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "화요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 화요일 매출 건수 (원본 컬럼 TUES_SELNG_CO)."@ko .
+
+tXX:wedSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "수요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 수요일 매출 건수 (원본 컬럼 WED_SELNG_CO)."@ko .
+
+tXX:thuSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "목요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 목요일 매출 건수 (원본 컬럼 THUR_SELNG_CO)."@ko .
+
+tXX:friSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "금요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 금요일 매출 건수 (원본 컬럼 FRI_SELNG_CO)."@ko .
+
+tXX:satSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "토요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 토요일 매출 건수 (원본 컬럼 SAT_SELNG_CO)."@ko .
+
+tXX:sunSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "일요일 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 일요일 매출 건수 (원본 컬럼 SUN_SELNG_CO)."@ko .
+
+tXX:time00to06SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "00~06시 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 00~06시 매출 건수 (원본 컬럼 TMZON_00_06_SELNG_CO)."@ko .
+
+tXX:time06to11SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "06~11시 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 06~11시 매출 건수 (원본 컬럼 TMZON_06_11_SELNG_CO)."@ko .
+
+tXX:time11to14SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "11~14시 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 11~14시 매출 건수 (원본 컬럼 TMZON_11_14_SELNG_CO)."@ko .
+
+tXX:time14to17SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "14~17시 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 14~17시 매출 건수 (원본 컬럼 TMZON_14_17_SELNG_CO)."@ko .
+
+tXX:time17to21SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "17~21시 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 17~21시 매출 건수 (원본 컬럼 TMZON_17_21_SELNG_CO)."@ko .
+
+tXX:time21to24SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "21~24시 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 21~24시 매출 건수 (원본 컬럼 TMZON_21_24_SELNG_CO)."@ko .
+
+tXX:maleSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "남성 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 남성 매출 건수 (원본 컬럼 ML_SELNG_CO)."@ko .
+
+tXX:femaleSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "여성 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 여성 매출 건수 (원본 컬럼 FML_SELNG_CO)."@ko .
+
+tXX:age10SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "10대 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 10대 매출 건수 (원본 컬럼 AGRDE_10_SELNG_CO)."@ko .
+
+tXX:age20SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "20대 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 20대 매출 건수 (원본 컬럼 AGRDE_20_SELNG_CO)."@ko .
+
+tXX:age30SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "30대 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 30대 매출 건수 (원본 컬럼 AGRDE_30_SELNG_CO)."@ko .
+
+tXX:age40SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "40대 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 40대 매출 건수 (원본 컬럼 AGRDE_40_SELNG_CO)."@ko .
+
+tXX:age50SalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "50대 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 50대 매출 건수 (원본 컬럼 AGRDE_50_SELNG_CO)."@ko .
+
+tXX:age60PlusSalesCount a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "60대 이상 매출 건수"@ko ;
+    rdfs:comment "서울시 추정매출 60대 이상 매출 건수 (원본 컬럼 AGRDE_60_ABOVE_SELNG_CO)."@ko .
+
+tXX:footTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "전체 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 전체 길단위인구 (원본 컬럼 TOT_FLPOP_CO)."@ko .
+
+tXX:maleFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "남성 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 남성 길단위인구 (원본 컬럼 ML_FLPOP_CO)."@ko .
+
+tXX:femaleFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "여성 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 여성 길단위인구 (원본 컬럼 FML_FLPOP_CO)."@ko .
+
+tXX:age10FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "10대 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 10대 길단위인구 (원본 컬럼 AGRDE_10_FLPOP_CO)."@ko .
+
+tXX:age20FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "20대 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 20대 길단위인구 (원본 컬럼 AGRDE_20_FLPOP_CO)."@ko .
+
+tXX:age30FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "30대 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 30대 길단위인구 (원본 컬럼 AGRDE_30_FLPOP_CO)."@ko .
+
+tXX:age40FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "40대 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 40대 길단위인구 (원본 컬럼 AGRDE_40_FLPOP_CO)."@ko .
+
+tXX:age50FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "50대 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 50대 길단위인구 (원본 컬럼 AGRDE_50_FLPOP_CO)."@ko .
+
+tXX:age60PlusFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "60대 이상 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 60대 이상 길단위인구 (원본 컬럼 AGRDE_60_ABOVE_FLPOP_CO)."@ko .
+
+tXX:time00to06FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "00~06시 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 00~06시 길단위인구 (원본 컬럼 TMZON_00_06_FLPOP_CO)."@ko .
+
+tXX:time06to11FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "06~11시 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 06~11시 길단위인구 (원본 컬럼 TMZON_06_11_FLPOP_CO)."@ko .
+
+tXX:time11to14FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "11~14시 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 11~14시 길단위인구 (원본 컬럼 TMZON_11_14_FLPOP_CO)."@ko .
+
+tXX:time14to17FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "14~17시 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 14~17시 길단위인구 (원본 컬럼 TMZON_14_17_FLPOP_CO)."@ko .
+
+tXX:time17to21FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "17~21시 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 17~21시 길단위인구 (원본 컬럼 TMZON_17_21_FLPOP_CO)."@ko .
+
+tXX:time21to24FootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "21~24시 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 21~24시 길단위인구 (원본 컬럼 TMZON_21_24_FLPOP_CO)."@ko .
+
+tXX:monFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "월요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 월요일 길단위인구 (원본 컬럼 MON_FLPOP_CO)."@ko .
+
+tXX:tueFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "화요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 화요일 길단위인구 (원본 컬럼 TUES_FLPOP_CO)."@ko .
+
+tXX:wedFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "수요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 수요일 길단위인구 (원본 컬럼 WED_FLPOP_CO)."@ko .
+
+tXX:thuFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "목요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 목요일 길단위인구 (원본 컬럼 THUR_FLPOP_CO)."@ko .
+
+tXX:friFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "금요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 금요일 길단위인구 (원본 컬럼 FRI_FLPOP_CO)."@ko .
+
+tXX:satFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "토요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 토요일 길단위인구 (원본 컬럼 SAT_FLPOP_CO)."@ko .
+
+tXX:sunFootTraffic a rdf:Property ;
+    rdfs:subPropertyOf schema:value ;
+    rdfs:domain kgo:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "일요일 길단위인구"@ko ;
+    rdfs:comment "서울시 길단위인구 일요일 길단위인구 (원본 컬럼 SUN_FLPOP_CO)."@ko .

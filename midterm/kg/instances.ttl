@@ -10,21 +10,6 @@
 @prefix tXX: <https://example.ac.kr/kg/2026/ontology/team-XX#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-kgd:12 a kgo:Dataset ;
-    rdfs:label "12. 행정동 주민등록 인구"@ko .
-
-kgd:13 a kgo:Dataset ;
-    rdfs:label "13. SGIS 사업체·종사자"@ko .
-
-kgd:14 a kgo:Dataset ;
-    rdfs:label "14. 서울 추정매출-행정동"@ko .
-
-kgd:15 a kgo:Dataset ;
-    rdfs:label "15. 서울 길단위인구-행정동"@ko .
-
-kgd:16 a kgo:Dataset ;
-    rdfs:label "16. 서울 역사마스터"@ko .
-
 <https://example.ac.kr/kg/2026/resource/event/MOLIT-0029f27a9b> a kgo:Event,
         tXX:CommercialTrade ;
     rdfs:label "공덕동 업무 매매 51,700만원 (2026-07-06)"@ko ;
@@ -6380,6 +6365,390 @@ kgd:16 a kgo:Dataset ;
     schema:unitText "만원" ;
     schema:yearBuilt "2011"^^xsd:gYear .
 
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440555-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "아현동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144055500" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440555> ;
+    tXX:femalePopulation 15339 ;
+    tXX:malePopulation 13236 ;
+    tXX:totalPopulation 28575 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440565-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "공덕동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144056500" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440565> ;
+    tXX:femalePopulation 19157 ;
+    tXX:malePopulation 16597 ;
+    tXX:totalPopulation 35754 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440585-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "도화동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144058500" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585> ;
+    tXX:femalePopulation 10647 ;
+    tXX:malePopulation 9547 ;
+    tXX:totalPopulation 20194 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440590-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "용강동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144059000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440590> ;
+    tXX:femalePopulation 11272 ;
+    tXX:malePopulation 9923 ;
+    tXX:totalPopulation 21195 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440600-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "대흥동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144060000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600> ;
+    tXX:femalePopulation 7490 ;
+    tXX:malePopulation 6689 ;
+    tXX:totalPopulation 14179 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440610-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "염리동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144061000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610> ;
+    tXX:femalePopulation 8731 ;
+    tXX:malePopulation 7933 ;
+    tXX:totalPopulation 16664 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440630-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "신수동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144063000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440630> ;
+    tXX:femalePopulation 11449 ;
+    tXX:malePopulation 10803 ;
+    tXX:totalPopulation 22252 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440655-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "서강동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144065500" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440655> ;
+    tXX:femalePopulation 12671 ;
+    tXX:malePopulation 11542 ;
+    tXX:totalPopulation 24213 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440660-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "서교동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144066000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
+    tXX:femalePopulation 12684 ;
+    tXX:malePopulation 10582 ;
+    tXX:totalPopulation 23266 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440680-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "합정동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144068000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680> ;
+    tXX:femalePopulation 8393 ;
+    tXX:malePopulation 7019 ;
+    tXX:totalPopulation 15412 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440690-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "망원제1동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144069000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690> ;
+    tXX:femalePopulation 9860 ;
+    tXX:malePopulation 8472 ;
+    tXX:totalPopulation 18332 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440700-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "망원제2동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144070000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700> ;
+    tXX:femalePopulation 9163 ;
+    tXX:malePopulation 7848 ;
+    tXX:totalPopulation 17011 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440710-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "연남동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144071000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710> ;
+    tXX:femalePopulation 7439 ;
+    tXX:malePopulation 6384 ;
+    tXX:totalPopulation 13823 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440720-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "성산제1동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144072000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
+    tXX:femalePopulation 9975 ;
+    tXX:malePopulation 8297 ;
+    tXX:totalPopulation 18272 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440730-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "성산제2동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144073000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730> ;
+    tXX:femalePopulation 21079 ;
+    tXX:malePopulation 16662 ;
+    tXX:totalPopulation 37741 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/MOIS-POP-11440740-202609> a kgo:Observation,
+        tXX:PopulationObservation ;
+    rdfs:label "상암동 주민등록 인구 2026-09"@ko ;
+    dc:identifier "1144074000" ;
+    prov:wasDerivedFrom kgd:12 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440740> ;
+    tXX:femalePopulation 15471 ;
+    tXX:malePopulation 13452 ;
+    tXX:totalPopulation 28923 ;
+    schema:observationDate "2026-09" .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0238-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "합정 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0238> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0239-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0239> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0239-RONE394> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 394 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 2.9 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0239> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-394> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0240-RONE170> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "신촌 ↔ 상권 170 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0240> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-170> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO0241-RONE170> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "이대 ↔ 상권 170 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0241> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-170> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1252-RONE170> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "신촌 ↔ 상권 170 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.9 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1252> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-170> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1262-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "공덕 ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1262> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1263-RONE170> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "서강대 ↔ 상권 170 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 45.5 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1263> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-170> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1264-RONE170> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 170 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 467.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-170> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1264-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1264-RONE394> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 394 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 112.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-394> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO1265-RONE394> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "가좌 ↔ 상권 394 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 416.3 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1265> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-394> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2529-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "마포 ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2529> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2530-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "공덕 ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2530> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2531-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "애오개 ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 310.9 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2531> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2621-RONE270> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "마포구청 ↔ 상권 270 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 407.7 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2621> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-270> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2622-RONE270> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "망원 ↔ 상권 270 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2622> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-270> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2622-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "망원 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 247.7 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2622> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2623-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "합정 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2623> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2624-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "상수 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 16.3 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2624> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2626-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "대흥(서강대앞) ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 474.4 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2626> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO2627-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "공덕 ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2627> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4202-RONE3> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "공덕 ↔ 상권 3 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4202> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-3> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4203-RONE170> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 170 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 460.6 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-170> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4203-RONE377> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 377 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 0.0 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-377> .
+
+<https://example.ac.kr/kg/2026/resource/obs/NEARBY-SEOULMETRO4203-RONE394> a kgo:Observation,
+        tXX:ProximityLink ;
+    rdfs:label "홍대입구 ↔ 상권 394 거리"@ko ;
+    prov:wasDerivedFrom kgd:16 ;
+    tXX:distanceMeters 130.3 ;
+    tXX:linkFrom <https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203> ;
+    tXX:linkTo <https://example.ac.kr/kg/2026/resource/place/RONE-394> .
+
 <https://example.ac.kr/kg/2026/resource/obs/RONE-CONV-170-2026Q2> a kgo:Observation,
         tXX:ConversionRateObservation ;
     rdfs:label "신촌/이대 전환율 2026-Q2"@ko ;
@@ -6905,6 +7274,2262 @@ kgd:16 a kgo:Dataset ;
     schema:value 0.0 ;
     schema:variableMeasured "공실률"@ko .
 
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440555-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "아현동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440555> ;
+    tXX:age10FootTraffic 1670076 ;
+    tXX:age20FootTraffic 854432 ;
+    tXX:age30FootTraffic 1389246 ;
+    tXX:age40FootTraffic 1465800 ;
+    tXX:age50FootTraffic 1084668 ;
+    tXX:age60PlusFootTraffic 1257762 ;
+    tXX:femaleFootTraffic 4449344 ;
+    tXX:footTraffic 7721984 ;
+    tXX:friFootTraffic 1115963 ;
+    tXX:maleFootTraffic 3272640 ;
+    tXX:monFootTraffic 1120974 ;
+    tXX:satFootTraffic 1044975 ;
+    tXX:sunFootTraffic 1055576 ;
+    tXX:thuFootTraffic 1129795 ;
+    tXX:time00to06FootTraffic 1991963 ;
+    tXX:time06to11FootTraffic 1648221 ;
+    tXX:time11to14FootTraffic 946658 ;
+    tXX:time14to17FootTraffic 935561 ;
+    tXX:time17to21FootTraffic 1235292 ;
+    tXX:time21to24FootTraffic 964290 ;
+    tXX:tueFootTraffic 1127417 ;
+    tXX:wedFootTraffic 1127284 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440565-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "공덕동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440565> ;
+    tXX:age10FootTraffic 1676229 ;
+    tXX:age20FootTraffic 1689835 ;
+    tXX:age30FootTraffic 2223946 ;
+    tXX:age40FootTraffic 2046852 ;
+    tXX:age50FootTraffic 1892630 ;
+    tXX:age60PlusFootTraffic 2413035 ;
+    tXX:femaleFootTraffic 6499827 ;
+    tXX:footTraffic 11942527 ;
+    tXX:friFootTraffic 1695341 ;
+    tXX:maleFootTraffic 5442700 ;
+    tXX:monFootTraffic 1720818 ;
+    tXX:satFootTraffic 1676053 ;
+    tXX:sunFootTraffic 1706337 ;
+    tXX:thuFootTraffic 1712739 ;
+    tXX:time00to06FootTraffic 3296880 ;
+    tXX:time06to11FootTraffic 2526531 ;
+    tXX:time11to14FootTraffic 1359148 ;
+    tXX:time14to17FootTraffic 1316431 ;
+    tXX:time17to21FootTraffic 1863796 ;
+    tXX:time21to24FootTraffic 1579742 ;
+    tXX:tueFootTraffic 1711047 ;
+    tXX:wedFootTraffic 1720195 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440585-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "도화동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585> ;
+    tXX:age10FootTraffic 427024 ;
+    tXX:age20FootTraffic 505654 ;
+    tXX:age30FootTraffic 793619 ;
+    tXX:age40FootTraffic 700591 ;
+    tXX:age50FootTraffic 598179 ;
+    tXX:age60PlusFootTraffic 796021 ;
+    tXX:femaleFootTraffic 2063813 ;
+    tXX:footTraffic 3821090 ;
+    tXX:friFootTraffic 550681 ;
+    tXX:maleFootTraffic 1757277 ;
+    tXX:monFootTraffic 543337 ;
+    tXX:satFootTraffic 555088 ;
+    tXX:sunFootTraffic 541342 ;
+    tXX:thuFootTraffic 544222 ;
+    tXX:time00to06FootTraffic 818735 ;
+    tXX:time06to11FootTraffic 749263 ;
+    tXX:time11to14FootTraffic 503391 ;
+    tXX:time14to17FootTraffic 516298 ;
+    tXX:time17to21FootTraffic 749084 ;
+    tXX:time21to24FootTraffic 484320 ;
+    tXX:tueFootTraffic 541793 ;
+    tXX:wedFootTraffic 544627 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440590-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "용강동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440590> ;
+    tXX:age10FootTraffic 1064698 ;
+    tXX:age20FootTraffic 578464 ;
+    tXX:age30FootTraffic 938384 ;
+    tXX:age40FootTraffic 1122481 ;
+    tXX:age50FootTraffic 859196 ;
+    tXX:age60PlusFootTraffic 956665 ;
+    tXX:femaleFootTraffic 2964517 ;
+    tXX:footTraffic 5519888 ;
+    tXX:friFootTraffic 801886 ;
+    tXX:maleFootTraffic 2555370 ;
+    tXX:monFootTraffic 795662 ;
+    tXX:satFootTraffic 770202 ;
+    tXX:sunFootTraffic 748235 ;
+    tXX:thuFootTraffic 803596 ;
+    tXX:time00to06FootTraffic 1407424 ;
+    tXX:time06to11FootTraffic 1117057 ;
+    tXX:time11to14FootTraffic 669674 ;
+    tXX:time14to17FootTraffic 680155 ;
+    tXX:time17to21FootTraffic 959012 ;
+    tXX:time21to24FootTraffic 686567 ;
+    tXX:tueFootTraffic 800393 ;
+    tXX:wedFootTraffic 799914 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440600-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "대흥동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600> ;
+    tXX:age10FootTraffic 1255931 ;
+    tXX:age20FootTraffic 2333702 ;
+    tXX:age30FootTraffic 1211765 ;
+    tXX:age40FootTraffic 1144446 ;
+    tXX:age50FootTraffic 912053 ;
+    tXX:age60PlusFootTraffic 1019360 ;
+    tXX:femaleFootTraffic 4394510 ;
+    tXX:footTraffic 7877256 ;
+    tXX:friFootTraffic 1130477 ;
+    tXX:maleFootTraffic 3482745 ;
+    tXX:monFootTraffic 1129198 ;
+    tXX:satFootTraffic 1111004 ;
+    tXX:sunFootTraffic 1063139 ;
+    tXX:thuFootTraffic 1152115 ;
+    tXX:time00to06FootTraffic 1719030 ;
+    tXX:time06to11FootTraffic 1616295 ;
+    tXX:time11to14FootTraffic 1052847 ;
+    tXX:time14to17FootTraffic 1077293 ;
+    tXX:time17to21FootTraffic 1460092 ;
+    tXX:time21to24FootTraffic 951699 ;
+    tXX:tueFootTraffic 1141412 ;
+    tXX:wedFootTraffic 1149909 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440610-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "염리동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610> ;
+    tXX:age10FootTraffic 1213419 ;
+    tXX:age20FootTraffic 774851 ;
+    tXX:age30FootTraffic 947801 ;
+    tXX:age40FootTraffic 1142533 ;
+    tXX:age50FootTraffic 831088 ;
+    tXX:age60PlusFootTraffic 905388 ;
+    tXX:femaleFootTraffic 3233964 ;
+    tXX:footTraffic 5815079 ;
+    tXX:friFootTraffic 834482 ;
+    tXX:maleFootTraffic 2581114 ;
+    tXX:monFootTraffic 837285 ;
+    tXX:satFootTraffic 800948 ;
+    tXX:sunFootTraffic 802552 ;
+    tXX:thuFootTraffic 846538 ;
+    tXX:time00to06FootTraffic 1586758 ;
+    tXX:time06to11FootTraffic 1205988 ;
+    tXX:time11to14FootTraffic 668787 ;
+    tXX:time14to17FootTraffic 653680 ;
+    tXX:time17to21FootTraffic 924870 ;
+    tXX:time21to24FootTraffic 774996 ;
+    tXX:tueFootTraffic 844504 ;
+    tXX:wedFootTraffic 848770 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440630-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "신수동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440630> ;
+    tXX:age10FootTraffic 863436 ;
+    tXX:age20FootTraffic 828699 ;
+    tXX:age30FootTraffic 744451 ;
+    tXX:age40FootTraffic 798149 ;
+    tXX:age50FootTraffic 702242 ;
+    tXX:age60PlusFootTraffic 872126 ;
+    tXX:femaleFootTraffic 2488036 ;
+    tXX:footTraffic 4809104 ;
+    tXX:friFootTraffic 678761 ;
+    tXX:maleFootTraffic 2321068 ;
+    tXX:monFootTraffic 683618 ;
+    tXX:satFootTraffic 690494 ;
+    tXX:sunFootTraffic 699922 ;
+    tXX:thuFootTraffic 684743 ;
+    tXX:time00to06FootTraffic 1261170 ;
+    tXX:time06to11FootTraffic 1001924 ;
+    tXX:time11to14FootTraffic 571979 ;
+    tXX:time14to17FootTraffic 567821 ;
+    tXX:time17to21FootTraffic 797513 ;
+    tXX:time21to24FootTraffic 608697 ;
+    tXX:tueFootTraffic 685886 ;
+    tXX:wedFootTraffic 685680 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440655-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "서강동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440655> ;
+    tXX:age10FootTraffic 974266 ;
+    tXX:age20FootTraffic 1534064 ;
+    tXX:age30FootTraffic 998377 ;
+    tXX:age40FootTraffic 918239 ;
+    tXX:age50FootTraffic 719019 ;
+    tXX:age60PlusFootTraffic 880350 ;
+    tXX:femaleFootTraffic 3186565 ;
+    tXX:footTraffic 6024315 ;
+    tXX:friFootTraffic 860663 ;
+    tXX:maleFootTraffic 2837751 ;
+    tXX:monFootTraffic 848990 ;
+    tXX:satFootTraffic 881547 ;
+    tXX:sunFootTraffic 863950 ;
+    tXX:thuFootTraffic 858498 ;
+    tXX:time00to06FootTraffic 1561340 ;
+    tXX:time06to11FootTraffic 1217039 ;
+    tXX:time11to14FootTraffic 723204 ;
+    tXX:time14to17FootTraffic 745127 ;
+    tXX:time17to21FootTraffic 1017690 ;
+    tXX:time21to24FootTraffic 759913 ;
+    tXX:tueFootTraffic 853023 ;
+    tXX:wedFootTraffic 857647 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440660-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "서교동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
+    tXX:age10FootTraffic 1902692 ;
+    tXX:age20FootTraffic 5773699 ;
+    tXX:age30FootTraffic 3587615 ;
+    tXX:age40FootTraffic 2590844 ;
+    tXX:age50FootTraffic 1743113 ;
+    tXX:age60PlusFootTraffic 1658108 ;
+    tXX:femaleFootTraffic 9619412 ;
+    tXX:footTraffic 17256069 ;
+    tXX:friFootTraffic 2561103 ;
+    tXX:maleFootTraffic 7636658 ;
+    tXX:monFootTraffic 2340417 ;
+    tXX:satFootTraffic 2768117 ;
+    tXX:sunFootTraffic 2481286 ;
+    tXX:thuFootTraffic 2392365 ;
+    tXX:time00to06FootTraffic 2960930 ;
+    tXX:time06to11FootTraffic 2830207 ;
+    tXX:time11to14FootTraffic 2555228 ;
+    tXX:time14to17FootTraffic 2944057 ;
+    tXX:time17to21FootTraffic 3891938 ;
+    tXX:time21to24FootTraffic 2073706 ;
+    tXX:tueFootTraffic 2352932 ;
+    tXX:wedFootTraffic 2359850 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440680-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "합정동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680> ;
+    tXX:age10FootTraffic 446817 ;
+    tXX:age20FootTraffic 967137 ;
+    tXX:age30FootTraffic 1089859 ;
+    tXX:age40FootTraffic 787865 ;
+    tXX:age50FootTraffic 541615 ;
+    tXX:age60PlusFootTraffic 614658 ;
+    tXX:femaleFootTraffic 2413249 ;
+    tXX:footTraffic 4447950 ;
+    tXX:friFootTraffic 653651 ;
+    tXX:maleFootTraffic 2034702 ;
+    tXX:monFootTraffic 617624 ;
+    tXX:satFootTraffic 657147 ;
+    tXX:sunFootTraffic 632400 ;
+    tXX:thuFootTraffic 635611 ;
+    tXX:time00to06FootTraffic 940135 ;
+    tXX:time06to11FootTraffic 860011 ;
+    tXX:time11to14FootTraffic 616350 ;
+    tXX:time14to17FootTraffic 621425 ;
+    tXX:time17to21FootTraffic 863150 ;
+    tXX:time21to24FootTraffic 546877 ;
+    tXX:tueFootTraffic 626904 ;
+    tXX:wedFootTraffic 624611 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440690-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "망원1동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690> ;
+    tXX:age10FootTraffic 617070 ;
+    tXX:age20FootTraffic 1271324 ;
+    tXX:age30FootTraffic 1514191 ;
+    tXX:age40FootTraffic 1180742 ;
+    tXX:age50FootTraffic 893725 ;
+    tXX:age60PlusFootTraffic 1194962 ;
+    tXX:femaleFootTraffic 3730212 ;
+    tXX:footTraffic 6672015 ;
+    tXX:friFootTraffic 935479 ;
+    tXX:maleFootTraffic 2941803 ;
+    tXX:monFootTraffic 906543 ;
+    tXX:satFootTraffic 1060923 ;
+    tXX:sunFootTraffic 1057520 ;
+    tXX:thuFootTraffic 897662 ;
+    tXX:time00to06FootTraffic 1858814 ;
+    tXX:time06to11FootTraffic 1282962 ;
+    tXX:time11to14FootTraffic 719346 ;
+    tXX:time14to17FootTraffic 756691 ;
+    tXX:time17to21FootTraffic 1132778 ;
+    tXX:time21to24FootTraffic 921426 ;
+    tXX:tueFootTraffic 907492 ;
+    tXX:wedFootTraffic 906396 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440700-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "망원2동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700> ;
+    tXX:age10FootTraffic 731054 ;
+    tXX:age20FootTraffic 763586 ;
+    tXX:age30FootTraffic 1056560 ;
+    tXX:age40FootTraffic 997271 ;
+    tXX:age50FootTraffic 911220 ;
+    tXX:age60PlusFootTraffic 1134332 ;
+    tXX:femaleFootTraffic 3089760 ;
+    tXX:footTraffic 5594024 ;
+    tXX:friFootTraffic 777731 ;
+    tXX:maleFootTraffic 2504264 ;
+    tXX:monFootTraffic 781332 ;
+    tXX:satFootTraffic 846921 ;
+    tXX:sunFootTraffic 873752 ;
+    tXX:thuFootTraffic 762115 ;
+    tXX:time00to06FootTraffic 1641744 ;
+    tXX:time06to11FootTraffic 1138089 ;
+    tXX:time11to14FootTraffic 578859 ;
+    tXX:time14to17FootTraffic 589438 ;
+    tXX:time17to21FootTraffic 886050 ;
+    tXX:time21to24FootTraffic 759843 ;
+    tXX:tueFootTraffic 776966 ;
+    tXX:wedFootTraffic 775207 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440710-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "연남동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710> ;
+    tXX:age10FootTraffic 624214 ;
+    tXX:age20FootTraffic 1644239 ;
+    tXX:age30FootTraffic 1418391 ;
+    tXX:age40FootTraffic 1101285 ;
+    tXX:age50FootTraffic 779447 ;
+    tXX:age60PlusFootTraffic 951351 ;
+    tXX:femaleFootTraffic 3704018 ;
+    tXX:footTraffic 6518927 ;
+    tXX:friFootTraffic 928662 ;
+    tXX:maleFootTraffic 2814910 ;
+    tXX:monFootTraffic 901159 ;
+    tXX:satFootTraffic 1007653 ;
+    tXX:sunFootTraffic 986150 ;
+    tXX:thuFootTraffic 895765 ;
+    tXX:time00to06FootTraffic 1629353 ;
+    tXX:time06to11FootTraffic 1254081 ;
+    tXX:time11to14FootTraffic 794701 ;
+    tXX:time14to17FootTraffic 840872 ;
+    tXX:time17to21FootTraffic 1169437 ;
+    tXX:time21to24FootTraffic 830483 ;
+    tXX:tueFootTraffic 899154 ;
+    tXX:wedFootTraffic 900384 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440720-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "성산1동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
+    tXX:age10FootTraffic 762739 ;
+    tXX:age20FootTraffic 958638 ;
+    tXX:age30FootTraffic 1157021 ;
+    tXX:age40FootTraffic 1129744 ;
+    tXX:age50FootTraffic 904300 ;
+    tXX:age60PlusFootTraffic 957062 ;
+    tXX:femaleFootTraffic 3260308 ;
+    tXX:footTraffic 5869504 ;
+    tXX:friFootTraffic 830711 ;
+    tXX:maleFootTraffic 2609196 ;
+    tXX:monFootTraffic 834066 ;
+    tXX:satFootTraffic 847313 ;
+    tXX:sunFootTraffic 863070 ;
+    tXX:thuFootTraffic 831268 ;
+    tXX:time00to06FootTraffic 1572833 ;
+    tXX:time06to11FootTraffic 1239326 ;
+    tXX:time11to14FootTraffic 686417 ;
+    tXX:time14to17FootTraffic 677125 ;
+    tXX:time17to21FootTraffic 935549 ;
+    tXX:time21to24FootTraffic 758250 ;
+    tXX:tueFootTraffic 829550 ;
+    tXX:wedFootTraffic 833523 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440730-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "성산2동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730> ;
+    tXX:age10FootTraffic 936994 ;
+    tXX:age20FootTraffic 1001752 ;
+    tXX:age30FootTraffic 1140947 ;
+    tXX:age40FootTraffic 1082659 ;
+    tXX:age50FootTraffic 956416 ;
+    tXX:age60PlusFootTraffic 1173941 ;
+    tXX:femaleFootTraffic 3556565 ;
+    tXX:footTraffic 6292712 ;
+    tXX:friFootTraffic 878346 ;
+    tXX:maleFootTraffic 2736147 ;
+    tXX:monFootTraffic 893966 ;
+    tXX:satFootTraffic 924422 ;
+    tXX:sunFootTraffic 938407 ;
+    tXX:thuFootTraffic 877782 ;
+    tXX:time00to06FootTraffic 1909591 ;
+    tXX:time06to11FootTraffic 1331668 ;
+    tXX:time11to14FootTraffic 634774 ;
+    tXX:time14to17FootTraffic 625234 ;
+    tXX:time17to21FootTraffic 934387 ;
+    tXX:time21to24FootTraffic 857057 ;
+    tXX:tueFootTraffic 890703 ;
+    tXX:wedFootTraffic 889085 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULFLOW-11440740-2026Q2> a kgo:Observation,
+        tXX:FootTrafficObservation ;
+    rdfs:label "상암동 길단위인구 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:15 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440740> ;
+    tXX:age10FootTraffic 826840 ;
+    tXX:age20FootTraffic 815095 ;
+    tXX:age30FootTraffic 1079939 ;
+    tXX:age40FootTraffic 1102425 ;
+    tXX:age50FootTraffic 801359 ;
+    tXX:age60PlusFootTraffic 762653 ;
+    tXX:femaleFootTraffic 2802281 ;
+    tXX:footTraffic 5388309 ;
+    tXX:friFootTraffic 794854 ;
+    tXX:maleFootTraffic 2586029 ;
+    tXX:monFootTraffic 807735 ;
+    tXX:satFootTraffic 668837 ;
+    tXX:sunFootTraffic 642539 ;
+    tXX:thuFootTraffic 839674 ;
+    tXX:time00to06FootTraffic 1140206 ;
+    tXX:time06to11FootTraffic 1181927 ;
+    tXX:time11to14FootTraffic 791892 ;
+    tXX:time14to17FootTraffic 758823 ;
+    tXX:time17to21FootTraffic 906157 ;
+    tXX:time21to24FootTraffic 609303 ;
+    tXX:tueFootTraffic 817415 ;
+    tXX:wedFootTraffic 817256 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440555-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "아현동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440555> ;
+    tXX:age10SalesAmount 3237344 ;
+    tXX:age10SalesCount 129 ;
+    tXX:age20SalesAmount 129408261 ;
+    tXX:age20SalesCount 4360 ;
+    tXX:age30SalesAmount 552272356 ;
+    tXX:age30SalesCount 16167 ;
+    tXX:age40SalesAmount 551618483 ;
+    tXX:age40SalesCount 16436 ;
+    tXX:age50SalesAmount 523059187 ;
+    tXX:age50SalesCount 17213 ;
+    tXX:age60PlusSalesAmount 650932710 ;
+    tXX:age60PlusSalesCount 21171 ;
+    tXX:femaleSalesAmount 963912215 ;
+    tXX:femaleSalesCount 32297 ;
+    tXX:friSalesAmount 513104261 ;
+    tXX:friSalesCount 15233 ;
+    tXX:maleSalesAmount 1446616124 ;
+    tXX:maleSalesCount 43173 ;
+    tXX:monSalesAmount 412501526 ;
+    tXX:monSalesCount 12970 ;
+    tXX:salesAmount 2966628509 ;
+    tXX:salesCount 85861 ;
+    tXX:satSalesAmount 419852946 ;
+    tXX:satSalesCount 10456 ;
+    tXX:sunSalesAmount 255194014 ;
+    tXX:sunSalesCount 5017 ;
+    tXX:thuSalesAmount 457657230 ;
+    tXX:thuSalesCount 14192 ;
+    tXX:time00to06SalesAmount 36432326 ;
+    tXX:time00to06SalesCount 670 ;
+    tXX:time06to11SalesAmount 54022583 ;
+    tXX:time06to11SalesCount 2643 ;
+    tXX:time11to14SalesAmount 1024283750 ;
+    tXX:time11to14SalesCount 40382 ;
+    tXX:time14to17SalesAmount 297407371 ;
+    tXX:time14to17SalesCount 11382 ;
+    tXX:time17to21SalesAmount 1188740542 ;
+    tXX:time17to21SalesCount 25604 ;
+    tXX:time21to24SalesAmount 365741937 ;
+    tXX:time21to24SalesCount 5180 ;
+    tXX:tueSalesAmount 429420969 ;
+    tXX:tueSalesCount 13467 ;
+    tXX:wedSalesAmount 478897563 ;
+    tXX:wedSalesCount 14526 ;
+    tXX:weekdaySalesAmount 2291581549 ;
+    tXX:weekdaySalesCount 70388 ;
+    tXX:weekendSalesAmount 675046960 ;
+    tXX:weekendSalesCount 15473 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440555-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "아현동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440555> ;
+    tXX:age10SalesAmount 1646694 ;
+    tXX:age10SalesCount 347 ;
+    tXX:age20SalesAmount 57950956 ;
+    tXX:age20SalesCount 12198 ;
+    tXX:age30SalesAmount 154281945 ;
+    tXX:age30SalesCount 30851 ;
+    tXX:age40SalesAmount 129223376 ;
+    tXX:age40SalesCount 24498 ;
+    tXX:age50SalesAmount 87219923 ;
+    tXX:age50SalesCount 14550 ;
+    tXX:age60PlusSalesAmount 59682577 ;
+    tXX:age60PlusSalesCount 8394 ;
+    tXX:femaleSalesAmount 259546535 ;
+    tXX:femaleSalesCount 45220 ;
+    tXX:friSalesAmount 111717148 ;
+    tXX:friSalesCount 17987 ;
+    tXX:maleSalesAmount 230458936 ;
+    tXX:maleSalesCount 45619 ;
+    tXX:monSalesAmount 97715601 ;
+    tXX:monSalesCount 16425 ;
+    tXX:salesAmount 630518597 ;
+    tXX:salesCount 102228 ;
+    tXX:satSalesAmount 46953894 ;
+    tXX:satSalesCount 6792 ;
+    tXX:sunSalesAmount 36033397 ;
+    tXX:sunSalesCount 4965 ;
+    tXX:thuSalesAmount 115144256 ;
+    tXX:thuSalesCount 19325 ;
+    tXX:time00to06SalesAmount 0 ;
+    tXX:time00to06SalesCount 0 ;
+    tXX:time06to11SalesAmount 156161348 ;
+    tXX:time06to11SalesCount 34009 ;
+    tXX:time11to14SalesAmount 265780365 ;
+    tXX:time11to14SalesCount 38645 ;
+    tXX:time14to17SalesAmount 137798394 ;
+    tXX:time14to17SalesCount 20063 ;
+    tXX:time17to21SalesAmount 63916734 ;
+    tXX:time17to21SalesCount 8725 ;
+    tXX:time21to24SalesAmount 6861756 ;
+    tXX:time21to24SalesCount 786 ;
+    tXX:tueSalesAmount 110522149 ;
+    tXX:tueSalesCount 18329 ;
+    tXX:wedSalesAmount 112432152 ;
+    tXX:wedSalesCount 18405 ;
+    tXX:weekdaySalesAmount 547531306 ;
+    tXX:weekdaySalesCount 90471 ;
+    tXX:weekendSalesAmount 82987291 ;
+    tXX:weekendSalesCount 11757 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440565-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "공덕동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440565> ;
+    tXX:age10SalesAmount 5940858 ;
+    tXX:age10SalesCount 301 ;
+    tXX:age20SalesAmount 588875120 ;
+    tXX:age20SalesCount 15567 ;
+    tXX:age30SalesAmount 1969288589 ;
+    tXX:age30SalesCount 47882 ;
+    tXX:age40SalesAmount 1767005468 ;
+    tXX:age40SalesCount 44392 ;
+    tXX:age50SalesAmount 2518058265 ;
+    tXX:age50SalesCount 62878 ;
+    tXX:age60PlusSalesAmount 2599152449 ;
+    tXX:age60PlusSalesCount 70224 ;
+    tXX:femaleSalesAmount 3296177255 ;
+    tXX:femaleSalesCount 92508 ;
+    tXX:friSalesAmount 2350173870 ;
+    tXX:friSalesCount 49496 ;
+    tXX:maleSalesAmount 6152143497 ;
+    tXX:maleSalesCount 148737 ;
+    tXX:monSalesAmount 1881511946 ;
+    tXX:monSalesCount 45084 ;
+    tXX:salesAmount 13412705466 ;
+    tXX:salesCount 289473 ;
+    tXX:satSalesAmount 1697326030 ;
+    tXX:satSalesCount 31184 ;
+    tXX:sunSalesAmount 878580854 ;
+    tXX:sunSalesCount 17304 ;
+    tXX:thuSalesAmount 2243979490 ;
+    tXX:thuSalesCount 50508 ;
+    tXX:time00to06SalesAmount 253966896 ;
+    tXX:time00to06SalesCount 3241 ;
+    tXX:time06to11SalesAmount 164721724 ;
+    tXX:time06to11SalesCount 8354 ;
+    tXX:time11to14SalesAmount 4419361657 ;
+    tXX:time11to14SalesCount 140296 ;
+    tXX:time14to17SalesAmount 959128736 ;
+    tXX:time14to17SalesCount 26522 ;
+    tXX:time17to21SalesAmount 5865205655 ;
+    tXX:time17to21SalesCount 90813 ;
+    tXX:time21to24SalesAmount 1750320798 ;
+    tXX:time21to24SalesCount 20247 ;
+    tXX:tueSalesAmount 2170150740 ;
+    tXX:tueSalesCount 48194 ;
+    tXX:wedSalesAmount 2190982536 ;
+    tXX:wedSalesCount 47703 ;
+    tXX:weekdaySalesAmount 10836798582 ;
+    tXX:weekdaySalesCount 240985 ;
+    tXX:weekendSalesAmount 2575906884 ;
+    tXX:weekendSalesCount 48488 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440565-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "공덕동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440565> ;
+    tXX:age10SalesAmount 2239266 ;
+    tXX:age10SalesCount 321 ;
+    tXX:age20SalesAmount 81416777 ;
+    tXX:age20SalesCount 16107 ;
+    tXX:age30SalesAmount 219600075 ;
+    tXX:age30SalesCount 39003 ;
+    tXX:age40SalesAmount 200879760 ;
+    tXX:age40SalesCount 33375 ;
+    tXX:age50SalesAmount 167567074 ;
+    tXX:age50SalesCount 27225 ;
+    tXX:age60PlusSalesAmount 102335930 ;
+    tXX:age60PlusSalesCount 15436 ;
+    tXX:femaleSalesAmount 403656314 ;
+    tXX:femaleSalesCount 66636 ;
+    tXX:friSalesAmount 167151329 ;
+    tXX:friSalesCount 23362 ;
+    tXX:maleSalesAmount 370382563 ;
+    tXX:maleSalesCount 64840 ;
+    tXX:monSalesAmount 152837394 ;
+    tXX:monSalesCount 22831 ;
+    tXX:salesAmount 977506643 ;
+    tXX:salesCount 142679 ;
+    tXX:satSalesAmount 84058369 ;
+    tXX:satSalesCount 13569 ;
+    tXX:sunSalesAmount 62279664 ;
+    tXX:sunSalesCount 9930 ;
+    tXX:thuSalesAmount 175355498 ;
+    tXX:thuSalesCount 24966 ;
+    tXX:time00to06SalesAmount 310787 ;
+    tXX:time00to06SalesCount 54 ;
+    tXX:time06to11SalesAmount 191316589 ;
+    tXX:time06to11SalesCount 43329 ;
+    tXX:time11to14SalesAmount 490289546 ;
+    tXX:time11to14SalesCount 60188 ;
+    tXX:time14to17SalesAmount 171288105 ;
+    tXX:time14to17SalesCount 26063 ;
+    tXX:time17to21SalesAmount 78059019 ;
+    tXX:time17to21SalesCount 11945 ;
+    tXX:time21to24SalesAmount 46242597 ;
+    tXX:time21to24SalesCount 1100 ;
+    tXX:tueSalesAmount 163235688 ;
+    tXX:tueSalesCount 24602 ;
+    tXX:wedSalesAmount 172588701 ;
+    tXX:wedSalesCount 23419 ;
+    tXX:weekdaySalesAmount 831168610 ;
+    tXX:weekdaySalesCount 119180 ;
+    tXX:weekendSalesAmount 146338033 ;
+    tXX:weekendSalesCount 23499 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440585-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "도화동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585> ;
+    tXX:age10SalesAmount 20699763 ;
+    tXX:age10SalesCount 875 ;
+    tXX:age20SalesAmount 1324138646 ;
+    tXX:age20SalesCount 28700 ;
+    tXX:age30SalesAmount 3724274106 ;
+    tXX:age30SalesCount 78456 ;
+    tXX:age40SalesAmount 3116566498 ;
+    tXX:age40SalesCount 61955 ;
+    tXX:age50SalesAmount 3426919074 ;
+    tXX:age50SalesCount 71809 ;
+    tXX:age60PlusSalesAmount 3049133330 ;
+    tXX:age60PlusSalesCount 65744 ;
+    tXX:femaleSalesAmount 5115864320 ;
+    tXX:femaleSalesCount 117619 ;
+    tXX:friSalesAmount 3422261937 ;
+    tXX:friSalesCount 63726 ;
+    tXX:maleSalesAmount 9545867094 ;
+    tXX:maleSalesCount 189922 ;
+    tXX:monSalesAmount 2675780341 ;
+    tXX:monSalesCount 55426 ;
+    tXX:salesAmount 20166344991 ;
+    tXX:salesCount 371713 ;
+    tXX:satSalesAmount 2792971355 ;
+    tXX:satSalesCount 42373 ;
+    tXX:sunSalesAmount 1782051024 ;
+    tXX:sunSalesCount 30016 ;
+    tXX:thuSalesAmount 3368444985 ;
+    tXX:thuSalesCount 62595 ;
+    tXX:time00to06SalesAmount 571588724 ;
+    tXX:time00to06SalesCount 7350 ;
+    tXX:time06to11SalesAmount 291920579 ;
+    tXX:time06to11SalesCount 10490 ;
+    tXX:time11to14SalesAmount 4532683168 ;
+    tXX:time11to14SalesCount 157334 ;
+    tXX:time14to17SalesAmount 1150131948 ;
+    tXX:time14to17SalesCount 27314 ;
+    tXX:time17to21SalesAmount 9876191974 ;
+    tXX:time17to21SalesCount 126087 ;
+    tXX:time21to24SalesAmount 3743828598 ;
+    tXX:time21to24SalesCount 43138 ;
+    tXX:tueSalesAmount 2946415768 ;
+    tXX:tueSalesCount 58286 ;
+    tXX:wedSalesAmount 3178419581 ;
+    tXX:wedSalesCount 59291 ;
+    tXX:weekdaySalesAmount 15591322612 ;
+    tXX:weekdaySalesCount 299324 ;
+    tXX:weekendSalesAmount 4575022379 ;
+    tXX:weekendSalesCount 72389 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440585-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "도화동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585> ;
+    tXX:age10SalesAmount 12538393 ;
+    tXX:age10SalesCount 3024 ;
+    tXX:age20SalesAmount 305141329 ;
+    tXX:age20SalesCount 56176 ;
+    tXX:age30SalesAmount 736191715 ;
+    tXX:age30SalesCount 125951 ;
+    tXX:age40SalesAmount 520498252 ;
+    tXX:age40SalesCount 82465 ;
+    tXX:age50SalesAmount 473451889 ;
+    tXX:age50SalesCount 78382 ;
+    tXX:age60PlusSalesAmount 412251911 ;
+    tXX:age60PlusSalesCount 64866 ;
+    tXX:femaleSalesAmount 1171958965 ;
+    tXX:femaleSalesCount 187470 ;
+    tXX:friSalesAmount 471520523 ;
+    tXX:friSalesCount 73009 ;
+    tXX:maleSalesAmount 1288114523 ;
+    tXX:maleSalesCount 223397 ;
+    tXX:monSalesAmount 424186101 ;
+    tXX:monSalesCount 68848 ;
+    tXX:salesAmount 2946772911 ;
+    tXX:salesCount 455354 ;
+    tXX:satSalesAmount 405115763 ;
+    tXX:satSalesCount 56543 ;
+    tXX:sunSalesAmount 270986377 ;
+    tXX:sunSalesCount 42748 ;
+    tXX:thuSalesAmount 468604292 ;
+    tXX:thuSalesCount 72616 ;
+    tXX:time00to06SalesAmount 3059087 ;
+    tXX:time00to06SalesCount 225 ;
+    tXX:time06to11SalesAmount 557599000 ;
+    tXX:time06to11SalesCount 118948 ;
+    tXX:time11to14SalesAmount 1149302879 ;
+    tXX:time11to14SalesCount 165411 ;
+    tXX:time14to17SalesAmount 594954633 ;
+    tXX:time14to17SalesCount 91283 ;
+    tXX:time17to21SalesAmount 541781444 ;
+    tXX:time17to21SalesCount 68547 ;
+    tXX:time21to24SalesAmount 100075868 ;
+    tXX:time21to24SalesCount 10940 ;
+    tXX:tueSalesAmount 454937267 ;
+    tXX:tueSalesCount 71451 ;
+    tXX:wedSalesAmount 451422588 ;
+    tXX:wedSalesCount 70139 ;
+    tXX:weekdaySalesAmount 2270670771 ;
+    tXX:weekdaySalesCount 356063 ;
+    tXX:weekendSalesAmount 676102140 ;
+    tXX:weekendSalesCount 99291 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440590-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "용강동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440590> ;
+    tXX:age10SalesAmount 8789987 ;
+    tXX:age10SalesCount 431 ;
+    tXX:age20SalesAmount 657990441 ;
+    tXX:age20SalesCount 17867 ;
+    tXX:age30SalesAmount 2519056823 ;
+    tXX:age30SalesCount 55783 ;
+    tXX:age40SalesAmount 3083978394 ;
+    tXX:age40SalesCount 63998 ;
+    tXX:age50SalesAmount 3485617088 ;
+    tXX:age50SalesCount 69959 ;
+    tXX:age60PlusSalesAmount 3262924683 ;
+    tXX:age60PlusSalesCount 80030 ;
+    tXX:femaleSalesAmount 4398035134 ;
+    tXX:femaleSalesCount 101877 ;
+    tXX:friSalesAmount 3343617474 ;
+    tXX:friSalesCount 60039 ;
+    tXX:maleSalesAmount 8620322276 ;
+    tXX:maleSalesCount 186198 ;
+    tXX:monSalesAmount 2602907275 ;
+    tXX:monSalesCount 52744 ;
+    tXX:salesAmount 19965163197 ;
+    tXX:salesCount 353634 ;
+    tXX:satSalesAmount 2922858318 ;
+    tXX:satSalesCount 42359 ;
+    tXX:sunSalesAmount 1992563170 ;
+    tXX:sunSalesCount 31438 ;
+    tXX:thuSalesAmount 3120566962 ;
+    tXX:thuSalesCount 57131 ;
+    tXX:time00to06SalesAmount 289851517 ;
+    tXX:time00to06SalesCount 5851 ;
+    tXX:time06to11SalesAmount 334125910 ;
+    tXX:time06to11SalesCount 13081 ;
+    tXX:time11to14SalesAmount 5270152284 ;
+    tXX:time11to14SalesCount 157415 ;
+    tXX:time14to17SalesAmount 1405964074 ;
+    tXX:time14to17SalesCount 31302 ;
+    tXX:time17to21SalesAmount 9828210361 ;
+    tXX:time17to21SalesCount 116570 ;
+    tXX:time21to24SalesAmount 2836859051 ;
+    tXX:time21to24SalesCount 29415 ;
+    tXX:tueSalesAmount 3002204915 ;
+    tXX:tueSalesCount 54605 ;
+    tXX:wedSalesAmount 2980445083 ;
+    tXX:wedSalesCount 55318 ;
+    tXX:weekdaySalesAmount 15049741709 ;
+    tXX:weekdaySalesCount 279837 ;
+    tXX:weekendSalesAmount 4915421488 ;
+    tXX:weekendSalesCount 73797 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440590-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "용강동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440590> ;
+    tXX:age10SalesAmount 10567819 ;
+    tXX:age10SalesCount 1059 ;
+    tXX:age20SalesAmount 232911411 ;
+    tXX:age20SalesCount 21136 ;
+    tXX:age30SalesAmount 383450606 ;
+    tXX:age30SalesCount 55533 ;
+    tXX:age40SalesAmount 315816390 ;
+    tXX:age40SalesCount 41581 ;
+    tXX:age50SalesAmount 285674681 ;
+    tXX:age50SalesCount 34331 ;
+    tXX:age60PlusSalesAmount 213856909 ;
+    tXX:age60PlusSalesCount 21215 ;
+    tXX:femaleSalesAmount 643910900 ;
+    tXX:femaleSalesCount 88222 ;
+    tXX:friSalesAmount 283896362 ;
+    tXX:friSalesCount 30870 ;
+    tXX:maleSalesAmount 798366911 ;
+    tXX:maleSalesCount 86624 ;
+    tXX:monSalesAmount 243291066 ;
+    tXX:monSalesCount 29588 ;
+    tXX:salesAmount 1763853244 ;
+    tXX:salesCount 191152 ;
+    tXX:satSalesAmount 208098273 ;
+    tXX:satSalesCount 21687 ;
+    tXX:sunSalesAmount 174339853 ;
+    tXX:sunSalesCount 15543 ;
+    tXX:thuSalesAmount 295146714 ;
+    tXX:thuSalesCount 31905 ;
+    tXX:time00to06SalesAmount 9812562 ;
+    tXX:time00to06SalesCount 408 ;
+    tXX:time06to11SalesAmount 297138771 ;
+    tXX:time06to11SalesCount 54598 ;
+    tXX:time11to14SalesAmount 665154547 ;
+    tXX:time11to14SalesCount 73987 ;
+    tXX:time14to17SalesAmount 357560023 ;
+    tXX:time14to17SalesCount 39425 ;
+    tXX:time17to21SalesAmount 248126732 ;
+    tXX:time17to21SalesCount 18798 ;
+    tXX:time21to24SalesAmount 186060609 ;
+    tXX:time21to24SalesCount 3936 ;
+    tXX:tueSalesAmount 287828454 ;
+    tXX:tueSalesCount 30984 ;
+    tXX:wedSalesAmount 271252522 ;
+    tXX:wedSalesCount 30575 ;
+    tXX:weekdaySalesAmount 1381415118 ;
+    tXX:weekdaySalesCount 153922 ;
+    tXX:weekendSalesAmount 382438126 ;
+    tXX:weekendSalesCount 37230 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440600-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "대흥동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600> ;
+    tXX:age10SalesAmount 57829078 ;
+    tXX:age10SalesCount 3787 ;
+    tXX:age20SalesAmount 910611605 ;
+    tXX:age20SalesCount 44527 ;
+    tXX:age30SalesAmount 1150138087 ;
+    tXX:age30SalesCount 43580 ;
+    tXX:age40SalesAmount 1060481749 ;
+    tXX:age40SalesCount 41457 ;
+    tXX:age50SalesAmount 1250883614 ;
+    tXX:age50SalesCount 53449 ;
+    tXX:age60PlusSalesAmount 1107990610 ;
+    tXX:age60PlusSalesCount 49975 ;
+    tXX:femaleSalesAmount 2215372270 ;
+    tXX:femaleSalesCount 96511 ;
+    tXX:friSalesAmount 1070172850 ;
+    tXX:friSalesCount 40252 ;
+    tXX:maleSalesAmount 3322562468 ;
+    tXX:maleSalesCount 140274 ;
+    tXX:monSalesAmount 842316633 ;
+    tXX:monSalesCount 39916 ;
+    tXX:salesAmount 6413044390 ;
+    tXX:salesCount 253458 ;
+    tXX:satSalesAmount 992521672 ;
+    tXX:satSalesCount 31161 ;
+    tXX:sunSalesAmount 651124045 ;
+    tXX:sunSalesCount 19585 ;
+    tXX:thuSalesAmount 957107841 ;
+    tXX:thuSalesCount 39890 ;
+    tXX:time00to06SalesAmount 38073857 ;
+    tXX:time00to06SalesCount 977 ;
+    tXX:time06to11SalesAmount 127436464 ;
+    tXX:time06to11SalesCount 8042 ;
+    tXX:time11to14SalesAmount 2352779502 ;
+    tXX:time11to14SalesCount 112045 ;
+    tXX:time14to17SalesAmount 733615385 ;
+    tXX:time14to17SalesCount 35582 ;
+    tXX:time17to21SalesAmount 2562113803 ;
+    tXX:time17to21SalesCount 83357 ;
+    tXX:time21to24SalesAmount 599025379 ;
+    tXX:time21to24SalesCount 13455 ;
+    tXX:tueSalesAmount 947325275 ;
+    tXX:tueSalesCount 41583 ;
+    tXX:wedSalesAmount 952476074 ;
+    tXX:wedSalesCount 41071 ;
+    tXX:weekdaySalesAmount 4769398673 ;
+    tXX:weekdaySalesCount 202712 ;
+    tXX:weekendSalesAmount 1643645717 ;
+    tXX:weekendSalesCount 50746 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440600-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "대흥동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600> ;
+    tXX:age10SalesAmount 43411315 ;
+    tXX:age10SalesCount 10554 ;
+    tXX:age20SalesAmount 353838787 ;
+    tXX:age20SalesCount 75848 ;
+    tXX:age30SalesAmount 315233239 ;
+    tXX:age30SalesCount 57408 ;
+    tXX:age40SalesAmount 227025666 ;
+    tXX:age40SalesCount 43297 ;
+    tXX:age50SalesAmount 240382810 ;
+    tXX:age50SalesCount 47444 ;
+    tXX:age60PlusSalesAmount 124008483 ;
+    tXX:age60PlusSalesCount 23805 ;
+    tXX:femaleSalesAmount 726381113 ;
+    tXX:femaleSalesCount 138791 ;
+    tXX:friSalesAmount 203921456 ;
+    tXX:friSalesCount 37811 ;
+    tXX:maleSalesAmount 577519183 ;
+    tXX:maleSalesCount 119563 ;
+    tXX:monSalesAmount 183721997 ;
+    tXX:monSalesCount 35969 ;
+    tXX:salesAmount 1368154591 ;
+    tXX:salesCount 261012 ;
+    tXX:satSalesAmount 231367910 ;
+    tXX:satSalesCount 41844 ;
+    tXX:sunSalesAmount 184475834 ;
+    tXX:sunSalesCount 33477 ;
+    tXX:thuSalesAmount 186412458 ;
+    tXX:thuSalesCount 36046 ;
+    tXX:time00to06SalesAmount 1847261 ;
+    tXX:time00to06SalesCount 28 ;
+    tXX:time06to11SalesAmount 227115996 ;
+    tXX:time06to11SalesCount 61484 ;
+    tXX:time11to14SalesAmount 436995642 ;
+    tXX:time11to14SalesCount 79868 ;
+    tXX:time14to17SalesAmount 405044818 ;
+    tXX:time14to17SalesCount 70209 ;
+    tXX:time17to21SalesAmount 263332774 ;
+    tXX:time17to21SalesCount 45876 ;
+    tXX:time21to24SalesAmount 33818100 ;
+    tXX:time21to24SalesCount 3547 ;
+    tXX:tueSalesAmount 193073578 ;
+    tXX:tueSalesCount 38426 ;
+    tXX:wedSalesAmount 185181358 ;
+    tXX:wedSalesCount 37439 ;
+    tXX:weekdaySalesAmount 952310847 ;
+    tXX:weekdaySalesCount 185691 ;
+    tXX:weekendSalesAmount 415843744 ;
+    tXX:weekendSalesCount 75321 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440610-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "염리동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610> ;
+    tXX:age10SalesAmount 17426034 ;
+    tXX:age10SalesCount 1120 ;
+    tXX:age20SalesAmount 281269381 ;
+    tXX:age20SalesCount 7916 ;
+    tXX:age30SalesAmount 667834390 ;
+    tXX:age30SalesCount 15533 ;
+    tXX:age40SalesAmount 607435176 ;
+    tXX:age40SalesCount 14396 ;
+    tXX:age50SalesAmount 648944756 ;
+    tXX:age50SalesCount 15305 ;
+    tXX:age60PlusSalesAmount 622081546 ;
+    tXX:age60PlusSalesCount 12472 ;
+    tXX:femaleSalesAmount 1176966739 ;
+    tXX:femaleSalesCount 29176 ;
+    tXX:friSalesAmount 602731993 ;
+    tXX:friSalesCount 12745 ;
+    tXX:maleSalesAmount 1668024543 ;
+    tXX:maleSalesCount 37569 ;
+    tXX:monSalesAmount 457003250 ;
+    tXX:monSalesCount 11174 ;
+    tXX:salesAmount 3663380053 ;
+    tXX:salesCount 77696 ;
+    tXX:satSalesAmount 597281772 ;
+    tXX:satSalesCount 10546 ;
+    tXX:sunSalesAmount 444799505 ;
+    tXX:sunSalesCount 8450 ;
+    tXX:thuSalesAmount 532247696 ;
+    tXX:thuSalesCount 11500 ;
+    tXX:time00to06SalesAmount 64357487 ;
+    tXX:time00to06SalesCount 864 ;
+    tXX:time06to11SalesAmount 23083645 ;
+    tXX:time06to11SalesCount 902 ;
+    tXX:time11to14SalesAmount 1138681082 ;
+    tXX:time11to14SalesCount 33135 ;
+    tXX:time14to17SalesAmount 256807224 ;
+    tXX:time14to17SalesCount 7442 ;
+    tXX:time17to21SalesAmount 1592004244 ;
+    tXX:time17to21SalesCount 27979 ;
+    tXX:time21to24SalesAmount 588446371 ;
+    tXX:time21to24SalesCount 7374 ;
+    tXX:tueSalesAmount 511254482 ;
+    tXX:tueSalesCount 11843 ;
+    tXX:wedSalesAmount 518061355 ;
+    tXX:wedSalesCount 11438 ;
+    tXX:weekdaySalesAmount 2621298776 ;
+    tXX:weekdaySalesCount 58700 ;
+    tXX:weekendSalesAmount 1042081277 ;
+    tXX:weekendSalesCount 18996 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440610-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "염리동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610> ;
+    tXX:age10SalesAmount 9822191 ;
+    tXX:age10SalesCount 2110 ;
+    tXX:age20SalesAmount 188206888 ;
+    tXX:age20SalesCount 18951 ;
+    tXX:age30SalesAmount 495257080 ;
+    tXX:age30SalesCount 46176 ;
+    tXX:age40SalesAmount 348682840 ;
+    tXX:age40SalesCount 33142 ;
+    tXX:age50SalesAmount 244578073 ;
+    tXX:age50SalesCount 24649 ;
+    tXX:age60PlusSalesAmount 101696469 ;
+    tXX:age60PlusSalesCount 9704 ;
+    tXX:femaleSalesAmount 863112351 ;
+    tXX:femaleSalesCount 84625 ;
+    tXX:friSalesAmount 265779226 ;
+    tXX:friSalesCount 22427 ;
+    tXX:maleSalesAmount 525131189 ;
+    tXX:maleSalesCount 50100 ;
+    tXX:monSalesAmount 211841399 ;
+    tXX:monSalesCount 19945 ;
+    tXX:salesAmount 1652017720 ;
+    tXX:salesCount 146070 ;
+    tXX:satSalesAmount 274399898 ;
+    tXX:satSalesCount 24215 ;
+    tXX:sunSalesAmount 220168847 ;
+    tXX:sunSalesCount 21025 ;
+    tXX:thuSalesAmount 218307903 ;
+    tXX:thuSalesCount 18571 ;
+    tXX:time00to06SalesAmount 0 ;
+    tXX:time00to06SalesCount 0 ;
+    tXX:time06to11SalesAmount 231774505 ;
+    tXX:time06to11SalesCount 24334 ;
+    tXX:time11to14SalesAmount 667946933 ;
+    tXX:time11to14SalesCount 56642 ;
+    tXX:time14to17SalesAmount 325974085 ;
+    tXX:time14to17SalesCount 36709 ;
+    tXX:time17to21SalesAmount 328361189 ;
+    tXX:time17to21SalesCount 26195 ;
+    tXX:time21to24SalesAmount 97961008 ;
+    tXX:time21to24SalesCount 2190 ;
+    tXX:tueSalesAmount 227437564 ;
+    tXX:tueSalesCount 19878 ;
+    tXX:wedSalesAmount 234082883 ;
+    tXX:wedSalesCount 20009 ;
+    tXX:weekdaySalesAmount 1157448975 ;
+    tXX:weekdaySalesCount 100830 ;
+    tXX:weekendSalesAmount 494568745 ;
+    tXX:weekendSalesCount 45240 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440630-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "신수동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440630> ;
+    tXX:age10SalesAmount 7644681 ;
+    tXX:age10SalesCount 614 ;
+    tXX:age20SalesAmount 215453040 ;
+    tXX:age20SalesCount 8458 ;
+    tXX:age30SalesAmount 341814138 ;
+    tXX:age30SalesCount 13629 ;
+    tXX:age40SalesAmount 341414942 ;
+    tXX:age40SalesCount 13429 ;
+    tXX:age50SalesAmount 418752682 ;
+    tXX:age50SalesCount 16461 ;
+    tXX:age60PlusSalesAmount 464212426 ;
+    tXX:age60PlusSalesCount 18945 ;
+    tXX:femaleSalesAmount 686873207 ;
+    tXX:femaleSalesCount 27311 ;
+    tXX:friSalesAmount 372155437 ;
+    tXX:friSalesCount 13204 ;
+    tXX:maleSalesAmount 1102418700 ;
+    tXX:maleSalesCount 44228 ;
+    tXX:monSalesAmount 310185768 ;
+    tXX:monSalesCount 11969 ;
+    tXX:salesAmount 2225668809 ;
+    tXX:salesCount 77980 ;
+    tXX:satSalesAmount 278494694 ;
+    tXX:satSalesCount 7687 ;
+    tXX:sunSalesAmount 175718092 ;
+    tXX:sunSalesCount 4466 ;
+    tXX:thuSalesAmount 385197714 ;
+    tXX:thuSalesCount 13956 ;
+    tXX:time00to06SalesAmount 45159636 ;
+    tXX:time00to06SalesCount 708 ;
+    tXX:time06to11SalesAmount 16343647 ;
+    tXX:time06to11SalesCount 1099 ;
+    tXX:time11to14SalesAmount 885301461 ;
+    tXX:time11to14SalesCount 42385 ;
+    tXX:time14to17SalesAmount 162128446 ;
+    tXX:time14to17SalesCount 7509 ;
+    tXX:time17to21SalesAmount 810097911 ;
+    tXX:time17to21SalesCount 22822 ;
+    tXX:time21to24SalesAmount 306637708 ;
+    tXX:time21to24SalesCount 3457 ;
+    tXX:tueSalesAmount 363035292 ;
+    tXX:tueSalesCount 13380 ;
+    tXX:wedSalesAmount 340881812 ;
+    tXX:wedSalesCount 13318 ;
+    tXX:weekdaySalesAmount 1771456023 ;
+    tXX:weekdaySalesCount 65827 ;
+    tXX:weekendSalesAmount 454212786 ;
+    tXX:weekendSalesCount 12153 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440630-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "신수동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440630> ;
+    tXX:age10SalesAmount 2114288 ;
+    tXX:age10SalesCount 373 ;
+    tXX:age20SalesAmount 118375886 ;
+    tXX:age20SalesCount 13228 ;
+    tXX:age30SalesAmount 237823058 ;
+    tXX:age30SalesCount 29844 ;
+    tXX:age40SalesAmount 204447754 ;
+    tXX:age40SalesCount 25194 ;
+    tXX:age50SalesAmount 197652301 ;
+    tXX:age50SalesCount 22886 ;
+    tXX:age60PlusSalesAmount 147424306 ;
+    tXX:age60PlusSalesCount 13723 ;
+    tXX:femaleSalesAmount 548260394 ;
+    tXX:femaleSalesCount 65990 ;
+    tXX:friSalesAmount 124376681 ;
+    tXX:friSalesCount 14419 ;
+    tXX:maleSalesAmount 359577200 ;
+    tXX:maleSalesCount 39262 ;
+    tXX:monSalesAmount 130072851 ;
+    tXX:monSalesCount 15818 ;
+    tXX:salesAmount 943968243 ;
+    tXX:salesCount 109336 ;
+    tXX:satSalesAmount 138101188 ;
+    tXX:satSalesCount 13990 ;
+    tXX:sunSalesAmount 141604842 ;
+    tXX:sunSalesCount 14784 ;
+    tXX:thuSalesAmount 130349672 ;
+    tXX:thuSalesCount 16346 ;
+    tXX:time00to06SalesAmount 321531 ;
+    tXX:time00to06SalesCount 6 ;
+    tXX:time06to11SalesAmount 167632488 ;
+    tXX:time06to11SalesCount 25740 ;
+    tXX:time11to14SalesAmount 341247801 ;
+    tXX:time11to14SalesCount 36527 ;
+    tXX:time14to17SalesAmount 266696180 ;
+    tXX:time14to17SalesCount 28725 ;
+    tXX:time17to21SalesAmount 159299262 ;
+    tXX:time17to21SalesCount 17389 ;
+    tXX:time21to24SalesAmount 8770981 ;
+    tXX:time21to24SalesCount 949 ;
+    tXX:tueSalesAmount 150656770 ;
+    tXX:tueSalesCount 17409 ;
+    tXX:wedSalesAmount 128806239 ;
+    tXX:wedSalesCount 16570 ;
+    tXX:weekdaySalesAmount 664262213 ;
+    tXX:weekdaySalesCount 80562 ;
+    tXX:weekendSalesAmount 279706030 ;
+    tXX:weekendSalesCount 28774 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440655-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "서강동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440655> ;
+    tXX:age10SalesAmount 62777339 ;
+    tXX:age10SalesCount 4159 ;
+    tXX:age20SalesAmount 1430136345 ;
+    tXX:age20SalesCount 59282 ;
+    tXX:age30SalesAmount 1432247117 ;
+    tXX:age30SalesCount 41018 ;
+    tXX:age40SalesAmount 913123269 ;
+    tXX:age40SalesCount 24999 ;
+    tXX:age50SalesAmount 928431670 ;
+    tXX:age50SalesCount 29008 ;
+    tXX:age60PlusSalesAmount 555762556 ;
+    tXX:age60PlusSalesCount 18122 ;
+    tXX:femaleSalesAmount 2154271342 ;
+    tXX:femaleSalesCount 79090 ;
+    tXX:friSalesAmount 1132757277 ;
+    tXX:friSalesCount 30314 ;
+    tXX:maleSalesAmount 3168206956 ;
+    tXX:maleSalesCount 97496 ;
+    tXX:monSalesAmount 753111510 ;
+    tXX:monSalesCount 27270 ;
+    tXX:salesAmount 6287624766 ;
+    tXX:salesCount 190849 ;
+    tXX:satSalesAmount 1129223549 ;
+    tXX:satSalesCount 26276 ;
+    tXX:sunSalesAmount 736801967 ;
+    tXX:sunSalesCount 20445 ;
+    tXX:thuSalesAmount 885442311 ;
+    tXX:thuSalesCount 28731 ;
+    tXX:time00to06SalesAmount 436090803 ;
+    tXX:time00to06SalesCount 10944 ;
+    tXX:time06to11SalesAmount 121952523 ;
+    tXX:time06to11SalesCount 9469 ;
+    tXX:time11to14SalesAmount 1241696959 ;
+    tXX:time11to14SalesCount 67411 ;
+    tXX:time14to17SalesAmount 448188834 ;
+    tXX:time14to17SalesCount 20193 ;
+    tXX:time17to21SalesAmount 2612294704 ;
+    tXX:time17to21SalesCount 61445 ;
+    tXX:time21to24SalesAmount 1427400943 ;
+    tXX:time21to24SalesCount 21387 ;
+    tXX:tueSalesAmount 815743074 ;
+    tXX:tueSalesCount 29299 ;
+    tXX:wedSalesAmount 834545078 ;
+    tXX:wedSalesCount 28514 ;
+    tXX:weekdaySalesAmount 4421599250 ;
+    tXX:weekdaySalesCount 144128 ;
+    tXX:weekendSalesAmount 1866025516 ;
+    tXX:weekendSalesCount 46721 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440655-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "서강동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440655> ;
+    tXX:age10SalesAmount 61290907 ;
+    tXX:age10SalesCount 10476 ;
+    tXX:age20SalesAmount 1193749796 ;
+    tXX:age20SalesCount 173251 ;
+    tXX:age30SalesAmount 793764951 ;
+    tXX:age30SalesCount 92038 ;
+    tXX:age40SalesAmount 496859815 ;
+    tXX:age40SalesCount 38744 ;
+    tXX:age50SalesAmount 363480214 ;
+    tXX:age50SalesCount 47687 ;
+    tXX:age60PlusSalesAmount 190261596 ;
+    tXX:age60PlusSalesCount 20420 ;
+    tXX:femaleSalesAmount 1697357142 ;
+    tXX:femaleSalesCount 220518 ;
+    tXX:friSalesAmount 517653112 ;
+    tXX:friSalesCount 57627 ;
+    tXX:maleSalesAmount 1402050136 ;
+    tXX:maleSalesCount 162094 ;
+    tXX:monSalesAmount 432144095 ;
+    tXX:monSalesCount 53344 ;
+    tXX:salesAmount 3294383412 ;
+    tXX:salesCount 391262 ;
+    tXX:satSalesAmount 551914706 ;
+    tXX:satSalesCount 55606 ;
+    tXX:sunSalesAmount 466791658 ;
+    tXX:sunSalesCount 49812 ;
+    tXX:thuSalesAmount 430453078 ;
+    tXX:thuSalesCount 57261 ;
+    tXX:time00to06SalesAmount 97102849 ;
+    tXX:time00to06SalesCount 4914 ;
+    tXX:time06to11SalesAmount 326310692 ;
+    tXX:time06to11SalesCount 55988 ;
+    tXX:time11to14SalesAmount 875534919 ;
+    tXX:time11to14SalesCount 120168 ;
+    tXX:time14to17SalesAmount 883384195 ;
+    tXX:time14to17SalesCount 105530 ;
+    tXX:time17to21SalesAmount 843410429 ;
+    tXX:time17to21SalesCount 88227 ;
+    tXX:time21to24SalesAmount 268640328 ;
+    tXX:time21to24SalesCount 16435 ;
+    tXX:tueSalesAmount 472266516 ;
+    tXX:tueSalesCount 58892 ;
+    tXX:wedSalesAmount 423160247 ;
+    tXX:wedSalesCount 58720 ;
+    tXX:weekdaySalesAmount 2275677048 ;
+    tXX:weekdaySalesCount 285844 ;
+    tXX:weekendSalesAmount 1018706364 ;
+    tXX:weekendSalesCount 105418 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440660-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "서교동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
+    tXX:age10SalesAmount 1600121784 ;
+    tXX:age10SalesCount 58372 ;
+    tXX:age20SalesAmount 20202571867 ;
+    tXX:age20SalesCount 601254 ;
+    tXX:age30SalesAmount 15435610309 ;
+    tXX:age30SalesCount 393045 ;
+    tXX:age40SalesAmount 7414501548 ;
+    tXX:age40SalesCount 204661 ;
+    tXX:age50SalesAmount 7490694969 ;
+    tXX:age50SalesCount 235657 ;
+    tXX:age60PlusSalesAmount 4816655446 ;
+    tXX:age60PlusSalesCount 147537 ;
+    tXX:femaleSalesAmount 25996278522 ;
+    tXX:femaleSalesCount 820335 ;
+    tXX:friSalesAmount 10412733887 ;
+    tXX:friSalesCount 276036 ;
+    tXX:maleSalesAmount 30963877451 ;
+    tXX:maleSalesCount 820180 ;
+    tXX:monSalesAmount 7742046538 ;
+    tXX:monSalesCount 240839 ;
+    tXX:salesAmount 65151207230 ;
+    tXX:salesCount 1777643 ;
+    tXX:satSalesAmount 13075049264 ;
+    tXX:satSalesCount 305097 ;
+    tXX:sunSalesAmount 9648791363 ;
+    tXX:sunSalesCount 232025 ;
+    tXX:thuSalesAmount 8393499205 ;
+    tXX:thuSalesCount 244528 ;
+    tXX:time00to06SalesAmount 8123307538 ;
+    tXX:time00to06SalesCount 180764 ;
+    tXX:time06to11SalesAmount 1166425752 ;
+    tXX:time06to11SalesCount 42586 ;
+    tXX:time11to14SalesAmount 12964900804 ;
+    tXX:time11to14SalesCount 556476 ;
+    tXX:time14to17SalesAmount 5439279204 ;
+    tXX:time14to17SalesCount 203850 ;
+    tXX:time17to21SalesAmount 22937109601 ;
+    tXX:time17to21SalesCount 537383 ;
+    tXX:time21to24SalesAmount 14520184331 ;
+    tXX:time21to24SalesCount 256584 ;
+    tXX:tueSalesAmount 7881757286 ;
+    tXX:tueSalesCount 239075 ;
+    tXX:wedSalesAmount 7997329687 ;
+    tXX:wedSalesCount 240043 ;
+    tXX:weekdaySalesAmount 42427366603 ;
+    tXX:weekdaySalesCount 1240521 ;
+    tXX:weekendSalesAmount 22723840627 ;
+    tXX:weekendSalesCount 537122 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440660-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "서교동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
+    tXX:age10SalesAmount 837642831 ;
+    tXX:age10SalesCount 90661 ;
+    tXX:age20SalesAmount 10986085088 ;
+    tXX:age20SalesCount 1221165 ;
+    tXX:age30SalesAmount 7590061916 ;
+    tXX:age30SalesCount 818150 ;
+    tXX:age40SalesAmount 3631239697 ;
+    tXX:age40SalesCount 376833 ;
+    tXX:age50SalesAmount 2993435410 ;
+    tXX:age50SalesCount 347410 ;
+    tXX:age60PlusSalesAmount 1172749732 ;
+    tXX:age60PlusSalesCount 131271 ;
+    tXX:femaleSalesAmount 16903545051 ;
+    tXX:femaleSalesCount 1823138 ;
+    tXX:friSalesAmount 4435684050 ;
+    tXX:friSalesCount 465335 ;
+    tXX:maleSalesAmount 10307669657 ;
+    tXX:maleSalesCount 1162337 ;
+    tXX:monSalesAmount 3132355766 ;
+    tXX:monSalesCount 382987 ;
+    tXX:salesAmount 29055188146 ;
+    tXX:salesCount 3099747 ;
+    tXX:satSalesAmount 6236212950 ;
+    tXX:satSalesCount 563354 ;
+    tXX:sunSalesAmount 4849083409 ;
+    tXX:sunSalesCount 471230 ;
+    tXX:thuSalesAmount 3462141771 ;
+    tXX:thuSalesCount 405112 ;
+    tXX:time00to06SalesAmount 427730256 ;
+    tXX:time00to06SalesCount 22372 ;
+    tXX:time06to11SalesAmount 1917812483 ;
+    tXX:time06to11SalesCount 383391 ;
+    tXX:time11to14SalesAmount 7289408026 ;
+    tXX:time11to14SalesCount 863537 ;
+    tXX:time14to17SalesAmount 8656347051 ;
+    tXX:time14to17SalesCount 889393 ;
+    tXX:time17to21SalesAmount 8698351183 ;
+    tXX:time17to21SalesCount 791350 ;
+    tXX:time21to24SalesAmount 2065539147 ;
+    tXX:time21to24SalesCount 149704 ;
+    tXX:tueSalesAmount 3441427498 ;
+    tXX:tueSalesCount 406082 ;
+    tXX:wedSalesAmount 3498282702 ;
+    tXX:wedSalesCount 405647 ;
+    tXX:weekdaySalesAmount 17969891787 ;
+    tXX:weekdaySalesCount 2065163 ;
+    tXX:weekendSalesAmount 11085296359 ;
+    tXX:weekendSalesCount 1034584 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440680-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "합정동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680> ;
+    tXX:age10SalesAmount 53304419 ;
+    tXX:age10SalesCount 1625 ;
+    tXX:age20SalesAmount 2809962114 ;
+    tXX:age20SalesCount 61283 ;
+    tXX:age30SalesAmount 4116976200 ;
+    tXX:age30SalesCount 89174 ;
+    tXX:age40SalesAmount 1915371719 ;
+    tXX:age40SalesCount 46123 ;
+    tXX:age50SalesAmount 1866060327 ;
+    tXX:age50SalesCount 45551 ;
+    tXX:age60PlusSalesAmount 1575924366 ;
+    tXX:age60PlusSalesCount 40857 ;
+    tXX:femaleSalesAmount 5305042699 ;
+    tXX:femaleSalesCount 128101 ;
+    tXX:friSalesAmount 2554428899 ;
+    tXX:friSalesCount 52800 ;
+    tXX:maleSalesAmount 7032556446 ;
+    tXX:maleSalesCount 156499 ;
+    tXX:monSalesAmount 1741290628 ;
+    tXX:monSalesCount 42445 ;
+    tXX:salesAmount 14476325325 ;
+    tXX:salesCount 316792 ;
+    tXX:satSalesAmount 2553104346 ;
+    tXX:satSalesCount 48142 ;
+    tXX:sunSalesAmount 1930430742 ;
+    tXX:sunSalesCount 40502 ;
+    tXX:thuSalesAmount 2048616461 ;
+    tXX:thuSalesCount 45753 ;
+    tXX:time00to06SalesAmount 668216380 ;
+    tXX:time00to06SalesCount 11811 ;
+    tXX:time06to11SalesAmount 191791736 ;
+    tXX:time06to11SalesCount 5737 ;
+    tXX:time11to14SalesAmount 2908535554 ;
+    tXX:time11to14SalesCount 107842 ;
+    tXX:time14to17SalesAmount 1024187504 ;
+    tXX:time14to17SalesCount 30429 ;
+    tXX:time17to21SalesAmount 6531674535 ;
+    tXX:time17to21SalesCount 115969 ;
+    tXX:time21to24SalesAmount 3151919616 ;
+    tXX:time21to24SalesCount 45004 ;
+    tXX:tueSalesAmount 1789913680 ;
+    tXX:tueSalesCount 43659 ;
+    tXX:wedSalesAmount 1858540569 ;
+    tXX:wedSalesCount 43491 ;
+    tXX:weekdaySalesAmount 9992790237 ;
+    tXX:weekdaySalesCount 228148 ;
+    tXX:weekendSalesAmount 4483535088 ;
+    tXX:weekendSalesCount 88644 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440680-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "합정동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680> ;
+    tXX:age10SalesAmount 23354602 ;
+    tXX:age10SalesCount 3088 ;
+    tXX:age20SalesAmount 1249309154 ;
+    tXX:age20SalesCount 145864 ;
+    tXX:age30SalesAmount 1517234974 ;
+    tXX:age30SalesCount 187126 ;
+    tXX:age40SalesAmount 547173301 ;
+    tXX:age40SalesCount 80277 ;
+    tXX:age50SalesAmount 468465045 ;
+    tXX:age50SalesCount 61249 ;
+    tXX:age60PlusSalesAmount 254051958 ;
+    tXX:age60PlusSalesCount 34259 ;
+    tXX:femaleSalesAmount 2560637579 ;
+    tXX:femaleSalesCount 301615 ;
+    tXX:friSalesAmount 690826625 ;
+    tXX:friSalesCount 84672 ;
+    tXX:maleSalesAmount 1498951451 ;
+    tXX:maleSalesCount 210247 ;
+    tXX:monSalesAmount 519183643 ;
+    tXX:monSalesCount 69071 ;
+    tXX:salesAmount 4482098790 ;
+    tXX:salesCount 537415 ;
+    tXX:satSalesAmount 841115826 ;
+    tXX:satSalesCount 87929 ;
+    tXX:sunSalesAmount 725994318 ;
+    tXX:sunSalesCount 76509 ;
+    tXX:thuSalesAmount 549095892 ;
+    tXX:thuSalesCount 74275 ;
+    tXX:time00to06SalesAmount 48381683 ;
+    tXX:time00to06SalesCount 356 ;
+    tXX:time06to11SalesAmount 526322581 ;
+    tXX:time06to11SalesCount 113934 ;
+    tXX:time11to14SalesAmount 1414279943 ;
+    tXX:time11to14SalesCount 161476 ;
+    tXX:time14to17SalesAmount 1138232162 ;
+    tXX:time14to17SalesCount 136300 ;
+    tXX:time17to21SalesAmount 1044869086 ;
+    tXX:time17to21SalesCount 112644 ;
+    tXX:time21to24SalesAmount 310013335 ;
+    tXX:time21to24SalesCount 12705 ;
+    tXX:tueSalesAmount 513901614 ;
+    tXX:tueSalesCount 71287 ;
+    tXX:wedSalesAmount 641980872 ;
+    tXX:wedSalesCount 73672 ;
+    tXX:weekdaySalesAmount 2914988646 ;
+    tXX:weekdaySalesCount 372977 ;
+    tXX:weekendSalesAmount 1567110144 ;
+    tXX:weekendSalesCount 164438 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440690-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "망원1동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690> ;
+    tXX:age10SalesAmount 38911712 ;
+    tXX:age10SalesCount 1796 ;
+    tXX:age20SalesAmount 1985400863 ;
+    tXX:age20SalesCount 68410 ;
+    tXX:age30SalesAmount 3173723046 ;
+    tXX:age30SalesCount 98785 ;
+    tXX:age40SalesAmount 1791219289 ;
+    tXX:age40SalesCount 62304 ;
+    tXX:age50SalesAmount 1813221435 ;
+    tXX:age50SalesCount 63462 ;
+    tXX:age60PlusSalesAmount 1413942315 ;
+    tXX:age60PlusSalesCount 50897 ;
+    tXX:femaleSalesAmount 4641251382 ;
+    tXX:femaleSalesCount 170535 ;
+    tXX:friSalesAmount 1698488792 ;
+    tXX:friSalesCount 53001 ;
+    tXX:maleSalesAmount 5575430979 ;
+    tXX:maleSalesCount 175134 ;
+    tXX:monSalesAmount 1162874143 ;
+    tXX:monSalesCount 40536 ;
+    tXX:salesAmount 11024679280 ;
+    tXX:salesCount 360672 ;
+    tXX:satSalesAmount 2312685555 ;
+    tXX:satSalesCount 70012 ;
+    tXX:sunSalesAmount 1982501077 ;
+    tXX:sunSalesCount 64301 ;
+    tXX:thuSalesAmount 1298457287 ;
+    tXX:thuSalesCount 43830 ;
+    tXX:time00to06SalesAmount 543656139 ;
+    tXX:time00to06SalesCount 8438 ;
+    tXX:time06to11SalesAmount 147241163 ;
+    tXX:time06to11SalesCount 9519 ;
+    tXX:time11to14SalesAmount 2379327718 ;
+    tXX:time11to14SalesCount 112504 ;
+    tXX:time14to17SalesAmount 1490605278 ;
+    tXX:time14to17SalesCount 69345 ;
+    tXX:time17to21SalesAmount 4474494378 ;
+    tXX:time17to21SalesCount 127181 ;
+    tXX:time21to24SalesAmount 1989354604 ;
+    tXX:time21to24SalesCount 33685 ;
+    tXX:tueSalesAmount 1277981000 ;
+    tXX:tueSalesCount 43674 ;
+    tXX:wedSalesAmount 1291691426 ;
+    tXX:wedSalesCount 45318 ;
+    tXX:weekdaySalesAmount 6729492648 ;
+    tXX:weekdaySalesCount 226359 ;
+    tXX:weekendSalesAmount 4295186632 ;
+    tXX:weekendSalesCount 134313 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440690-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "망원1동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690> ;
+    tXX:age10SalesAmount 18434211 ;
+    tXX:age10SalesCount 2269 ;
+    tXX:age20SalesAmount 707337049 ;
+    tXX:age20SalesCount 77535 ;
+    tXX:age30SalesAmount 715831120 ;
+    tXX:age30SalesCount 95884 ;
+    tXX:age40SalesAmount 288172530 ;
+    tXX:age40SalesCount 41869 ;
+    tXX:age50SalesAmount 239651073 ;
+    tXX:age50SalesCount 35085 ;
+    tXX:age60PlusSalesAmount 110636266 ;
+    tXX:age60PlusSalesCount 18147 ;
+    tXX:femaleSalesAmount 1335722396 ;
+    tXX:femaleSalesCount 155056 ;
+    tXX:friSalesAmount 312953114 ;
+    tXX:friSalesCount 39525 ;
+    tXX:maleSalesAmount 744339857 ;
+    tXX:maleSalesCount 115733 ;
+    tXX:monSalesAmount 233645159 ;
+    tXX:monSalesCount 31880 ;
+    tXX:salesAmount 2127832594 ;
+    tXX:salesCount 274706 ;
+    tXX:satSalesAmount 504478915 ;
+    tXX:satSalesCount 57347 ;
+    tXX:sunSalesAmount 422953637 ;
+    tXX:sunSalesCount 49485 ;
+    tXX:thuSalesAmount 208755855 ;
+    tXX:thuSalesCount 30830 ;
+    tXX:time00to06SalesAmount 21924790 ;
+    tXX:time00to06SalesCount 607 ;
+    tXX:time06to11SalesAmount 168568507 ;
+    tXX:time06to11SalesCount 36482 ;
+    tXX:time11to14SalesAmount 615572509 ;
+    tXX:time11to14SalesCount 76966 ;
+    tXX:time14to17SalesAmount 690406928 ;
+    tXX:time14to17SalesCount 83626 ;
+    tXX:time17to21SalesAmount 510289500 ;
+    tXX:time17to21SalesCount 64888 ;
+    tXX:time21to24SalesAmount 121070360 ;
+    tXX:time21to24SalesCount 12137 ;
+    tXX:tueSalesAmount 216442691 ;
+    tXX:tueSalesCount 32178 ;
+    tXX:wedSalesAmount 228603223 ;
+    tXX:wedSalesCount 33461 ;
+    tXX:weekdaySalesAmount 1200400042 ;
+    tXX:weekdaySalesCount 167874 ;
+    tXX:weekendSalesAmount 927432552 ;
+    tXX:weekendSalesCount 106832 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440700-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "망원2동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700> ;
+    tXX:age10SalesAmount 5510410 ;
+    tXX:age10SalesCount 219 ;
+    tXX:age20SalesAmount 416533318 ;
+    tXX:age20SalesCount 11143 ;
+    tXX:age30SalesAmount 912426453 ;
+    tXX:age30SalesCount 24343 ;
+    tXX:age40SalesAmount 701460970 ;
+    tXX:age40SalesCount 18442 ;
+    tXX:age50SalesAmount 789657562 ;
+    tXX:age50SalesCount 21472 ;
+    tXX:age60PlusSalesAmount 669845577 ;
+    tXX:age60PlusSalesCount 20685 ;
+    tXX:femaleSalesAmount 1329934256 ;
+    tXX:femaleSalesCount 39820 ;
+    tXX:friSalesAmount 615217207 ;
+    tXX:friSalesCount 15928 ;
+    tXX:maleSalesAmount 2165500035 ;
+    tXX:maleSalesCount 56484 ;
+    tXX:monSalesAmount 429474424 ;
+    tXX:monSalesCount 13585 ;
+    tXX:salesAmount 3887060984 ;
+    tXX:salesCount 102623 ;
+    tXX:satSalesAmount 848769329 ;
+    tXX:satSalesCount 18388 ;
+    tXX:sunSalesAmount 563365858 ;
+    tXX:sunSalesCount 13732 ;
+    tXX:thuSalesAmount 504270920 ;
+    tXX:thuSalesCount 13659 ;
+    tXX:time00to06SalesAmount 136037258 ;
+    tXX:time00to06SalesCount 2298 ;
+    tXX:time06to11SalesAmount 76343317 ;
+    tXX:time06to11SalesCount 3785 ;
+    tXX:time11to14SalesAmount 722256730 ;
+    tXX:time11to14SalesCount 29397 ;
+    tXX:time14to17SalesAmount 344800930 ;
+    tXX:time14to17SalesCount 13857 ;
+    tXX:time17to21SalesAmount 1761835495 ;
+    tXX:time17to21SalesCount 39669 ;
+    tXX:time21to24SalesAmount 845787254 ;
+    tXX:time21to24SalesCount 13617 ;
+    tXX:tueSalesAmount 442970472 ;
+    tXX:tueSalesCount 13601 ;
+    tXX:wedSalesAmount 482992774 ;
+    tXX:wedSalesCount 13730 ;
+    tXX:weekdaySalesAmount 2474925797 ;
+    tXX:weekdaySalesCount 70503 ;
+    tXX:weekendSalesAmount 1412135187 ;
+    tXX:weekendSalesCount 32120 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440700-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "망원2동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700> ;
+    tXX:age10SalesAmount 3263251 ;
+    tXX:age10SalesCount 630 ;
+    tXX:age20SalesAmount 128421226 ;
+    tXX:age20SalesCount 17382 ;
+    tXX:age30SalesAmount 177248954 ;
+    tXX:age30SalesCount 24272 ;
+    tXX:age40SalesAmount 110588205 ;
+    tXX:age40SalesCount 15997 ;
+    tXX:age50SalesAmount 111488288 ;
+    tXX:age50SalesCount 16634 ;
+    tXX:age60PlusSalesAmount 57345886 ;
+    tXX:age60PlusSalesCount 7834 ;
+    tXX:femaleSalesAmount 348681672 ;
+    tXX:femaleSalesCount 46440 ;
+    tXX:friSalesAmount 87119560 ;
+    tXX:friSalesCount 12265 ;
+    tXX:maleSalesAmount 239674137 ;
+    tXX:maleSalesCount 36310 ;
+    tXX:monSalesAmount 66805452 ;
+    tXX:monSalesCount 9999 ;
+    tXX:salesAmount 607062772 ;
+    tXX:salesCount 84480 ;
+    tXX:satSalesAmount 122910099 ;
+    tXX:satSalesCount 15688 ;
+    tXX:sunSalesAmount 114022883 ;
+    tXX:sunSalesCount 14539 ;
+    tXX:thuSalesAmount 71404229 ;
+    tXX:thuSalesCount 10558 ;
+    tXX:time00to06SalesAmount 0 ;
+    tXX:time00to06SalesCount 0 ;
+    tXX:time06to11SalesAmount 60286222 ;
+    tXX:time06to11SalesCount 11586 ;
+    tXX:time11to14SalesAmount 180560805 ;
+    tXX:time11to14SalesCount 24720 ;
+    tXX:time14to17SalesAmount 202612067 ;
+    tXX:time14to17SalesCount 26059 ;
+    tXX:time17to21SalesAmount 139529526 ;
+    tXX:time17to21SalesCount 18811 ;
+    tXX:time21to24SalesAmount 24074152 ;
+    tXX:time21to24SalesCount 3304 ;
+    tXX:tueSalesAmount 80542220 ;
+    tXX:tueSalesCount 11496 ;
+    tXX:wedSalesAmount 64258329 ;
+    tXX:wedSalesCount 9935 ;
+    tXX:weekdaySalesAmount 370129790 ;
+    tXX:weekdaySalesCount 54253 ;
+    tXX:weekendSalesAmount 236932982 ;
+    tXX:weekendSalesCount 30227 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440710-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "연남동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710> ;
+    tXX:age10SalesAmount 66300436 ;
+    tXX:age10SalesCount 2434 ;
+    tXX:age20SalesAmount 2589407779 ;
+    tXX:age20SalesCount 64648 ;
+    tXX:age30SalesAmount 2808100414 ;
+    tXX:age30SalesCount 60671 ;
+    tXX:age40SalesAmount 1000268022 ;
+    tXX:age40SalesCount 23506 ;
+    tXX:age50SalesAmount 886058619 ;
+    tXX:age50SalesCount 21694 ;
+    tXX:age60PlusSalesAmount 469354149 ;
+    tXX:age60PlusSalesCount 13091 ;
+    tXX:femaleSalesAmount 3699346872 ;
+    tXX:femaleSalesCount 90023 ;
+    tXX:friSalesAmount 1437054986 ;
+    tXX:friSalesCount 31315 ;
+    tXX:maleSalesAmount 4120142557 ;
+    tXX:maleSalesCount 96016 ;
+    tXX:monSalesAmount 918900440 ;
+    tXX:monSalesCount 24415 ;
+    tXX:salesAmount 8605579482 ;
+    tXX:salesCount 198673 ;
+    tXX:satSalesAmount 1890460742 ;
+    tXX:satSalesCount 38167 ;
+    tXX:sunSalesAmount 1378182489 ;
+    tXX:sunSalesCount 29566 ;
+    tXX:thuSalesAmount 1072075510 ;
+    tXX:thuSalesCount 25862 ;
+    tXX:time00to06SalesAmount 557354511 ;
+    tXX:time00to06SalesCount 9347 ;
+    tXX:time06to11SalesAmount 57832885 ;
+    tXX:time06to11SalesCount 2513 ;
+    tXX:time11to14SalesAmount 1371290240 ;
+    tXX:time11to14SalesCount 53632 ;
+    tXX:time14to17SalesAmount 790236363 ;
+    tXX:time14to17SalesCount 23812 ;
+    tXX:time17to21SalesAmount 3884323695 ;
+    tXX:time17to21SalesCount 80198 ;
+    tXX:time21to24SalesAmount 1944541788 ;
+    tXX:time21to24SalesCount 29171 ;
+    tXX:tueSalesAmount 886674935 ;
+    tXX:tueSalesCount 23793 ;
+    tXX:wedSalesAmount 1022230380 ;
+    tXX:wedSalesCount 25555 ;
+    tXX:weekdaySalesAmount 5336936251 ;
+    tXX:weekdaySalesCount 130940 ;
+    tXX:weekendSalesAmount 3268643231 ;
+    tXX:weekendSalesCount 67733 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440710-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "연남동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710> ;
+    tXX:age10SalesAmount 67948227 ;
+    tXX:age10SalesCount 5129 ;
+    tXX:age20SalesAmount 1554432126 ;
+    tXX:age20SalesCount 123128 ;
+    tXX:age30SalesAmount 1393404429 ;
+    tXX:age30SalesCount 123294 ;
+    tXX:age40SalesAmount 554991879 ;
+    tXX:age40SalesCount 43178 ;
+    tXX:age50SalesAmount 422493178 ;
+    tXX:age50SalesCount 34437 ;
+    tXX:age60PlusSalesAmount 170984271 ;
+    tXX:age60PlusSalesCount 13605 ;
+    tXX:femaleSalesAmount 2724925331 ;
+    tXX:femaleSalesCount 220672 ;
+    tXX:friSalesAmount 583999360 ;
+    tXX:friSalesCount 50763 ;
+    tXX:maleSalesAmount 1439328783 ;
+    tXX:maleSalesCount 122099 ;
+    tXX:monSalesAmount 482146855 ;
+    tXX:monSalesCount 43239 ;
+    tXX:salesAmount 4288401633 ;
+    tXX:salesCount 350867 ;
+    tXX:satSalesAmount 968856876 ;
+    tXX:satSalesCount 73487 ;
+    tXX:sunSalesAmount 834287067 ;
+    tXX:sunSalesCount 62661 ;
+    tXX:thuSalesAmount 445405299 ;
+    tXX:thuSalesCount 40195 ;
+    tXX:time00to06SalesAmount 7809522 ;
+    tXX:time00to06SalesCount 213 ;
+    tXX:time06to11SalesAmount 243718657 ;
+    tXX:time06to11SalesCount 29374 ;
+    tXX:time11to14SalesAmount 1051099742 ;
+    tXX:time11to14SalesCount 93124 ;
+    tXX:time14to17SalesAmount 1623005409 ;
+    tXX:time14to17SalesCount 125285 ;
+    tXX:time17to21SalesAmount 1229545922 ;
+    tXX:time17to21SalesCount 92712 ;
+    tXX:time21to24SalesAmount 133222381 ;
+    tXX:time21to24SalesCount 10159 ;
+    tXX:tueSalesAmount 531922431 ;
+    tXX:tueSalesCount 41637 ;
+    tXX:wedSalesAmount 441783745 ;
+    tXX:wedSalesCount 38885 ;
+    tXX:weekdaySalesAmount 2485257690 ;
+    tXX:weekdaySalesCount 214719 ;
+    tXX:weekendSalesAmount 1803143943 ;
+    tXX:weekendSalesCount 136148 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440720-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "성산1동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
+    tXX:age10SalesAmount 13088769 ;
+    tXX:age10SalesCount 695 ;
+    tXX:age20SalesAmount 473224392 ;
+    tXX:age20SalesCount 15375 ;
+    tXX:age30SalesAmount 1093907015 ;
+    tXX:age30SalesCount 31614 ;
+    tXX:age40SalesAmount 1060475795 ;
+    tXX:age40SalesCount 31077 ;
+    tXX:age50SalesAmount 1259400064 ;
+    tXX:age50SalesCount 36126 ;
+    tXX:age60PlusSalesAmount 1091018475 ;
+    tXX:age60PlusSalesCount 29956 ;
+    tXX:femaleSalesAmount 2018550241 ;
+    tXX:femaleSalesCount 61951 ;
+    tXX:friSalesAmount 934596649 ;
+    tXX:friSalesCount 26200 ;
+    tXX:maleSalesAmount 2972564272 ;
+    tXX:maleSalesCount 82899 ;
+    tXX:monSalesAmount 724885491 ;
+    tXX:monSalesCount 22483 ;
+    tXX:salesAmount 5841329877 ;
+    tXX:salesCount 161052 ;
+    tXX:satSalesAmount 1040160144 ;
+    tXX:satSalesCount 22129 ;
+    tXX:sunSalesAmount 763401011 ;
+    tXX:sunSalesCount 16103 ;
+    tXX:thuSalesAmount 787168578 ;
+    tXX:thuSalesCount 24326 ;
+    tXX:time00to06SalesAmount 132108509 ;
+    tXX:time00to06SalesCount 3299 ;
+    tXX:time06to11SalesAmount 93516644 ;
+    tXX:time06to11SalesCount 3241 ;
+    tXX:time11to14SalesAmount 1713512452 ;
+    tXX:time11to14SalesCount 67545 ;
+    tXX:time14to17SalesAmount 490493212 ;
+    tXX:time14to17SalesCount 16047 ;
+    tXX:time17to21SalesAmount 2521134938 ;
+    tXX:time17to21SalesCount 56376 ;
+    tXX:time21to24SalesAmount 890564122 ;
+    tXX:time21to24SalesCount 14544 ;
+    tXX:tueSalesAmount 792003354 ;
+    tXX:tueSalesCount 24355 ;
+    tXX:wedSalesAmount 799114650 ;
+    tXX:wedSalesCount 25456 ;
+    tXX:weekdaySalesAmount 4037768722 ;
+    tXX:weekdaySalesCount 122820 ;
+    tXX:weekendSalesAmount 1803561155 ;
+    tXX:weekendSalesCount 38232 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440720-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "성산1동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
+    tXX:age10SalesAmount 11384282 ;
+    tXX:age10SalesCount 2012 ;
+    tXX:age20SalesAmount 176536179 ;
+    tXX:age20SalesCount 20787 ;
+    tXX:age30SalesAmount 322835310 ;
+    tXX:age30SalesCount 43164 ;
+    tXX:age40SalesAmount 192259167 ;
+    tXX:age40SalesCount 26739 ;
+    tXX:age50SalesAmount 130197737 ;
+    tXX:age50SalesCount 18966 ;
+    tXX:age60PlusSalesAmount 51014543 ;
+    tXX:age60PlusSalesCount 6588 ;
+    tXX:femaleSalesAmount 527192706 ;
+    tXX:femaleSalesCount 69007 ;
+    tXX:friSalesAmount 164962896 ;
+    tXX:friSalesCount 18876 ;
+    tXX:maleSalesAmount 357034510 ;
+    tXX:maleSalesCount 49248 ;
+    tXX:monSalesAmount 118496221 ;
+    tXX:monSalesCount 16323 ;
+    tXX:salesAmount 1022034464 ;
+    tXX:salesCount 125125 ;
+    tXX:satSalesAmount 162211672 ;
+    tXX:satSalesCount 18865 ;
+    tXX:sunSalesAmount 137900924 ;
+    tXX:sunSalesCount 15501 ;
+    tXX:thuSalesAmount 151355849 ;
+    tXX:thuSalesCount 18698 ;
+    tXX:time00to06SalesAmount 330984 ;
+    tXX:time00to06SalesCount 28 ;
+    tXX:time06to11SalesAmount 129670264 ;
+    tXX:time06to11SalesCount 23088 ;
+    tXX:time11to14SalesAmount 463672542 ;
+    tXX:time11to14SalesCount 49134 ;
+    tXX:time14to17SalesAmount 259022034 ;
+    tXX:time14to17SalesCount 34610 ;
+    tXX:time17to21SalesAmount 162241864 ;
+    tXX:time17to21SalesCount 17393 ;
+    tXX:time21to24SalesAmount 7096776 ;
+    tXX:time21to24SalesCount 872 ;
+    tXX:tueSalesAmount 143543510 ;
+    tXX:tueSalesCount 18430 ;
+    tXX:wedSalesAmount 143563392 ;
+    tXX:wedSalesCount 18432 ;
+    tXX:weekdaySalesAmount 721921868 ;
+    tXX:weekdaySalesCount 90759 ;
+    tXX:weekendSalesAmount 300112596 ;
+    tXX:weekendSalesCount 34366 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440730-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "성산2동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730> ;
+    tXX:age10SalesAmount 10601876 ;
+    tXX:age10SalesCount 996 ;
+    tXX:age20SalesAmount 273126871 ;
+    tXX:age20SalesCount 13915 ;
+    tXX:age30SalesAmount 644336854 ;
+    tXX:age30SalesCount 28180 ;
+    tXX:age40SalesAmount 627163914 ;
+    tXX:age40SalesCount 25067 ;
+    tXX:age50SalesAmount 818236727 ;
+    tXX:age50SalesCount 33016 ;
+    tXX:age60PlusSalesAmount 889319461 ;
+    tXX:age60PlusSalesCount 41565 ;
+    tXX:femaleSalesAmount 1326047606 ;
+    tXX:femaleSalesCount 56753 ;
+    tXX:friSalesAmount 626284312 ;
+    tXX:friSalesCount 24209 ;
+    tXX:maleSalesAmount 1936738100 ;
+    tXX:maleSalesCount 86002 ;
+    tXX:monSalesAmount 452295291 ;
+    tXX:monSalesCount 20210 ;
+    tXX:salesAmount 3780410889 ;
+    tXX:salesCount 152939 ;
+    tXX:satSalesAmount 682098335 ;
+    tXX:satSalesCount 26063 ;
+    tXX:sunSalesAmount 454211766 ;
+    tXX:sunSalesCount 17374 ;
+    tXX:thuSalesAmount 479367837 ;
+    tXX:thuSalesCount 20751 ;
+    tXX:time00to06SalesAmount 42084979 ;
+    tXX:time00to06SalesCount 2425 ;
+    tXX:time06to11SalesAmount 72973082 ;
+    tXX:time06to11SalesCount 4618 ;
+    tXX:time11to14SalesAmount 1567548772 ;
+    tXX:time11to14SalesCount 71329 ;
+    tXX:time14to17SalesAmount 425550477 ;
+    tXX:time14to17SalesCount 19386 ;
+    tXX:time17to21SalesAmount 1350624387 ;
+    tXX:time17to21SalesCount 45945 ;
+    tXX:time21to24SalesAmount 321629192 ;
+    tXX:time21to24SalesCount 9236 ;
+    tXX:tueSalesAmount 571618849 ;
+    tXX:tueSalesCount 23609 ;
+    tXX:wedSalesAmount 514534499 ;
+    tXX:wedSalesCount 20723 ;
+    tXX:weekdaySalesAmount 2644100788 ;
+    tXX:weekdaySalesCount 109502 ;
+    tXX:weekendSalesAmount 1136310101 ;
+    tXX:weekendSalesCount 43437 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440730-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "성산2동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730> ;
+    tXX:age10SalesAmount 4515762 ;
+    tXX:age10SalesCount 949 ;
+    tXX:age20SalesAmount 172882400 ;
+    tXX:age20SalesCount 37803 ;
+    tXX:age30SalesAmount 448505309 ;
+    tXX:age30SalesCount 80609 ;
+    tXX:age40SalesAmount 367459783 ;
+    tXX:age40SalesCount 60036 ;
+    tXX:age50SalesAmount 283194082 ;
+    tXX:age50SalesCount 51288 ;
+    tXX:age60PlusSalesAmount 190284129 ;
+    tXX:age60PlusSalesCount 33109 ;
+    tXX:femaleSalesAmount 793191425 ;
+    tXX:femaleSalesCount 142983 ;
+    tXX:friSalesAmount 196191703 ;
+    tXX:friSalesCount 35119 ;
+    tXX:maleSalesAmount 673650044 ;
+    tXX:maleSalesCount 120808 ;
+    tXX:monSalesAmount 172680183 ;
+    tXX:monSalesCount 33342 ;
+    tXX:salesAmount 1703101328 ;
+    tXX:salesCount 274792 ;
+    tXX:satSalesAmount 393955799 ;
+    tXX:satSalesCount 59905 ;
+    tXX:sunSalesAmount 279971260 ;
+    tXX:sunSalesCount 43202 ;
+    tXX:thuSalesAmount 249242434 ;
+    tXX:thuSalesCount 33566 ;
+    tXX:time00to06SalesAmount 0 ;
+    tXX:time00to06SalesCount 0 ;
+    tXX:time06to11SalesAmount 357870203 ;
+    tXX:time06to11SalesCount 55011 ;
+    tXX:time11to14SalesAmount 602496241 ;
+    tXX:time11to14SalesCount 97077 ;
+    tXX:time14to17SalesAmount 498286076 ;
+    tXX:time14to17SalesCount 78801 ;
+    tXX:time17to21SalesAmount 232424833 ;
+    tXX:time17to21SalesCount 41498 ;
+    tXX:time21to24SalesAmount 12023975 ;
+    tXX:time21to24SalesCount 2405 ;
+    tXX:tueSalesAmount 214450913 ;
+    tXX:tueSalesCount 34681 ;
+    tXX:wedSalesAmount 196609036 ;
+    tXX:wedSalesCount 34977 ;
+    tXX:weekdaySalesAmount 1029174269 ;
+    tXX:weekdaySalesCount 171685 ;
+    tXX:weekendSalesAmount 673927059 ;
+    tXX:weekendSalesCount 103107 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440740-CS100001-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "상암동 한식음식점 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440740> ;
+    tXX:age10SalesAmount 27815846 ;
+    tXX:age10SalesCount 1046 ;
+    tXX:age20SalesAmount 1043560779 ;
+    tXX:age20SalesCount 47249 ;
+    tXX:age30SalesAmount 3092002914 ;
+    tXX:age30SalesCount 120055 ;
+    tXX:age40SalesAmount 2764997161 ;
+    tXX:age40SalesCount 99633 ;
+    tXX:age50SalesAmount 2351961678 ;
+    tXX:age50SalesCount 75480 ;
+    tXX:age60PlusSalesAmount 1223818485 ;
+    tXX:age60PlusSalesCount 33333 ;
+    tXX:femaleSalesAmount 3825027031 ;
+    tXX:femaleSalesCount 143724 ;
+    tXX:friSalesAmount 2992075180 ;
+    tXX:friSalesCount 79379 ;
+    tXX:maleSalesAmount 6679129844 ;
+    tXX:maleSalesCount 233074 ;
+    tXX:monSalesAmount 2786053414 ;
+    tXX:monSalesCount 85699 ;
+    tXX:salesAmount 18328547474 ;
+    tXX:salesCount 490013 ;
+    tXX:satSalesAmount 1795471582 ;
+    tXX:satSalesCount 35135 ;
+    tXX:sunSalesAmount 1090103014 ;
+    tXX:sunSalesCount 22004 ;
+    tXX:thuSalesAmount 3348743451 ;
+    tXX:thuSalesCount 92067 ;
+    tXX:time00to06SalesAmount 254099384 ;
+    tXX:time00to06SalesCount 4666 ;
+    tXX:time06to11SalesAmount 258857636 ;
+    tXX:time06to11SalesCount 13736 ;
+    tXX:time11to14SalesAmount 7479989420 ;
+    tXX:time11to14SalesCount 294536 ;
+    tXX:time14to17SalesAmount 957415746 ;
+    tXX:time14to17SalesCount 30069 ;
+    tXX:time17to21SalesAmount 6969797041 ;
+    tXX:time17to21SalesCount 118896 ;
+    tXX:time21to24SalesAmount 2408388247 ;
+    tXX:time21to24SalesCount 28110 ;
+    tXX:tueSalesAmount 3149241177 ;
+    tXX:tueSalesCount 87447 ;
+    tXX:wedSalesAmount 3166859656 ;
+    tXX:wedSalesCount 88282 ;
+    tXX:weekdaySalesAmount 15442972878 ;
+    tXX:weekdaySalesCount 432874 ;
+    tXX:weekendSalesAmount 2885574596 ;
+    tXX:weekendSalesCount 57139 ;
+    schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SEOULSALES-11440740-CS100010-2026Q2> a kgo:Observation,
+        tXX:SalesObservation ;
+    rdfs:label "상암동 커피-음료 추정매출 2026-Q2"@ko ;
+    prov:wasDerivedFrom kgd:14 ;
+    kgo:hasCategory <https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440740> ;
+    tXX:age10SalesAmount 11790290 ;
+    tXX:age10SalesCount 2049 ;
+    tXX:age20SalesAmount 667108799 ;
+    tXX:age20SalesCount 122702 ;
+    tXX:age30SalesAmount 1571669135 ;
+    tXX:age30SalesCount 265462 ;
+    tXX:age40SalesAmount 1080594992 ;
+    tXX:age40SalesCount 172034 ;
+    tXX:age50SalesAmount 689975915 ;
+    tXX:age50SalesCount 111068 ;
+    tXX:age60PlusSalesAmount 258861286 ;
+    tXX:age60PlusSalesCount 39407 ;
+    tXX:femaleSalesAmount 2237672958 ;
+    tXX:femaleSalesCount 360140 ;
+    tXX:friSalesAmount 1194494050 ;
+    tXX:friSalesCount 146568 ;
+    tXX:maleSalesAmount 2042327454 ;
+    tXX:maleSalesCount 352588 ;
+    tXX:monSalesAmount 1161220360 ;
+    tXX:monSalesCount 149018 ;
+    tXX:salesAmount 6849632153 ;
+    tXX:salesCount 874565 ;
+    tXX:satSalesAmount 430985126 ;
+    tXX:satSalesCount 57451 ;
+    tXX:sunSalesAmount 300104632 ;
+    tXX:sunSalesCount 43015 ;
+    tXX:thuSalesAmount 1333971016 ;
+    tXX:thuSalesCount 165462 ;
+    tXX:time00to06SalesAmount 23379412 ;
+    tXX:time00to06SalesCount 213 ;
+    tXX:time06to11SalesAmount 1622807177 ;
+    tXX:time06to11SalesCount 289250 ;
+    tXX:time11to14SalesAmount 3069581181 ;
+    tXX:time11to14SalesCount 351281 ;
+    tXX:time14to17SalesAmount 1261545805 ;
+    tXX:time14to17SalesCount 153470 ;
+    tXX:time17to21SalesAmount 686391362 ;
+    tXX:time17to21SalesCount 74343 ;
+    tXX:time21to24SalesAmount 185927216 ;
+    tXX:time21to24SalesCount 6008 ;
+    tXX:tueSalesAmount 1233189960 ;
+    tXX:tueSalesCount 158217 ;
+    tXX:wedSalesAmount 1195667009 ;
+    tXX:wedSalesCount 154834 ;
+    tXX:weekdaySalesAmount 6118542395 ;
+    tXX:weekdaySalesCount 774099 ;
+    tXX:weekendSalesAmount 731089758 ;
+    tXX:weekendSalesCount 100466 ;
+    schema:observationDate "2026-Q2" .
+
 <https://example.ac.kr/kg/2026/resource/obs/SEOULSTORE-11440555-CS100001-2026Q2> a kgo:Observation,
         tXX:StoreCountObservation ;
     rdfs:label "아현동 한식음식점 점포 수 2026-Q2"@ko ;
@@ -7384,6 +10009,166 @@ kgd:16 a kgo:Dataset ;
     tXX:openingRate 2 ;
     tXX:storeCount 190 ;
     schema:observationDate "2026-Q2" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140590-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "용강동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140590" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440590> ;
+    tXX:businessCount 3252 ;
+    schema:numberOfEmployees 18669 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140600-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "대흥동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140600" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600> ;
+    tXX:businessCount 1939 ;
+    schema:numberOfEmployees 9650 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140610-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "염리동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140610" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610> ;
+    tXX:businessCount 1011 ;
+    schema:numberOfEmployees 6254 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140630-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "신수동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140630" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440630> ;
+    tXX:businessCount 2206 ;
+    schema:numberOfEmployees 6592 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140660-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "서교동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140660" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
+    tXX:businessCount 12890 ;
+    schema:numberOfEmployees 60654 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140680-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "합정동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140680" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680> ;
+    tXX:businessCount 3749 ;
+    schema:numberOfEmployees 15127 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140690-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "망원1동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140690" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690> ;
+    tXX:businessCount 2518 ;
+    schema:numberOfEmployees 6059 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140700-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "망원2동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140700" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700> ;
+    tXX:businessCount 1854 ;
+    schema:numberOfEmployees 4808 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140710-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "연남동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140710" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710> ;
+    tXX:businessCount 2993 ;
+    schema:numberOfEmployees 8723 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140720-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "성산1동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140720" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
+    tXX:businessCount 2571 ;
+    schema:numberOfEmployees 12620 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140730-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "성산2동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140730" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730> ;
+    tXX:businessCount 3678 ;
+    schema:numberOfEmployees 12999 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140740-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "상암동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140740" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440740> ;
+    tXX:businessCount 3576 ;
+    schema:numberOfEmployees 45334 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140750-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "도화동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140750" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585> ;
+    tXX:businessCount 2807 ;
+    schema:numberOfEmployees 21671 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140760-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "서강동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140760" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440655> ;
+    tXX:businessCount 2520 ;
+    schema:numberOfEmployees 10074 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140770-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "공덕동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140770" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440565> ;
+    tXX:businessCount 3311 ;
+    schema:numberOfEmployees 20130 ;
+    schema:observationDate "2024" .
+
+<https://example.ac.kr/kg/2026/resource/obs/SGIS-BIZ-11140780-2024> a kgo:Observation,
+        tXX:BusinessCountObservation ;
+    rdfs:label "아현동 사업체·종사자 2024"@ko ;
+    dc:identifier "11140780" ;
+    prov:wasDerivedFrom kgd:13 ;
+    kgo:observedAt <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440555> ;
+    tXX:businessCount 2324 ;
+    schema:numberOfEmployees 13427 ;
+    schema:observationDate "2024" .
 
 <https://example.ac.kr/kg/2026/resource/place/LOCALDATA-3120000-101-2014-00318> a kgo:Place,
         tXX:FoodPermit ;
@@ -156076,12 +158861,212 @@ kgd:16 a kgo:Dataset ;
 <https://example.ac.kr/kg/2026/resource/geom/RONE-394> a gsp:Geometry ;
     gsp:asWKT "POLYGON((126.916293 37.560339, 126.921823 37.563547, 126.919475 37.566413, 126.91952 37.566549, 126.920814 37.566407, 126.921075 37.566285, 126.923663 37.565844, 126.925271 37.565323, 126.92662 37.564394, 126.928104 37.563179, 126.926758 37.561083, 126.926583 37.558952, 126.92573 37.558313, 126.921504 37.555205, 126.920554 37.556008, 126.918793 37.557552, 126.916293 37.560339))"^^gsp:wktLiteral .
 
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0238> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "합정역 (2호선)"@ko ;
+    dc:identifier "0238" ;
+    geo:lat 37.549457 ;
+    geo:long 126.913808 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-377> ;
+    schema:containedInPlace "2호선" ;
+    schema:name "합정"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0240> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "신촌역 (2호선)"@ko ;
+    dc:identifier "0240" ;
+    geo:lat 37.555131 ;
+    geo:long 126.936926 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-170> ;
+    schema:containedInPlace "2호선" ;
+    schema:name "신촌"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0241> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "이대역 (2호선)"@ko ;
+    dc:identifier "0241" ;
+    geo:lat 37.556733 ;
+    geo:long 126.946013 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-170> ;
+    schema:containedInPlace "2호선" ;
+    schema:name "이대"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1252> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "신촌역 (경의중앙선)"@ko ;
+    dc:identifier "1252" ;
+    geo:lat 37.559733 ;
+    geo:long 126.942597 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-170> ;
+    schema:containedInPlace "경의중앙선" ;
+    schema:name "신촌"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1262> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "공덕역 (경의중앙선)"@ko ;
+    dc:identifier "1262" ;
+    geo:lat 37.542596 ;
+    geo:long 126.952099 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "경의중앙선" ;
+    schema:name "공덕"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1263> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "서강대역 (경의중앙선)"@ko ;
+    dc:identifier "1263" ;
+    geo:lat 37.551881 ;
+    geo:long 126.935711 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-170> ;
+    schema:containedInPlace "경의중앙선" ;
+    schema:name "서강대"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1265> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "가좌역 (경의중앙선)"@ko ;
+    dc:identifier "1265" ;
+    geo:lat 37.568491 ;
+    geo:long 126.915487 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-394> ;
+    schema:containedInPlace "경의중앙선" ;
+    schema:name "가좌"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2529> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "마포역 (5호선)"@ko ;
+    dc:identifier "2529" ;
+    geo:lat 37.539574 ;
+    geo:long 126.945932 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "5호선" ;
+    schema:name "마포"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2530> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "공덕역 (5호선)"@ko ;
+    dc:identifier "2530" ;
+    geo:lat 37.544431 ;
+    geo:long 126.951372 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "5호선" ;
+    schema:name "공덕"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2531> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "애오개역 (5호선)"@ko ;
+    dc:identifier "2531" ;
+    geo:lat 37.553736 ;
+    geo:long 126.95682 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "5호선" ;
+    schema:name "애오개"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2621> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "마포구청역 (6호선)"@ko ;
+    dc:identifier "2621" ;
+    geo:lat 37.563515 ;
+    geo:long 126.903343 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-270> ;
+    schema:containedInPlace "6호선" ;
+    schema:name "마포구청"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2623> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "합정역 (6호선)"@ko ;
+    dc:identifier "2623" ;
+    geo:lat 37.549209 ;
+    geo:long 126.913366 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-377> ;
+    schema:containedInPlace "6호선" ;
+    schema:name "합정"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2624> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "상수역 (6호선)"@ko ;
+    dc:identifier "2624" ;
+    geo:lat 37.547716 ;
+    geo:long 126.922852 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-377> ;
+    schema:containedInPlace "6호선" ;
+    schema:name "상수"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2626> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "대흥(서강대앞)역 (6호선)"@ko ;
+    dc:identifier "2626" ;
+    geo:lat 37.547771 ;
+    geo:long 126.942069 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "6호선" ;
+    schema:name "대흥(서강대앞)"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2627> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "공덕역 (6호선)"@ko ;
+    dc:identifier "2627" ;
+    geo:lat 37.543555 ;
+    geo:long 126.951678 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "6호선" ;
+    schema:name "공덕"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4202> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "공덕역 (공항철도1호선)"@ko ;
+    dc:identifier "4202" ;
+    geo:lat 37.54253 ;
+    geo:long 126.952024 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-3> ;
+    schema:containedInPlace "공항철도1호선" ;
+    schema:name "공덕"@ko .
+
 <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I2> a kgo:Category ;
     rdfs:label "음식점업"@ko ;
     rdfs:comment "소진공 상권업종 대분류"@ko ;
     prov:wasDerivedFrom kgd:8 ;
     schema:codeValue "I2" ;
     schema:name "음식점업"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-0239> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "홍대입구역 (2호선)"@ko ;
+    dc:identifier "0239" ;
+    geo:lat 37.55679 ;
+    geo:long 126.923708 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-377>,
+        <https://example.ac.kr/kg/2026/resource/place/RONE-394> ;
+    schema:containedInPlace "2호선" ;
+    schema:name "홍대입구"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-2622> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "망원역 (6호선)"@ko ;
+    dc:identifier "2622" ;
+    geo:lat 37.556094 ;
+    geo:long 126.910052 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-270>,
+        <https://example.ac.kr/kg/2026/resource/place/RONE-377> ;
+    schema:containedInPlace "6호선" ;
+    schema:name "망원"@ko .
 
 <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144010600> a kgo:AdministrativeArea,
         tXX:LegalDong ;
@@ -156090,6 +159075,32 @@ kgd:16 a kgo:Dataset ;
     kgo:areaCode "1144010600"^^xsd:string ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     schema:name "서울특별시 마포구 토정동"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-1264> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "홍대입구역 (경의중앙선)"@ko ;
+    dc:identifier "1264" ;
+    geo:lat 37.557641 ;
+    geo:long 126.926683 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-170>,
+        <https://example.ac.kr/kg/2026/resource/place/RONE-377>,
+        <https://example.ac.kr/kg/2026/resource/place/RONE-394> ;
+    schema:containedInPlace "경의중앙선" ;
+    schema:name "홍대입구"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/SEOULMETRO-4203> a kgo:Place,
+        schema:SubwayStation ;
+    rdfs:label "홍대입구역 (공항철도1호선)"@ko ;
+    dc:identifier "4203" ;
+    geo:lat 37.557438 ;
+    geo:long 126.926715 ;
+    prov:wasDerivedFrom kgd:16 ;
+    kgo:nearby <https://example.ac.kr/kg/2026/resource/place/RONE-170>,
+        <https://example.ac.kr/kg/2026/resource/place/RONE-377>,
+        <https://example.ac.kr/kg/2026/resource/place/RONE-394> ;
+    schema:containedInPlace "공항철도1호선" ;
+    schema:name "홍대입구"@ko .
 
 kgd:1 a kgo:Dataset ;
     rdfs:label "1. 부동산원 임대료"@ko .
@@ -156135,20 +159146,21 @@ kgd:6 a kgo:Dataset ;
     schema:codeValue "I20104" ;
     schema:name "전/부침개"@ko .
 
-<https://example.ac.kr/kg/2026/resource/place/RONE-170> a kgo:Place,
-        tXX:TradeArea ;
-    rdfs:label "신촌/이대"@ko ;
-    dc:identifier "170" ;
-    gsp:hasGeometry <https://example.ac.kr/kg/2026/resource/geom/RONE-170> ;
-    rdfs:comment "상권 경계 안 점포(7번, 서울 전체) 기준 행정동별 비율: 신촌동 73.4%, 대흥동 16.5%, 서교동 10.0%, 염리동 0.1%"@ko ;
-    geo:lat 37.556868 ;
-    geo:long 126.939063 ;
-    prov:wasDerivedFrom kgd:6 ;
-    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600>,
-        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610>,
-        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
-    schema:name "신촌/이대"@ko ;
-    schema:temporalCoverage "2024" .
+<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20199> a kgo:Category ;
+    rdfs:label "기타 한식 음식점"@ko ;
+    rdfs:comment "소진공 상권업종 소분류"@ko ;
+    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> ;
+    prov:wasDerivedFrom kgd:8 ;
+    schema:codeValue "I20199" ;
+    schema:name "기타 한식 음식점"@ko .
+
+<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> a kgo:Category ;
+    rdfs:label "한식 음식점업"@ko ;
+    rdfs:comment "소진공 상권업종 중분류"@ko ;
+    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I2> ;
+    prov:wasDerivedFrom kgd:8 ;
+    schema:codeValue "I201" ;
+    schema:name "한식 음식점업"@ko .
 
 <https://example.ac.kr/kg/2026/resource/place/RONE-270> a kgo:Place,
         tXX:TradeArea ;
@@ -156164,6 +159176,64 @@ kgd:6 a kgo:Dataset ;
         <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440700>,
         <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
     schema:name "망원역"@ko ;
+    schema:temporalCoverage "2024" .
+
+kgd:12 a kgo:Dataset ;
+    rdfs:label "12. 행정동 주민등록 인구"@ko .
+
+kgd:13 a kgo:Dataset ;
+    rdfs:label "13. SGIS 사업체·종사자"@ko .
+
+kgd:15 a kgo:Dataset ;
+    rdfs:label "15. 서울 길단위인구-행정동"@ko .
+
+kgd:8 a kgo:Dataset ;
+    rdfs:label "8. 소진공 상권업종 코드"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/RONE-394> a kgo:Place,
+        tXX:TradeArea ;
+    rdfs:label "동교/연남"@ko ;
+    dc:identifier "394" ;
+    gsp:hasGeometry <https://example.ac.kr/kg/2026/resource/geom/RONE-394> ;
+    rdfs:comment "상권 경계 안 점포(7번, 서울 전체) 기준 행정동별 비율: 연남동 58.2%, 서교동 40.3%, 성산1동 1.4%"@ko ;
+    geo:lat 37.560946 ;
+    geo:long 126.922542 ;
+    prov:wasDerivedFrom kgd:6 ;
+    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660>,
+        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710>,
+        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
+    schema:name "동교/연남"@ko ;
+    schema:temporalCoverage "2024" .
+
+<https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144011800> a kgo:AdministrativeArea,
+        tXX:LegalDong ;
+    rdfs:label "당인동"@ko ;
+    prov:wasDerivedFrom kgd:REF-LEGALDONG ;
+    kgo:areaCode "1144011800"^^xsd:string ;
+    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
+    schema:name "서울특별시 마포구 당인동"@ko .
+
+<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20106> a kgo:Category ;
+    rdfs:label "냉면/밀면"@ko ;
+    rdfs:comment "소진공 상권업종 소분류"@ko ;
+    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> ;
+    prov:wasDerivedFrom kgd:8 ;
+    schema:codeValue "I20106" ;
+    schema:name "냉면/밀면"@ko .
+
+<https://example.ac.kr/kg/2026/resource/place/RONE-170> a kgo:Place,
+        tXX:TradeArea ;
+    rdfs:label "신촌/이대"@ko ;
+    dc:identifier "170" ;
+    gsp:hasGeometry <https://example.ac.kr/kg/2026/resource/geom/RONE-170> ;
+    rdfs:comment "상권 경계 안 점포(7번, 서울 전체) 기준 행정동별 비율: 신촌동 73.4%, 대흥동 16.5%, 서교동 10.0%, 염리동 0.1%"@ko ;
+    geo:lat 37.556868 ;
+    geo:long 126.939063 ;
+    prov:wasDerivedFrom kgd:6 ;
+    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440600>,
+        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440610>,
+        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660> ;
+    schema:name "신촌/이대"@ko ;
     schema:temporalCoverage "2024" .
 
 <https://example.ac.kr/kg/2026/resource/place/RONE-3> a kgo:Place,
@@ -156197,78 +159267,33 @@ kgd:6 a kgo:Dataset ;
     schema:name "홍대/합정"@ko ;
     schema:temporalCoverage "2024" .
 
-<https://example.ac.kr/kg/2026/resource/place/RONE-394> a kgo:Place,
-        tXX:TradeArea ;
-    rdfs:label "동교/연남"@ko ;
-    dc:identifier "394" ;
-    gsp:hasGeometry <https://example.ac.kr/kg/2026/resource/geom/RONE-394> ;
-    rdfs:comment "상권 경계 안 점포(7번, 서울 전체) 기준 행정동별 비율: 연남동 58.2%, 서교동 40.3%, 성산1동 1.4%"@ko ;
-    geo:lat 37.560946 ;
-    geo:long 126.922542 ;
-    prov:wasDerivedFrom kgd:6 ;
-    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440660>,
-        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440710>,
-        <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> ;
-    schema:name "동교/연남"@ko ;
-    schema:temporalCoverage "2024" .
-
-<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20199> a kgo:Category ;
-    rdfs:label "기타 한식 음식점"@ko ;
-    rdfs:comment "소진공 상권업종 소분류"@ko ;
-    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> ;
-    prov:wasDerivedFrom kgd:8 ;
-    schema:codeValue "I20199" ;
-    schema:name "기타 한식 음식점"@ko .
-
-<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> a kgo:Category ;
-    rdfs:label "한식 음식점업"@ko ;
-    rdfs:comment "소진공 상권업종 중분류"@ko ;
-    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I2> ;
-    prov:wasDerivedFrom kgd:8 ;
-    schema:codeValue "I201" ;
-    schema:name "한식 음식점업"@ko .
-
-<https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> a kgo:Category ;
-    rdfs:label "한식음식점"@ko ;
-    rdfs:comment "서울시 상권분석서비스 업종 (CS 코드)"@ko ;
-    prov:wasDerivedFrom kgd:11 ;
-    schema:codeValue "CS100001" ;
-    schema:name "한식음식점"@ko .
-
-<https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> a kgo:Category ;
-    rdfs:label "커피-음료"@ko ;
-    rdfs:comment "서울시 상권분석서비스 업종 (CS 코드)"@ko ;
-    prov:wasDerivedFrom kgd:11 ;
-    schema:codeValue "CS100010" ;
-    schema:name "커피-음료"@ko .
-
-kgd:8 a kgo:Dataset ;
-    rdfs:label "8. 소진공 상권업종 코드"@ko .
-
-<https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144011800> a kgo:AdministrativeArea,
-        tXX:LegalDong ;
-    rdfs:label "당인동"@ko ;
-    prov:wasDerivedFrom kgd:REF-LEGALDONG ;
-    kgo:areaCode "1144011800"^^xsd:string ;
-    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
-    schema:name "서울특별시 마포구 당인동"@ko .
-
-<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20106> a kgo:Category ;
-    rdfs:label "냉면/밀면"@ko ;
-    rdfs:comment "소진공 상권업종 소분류"@ko ;
-    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> ;
-    prov:wasDerivedFrom kgd:8 ;
-    schema:codeValue "I20106" ;
-    schema:name "냉면/밀면"@ko .
-
 kgd:REF-LEGALDONG a kgo:Dataset ;
     rdfs:label "행정표준코드관리시스템 법정동코드 전체자료 (참고 자료)"@ko .
 
 kgd:2 a kgo:Dataset ;
     rdfs:label "2. 부동산원 층별 임대료·효용비율"@ko .
 
+<https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100001> a kgo:Category ;
+    rdfs:label "한식음식점"@ko ;
+    rdfs:comment "서울시 상권분석서비스 업종 (CS 코드)"@ko ;
+    prov:wasDerivedFrom kgd:11,
+        kgd:14 ;
+    schema:codeValue "CS100001" ;
+    schema:name "한식음식점"@ko .
+
+<https://example.ac.kr/kg/2026/resource/cat/SEOULSVC-CS100010> a kgo:Category ;
+    rdfs:label "커피-음료"@ko ;
+    rdfs:comment "서울시 상권분석서비스 업종 (CS 코드)"@ko ;
+    prov:wasDerivedFrom kgd:11,
+        kgd:14 ;
+    schema:codeValue "CS100010" ;
+    schema:name "커피-음료"@ko .
+
 kgd:11 a kgo:Dataset ;
     rdfs:label "11. 서울 상권분석 점포-행정동"@ko .
+
+kgd:14 a kgo:Dataset ;
+    rdfs:label "14. 서울 추정매출-행정동"@ko .
 
 <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144011300> a kgo:AdministrativeArea,
         tXX:LegalDong ;
@@ -156293,6 +159318,9 @@ kgd:11 a kgo:Dataset ;
     kgo:areaCode "1144012600"^^xsd:string ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     schema:name "서울특별시 마포구 중동"@ko .
+
+kgd:16 a kgo:Dataset ;
+    rdfs:label "16. 서울 역사마스터"@ko .
 
 <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> a kgo:AdministrativeArea,
         tXX:Sigungu ;
@@ -156388,6 +159416,14 @@ kgd:11 a kgo:Dataset ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     schema:name "서울특별시 마포구 창전동"@ko .
 
+<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20105> a kgo:Category ;
+    rdfs:label "국수/칼국수"@ko ;
+    rdfs:comment "소진공 상권업종 소분류"@ko ;
+    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> ;
+    prov:wasDerivedFrom kgd:8 ;
+    schema:codeValue "I20105" ;
+    schema:name "국수/칼국수"@ko .
+
 <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440720> a kgo:AdministrativeArea,
         tXX:AdminDong ;
     rdfs:label "성산1동"@ko ;
@@ -156396,14 +159432,6 @@ kgd:11 a kgo:Dataset ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     tXX:adminDongCode "11440720"^^xsd:string ;
     schema:name "서울특별시 마포구 성산1동"@ko .
-
-<https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20105> a kgo:Category ;
-    rdfs:label "국수/칼국수"@ko ;
-    rdfs:comment "소진공 상권업종 소분류"@ko ;
-    skos:broader <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I201> ;
-    prov:wasDerivedFrom kgd:8 ;
-    schema:codeValue "I20105" ;
-    schema:name "국수/칼국수"@ko .
 
 <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440730> a kgo:AdministrativeArea,
         tXX:AdminDong ;
@@ -156450,6 +159478,14 @@ kgd:11 a kgo:Dataset ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     schema:name "서울특별시 마포구 용강동"@ko .
 
+<https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144010100> a kgo:AdministrativeArea,
+        tXX:LegalDong ;
+    rdfs:label "아현동"@ko ;
+    prov:wasDerivedFrom kgd:REF-LEGALDONG ;
+    kgo:areaCode "1144010100"^^xsd:string ;
+    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
+    schema:name "서울특별시 마포구 아현동"@ko .
+
 <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440585> a kgo:AdministrativeArea,
         tXX:AdminDong ;
     rdfs:label "도화동"@ko ;
@@ -156459,14 +159495,6 @@ kgd:11 a kgo:Dataset ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     tXX:adminDongCode "11440585"^^xsd:string ;
     schema:name "서울특별시 마포구 도화동"@ko .
-
-<https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144010100> a kgo:AdministrativeArea,
-        tXX:LegalDong ;
-    rdfs:label "아현동"@ko ;
-    prov:wasDerivedFrom kgd:REF-LEGALDONG ;
-    kgo:areaCode "1144010100"^^xsd:string ;
-    kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
-    schema:name "서울특별시 마포구 아현동"@ko .
 
 <https://example.ac.kr/kg/2026/resource/cat/SEMAS-I20102> a kgo:Category ;
     rdfs:label "국/탕/찌개류"@ko ;
@@ -156563,6 +159591,9 @@ kgd:11 a kgo:Dataset ;
     tXX:adminDongCode "11440565"^^xsd:string ;
     schema:name "서울특별시 마포구 공덕동"@ko .
 
+kgd:5 a kgo:Dataset ;
+    rdfs:label "5. 국토부 상업업무용 실거래가"@ko .
+
 <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440690> a kgo:AdministrativeArea,
         tXX:AdminDong ;
     rdfs:label "망원1동"@ko ;
@@ -156571,9 +159602,6 @@ kgd:11 a kgo:Dataset ;
     kgo:locatedIn <https://example.ac.kr/kg/2026/resource/area/LEGALDONG-1144000000> ;
     tXX:adminDongCode "11440690"^^xsd:string ;
     schema:name "서울특별시 마포구 망원1동"@ko .
-
-kgd:5 a kgo:Dataset ;
-    rdfs:label "5. 국토부 상업업무용 실거래가"@ko .
 
 <https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11440680> a kgo:AdministrativeArea,
         tXX:AdminDong ;
