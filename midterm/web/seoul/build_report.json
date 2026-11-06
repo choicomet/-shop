@@ -1,0 +1,20 @@
+{
+ "11230 동대문구": {
+  "13번 SGIS 이름 연결 실패": [
+   "용신동"
+  ],
+  "끊긴 연결(대상 노드 없음)": {
+   "https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11230536": 5
+  }
+ },
+ "11680 강남구": {
+  "끊긴 연결(대상 노드 없음)": {
+   "https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11680740": 5
+  }
+ },
+ "11740 강동구": {
+  "끊긴 연결(대상 노드 없음)": {
+   "https://example.ac.kr/kg/2026/resource/area/ADMINDONG-11740520": 5
+  }
+ }
+}

@@ -1,0 +1,2 @@
+# Windows 배치 파일은 CRLF 로 받아야 cmd 에서 안전하게 돈다
+*.bat text eol=crlf

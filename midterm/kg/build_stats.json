@@ -1,0 +1,198 @@
+{
+ "generated_at": "2026-11-05",
+ "team_ns": "https://example.ac.kr/kg/2026/ontology/team-XX#",
+ "schema_ns": "https://schema.org/",
+ "region_rule_pending": false,
+ "focus": [
+  "카페",
+  "한식"
+ ],
+ "datasets_included": {
+  "12": true,
+  "13": true,
+  "14": true,
+  "15": true,
+  "16": true
+ },
+ "triples_total": 151184,
+ "team_terms_triples": 653,
+ "instances_by_hub_class": {
+  "Dataset": 17,
+  "AdministrativeArea": 43,
+  "Observation": 183,
+  "Event": 296,
+  "Place": 7998,
+  "Category": 22
+ },
+ "files": [
+  {
+   "file": "00_datasets.rdf",
+   "owner": "공통",
+   "resources": 17,
+   "triples": 34,
+   "bytes": 3740
+  },
+  {
+   "file": "00_regions.rdf",
+   "owner": "공통",
+   "resources": 43,
+   "triples": 339,
+   "bytes": 32868
+  },
+  {
+   "file": "01_rone_rent.rdf",
+   "owner": "최해성",
+   "resources": 5,
+   "triples": 50,
+   "bytes": 4941
+  },
+  {
+   "file": "02_floorRent.rdf",
+   "owner": "최해성",
+   "resources": 30,
+   "triples": 330,
+   "bytes": 27400
+  },
+  {
+   "file": "03_rone_vacancy.rdf",
+   "owner": "최해성",
+   "resources": 5,
+   "triples": 50,
+   "bytes": 4911
+  },
+  {
+   "file": "04_rone_convrate.rdf",
+   "owner": "최해성",
+   "resources": 5,
+   "triples": 50,
+   "bytes": 4890
+  },
+  {
+   "file": "05_trades.rdf",
+   "owner": "최해성",
+   "resources": 296,
+   "triples": 6059,
+   "bytes": 450052
+  },
+  {
+   "file": "06_tradeAreas.rdf",
+   "owner": "최해성",
+   "resources": 10,
+   "triples": 82,
+   "bytes": 15846
+  },
+  {
+   "file": "07_stores.rdf",
+   "owner": "백승환",
+   "resources": 4659,
+   "triples": 74476,
+   "bytes": 5967385
+  },
+  {
+   "file": "08_industryCodes.rdf",
+   "owner": "백승환",
+   "resources": 17,
+   "triples": 118,
+   "bytes": 9747
+  },
+  {
+   "file": "09_restCafePermits.rdf",
+   "owner": "백승환",
+   "resources": 734,
+   "triples": 14650,
+   "bytes": 1260403
+  },
+  {
+   "file": "10_restaurantPermits.rdf",
+   "owner": "백승환",
+   "resources": 2583,
+   "triples": 51584,
+   "bytes": 4386664
+  },
+  {
+   "file": "11_storeStats.rdf",
+   "owner": "백승환",
+   "resources": 34,
+   "triples": 460,
+   "bytes": 46391
+  },
+  {
+   "file": "12_populationStats.rdf",
+   "owner": "조준영",
+   "resources": 16,
+   "triples": 160,
+   "bytes": 15734
+  },
+  {
+   "file": "13_businessStats.rdf",
+   "owner": "조준영",
+   "resources": 16,
+   "triples": 144,
+   "bytes": 13878
+  },
+  {
+   "file": "14_salesStats.rdf",
+   "owner": "조준영",
+   "resources": 34,
+   "triples": 1772,
+   "bytes": 197639
+  },
+  {
+   "file": "15_footTrafficStats.rdf",
+   "owner": "조준영",
+   "resources": 16,
+   "triples": 448,
+   "bytes": 49695
+  },
+  {
+   "file": "16_stations.rdf",
+   "owner": "조준영",
+   "resources": 46,
+   "triples": 388,
+   "bytes": 33769
+  }
+ ],
+ "graph_json": {
+  "nodes": 8516,
+  "edges": 21262,
+  "node_types": {
+   "AdministrativeArea": 43,
+   "Category": 22,
+   "Event": 296,
+   "Observation": 157,
+   "Place": 7998
+  },
+  "node_subtypes": {
+   "AdminDong": 16,
+   "Sigungu": 1,
+   "LegalDong": 26,
+   "-": 22,
+   "CommercialTrade": 296,
+   "PopulationObservation": 16,
+   "ConversionRateObservation": 5,
+   "FloorRentObservation": 30,
+   "RentObservation": 5,
+   "VacancyObservation": 5,
+   "FootTrafficObservation": 16,
+   "SalesObservation": 32,
+   "StoreCountObservation": 32,
+   "BusinessCountObservation": 16,
+   "FoodPermit": 3314,
+   "TradeArea": 5,
+   "Store": 4659,
+   "SubwayStation": 20
+  },
+  "edge_labels": {
+   "broader": 16,
+   "hasCategory": 8037,
+   "locatedIn": 12987,
+   "nearby": 26,
+   "observedAt": 157,
+   "sfIntersects": 39
+  }
+ },
+ "report": {
+  "13번 SGIS 이름 연결 실패": [],
+  "끊긴 연결(대상 노드 없음)": {}
+ }
+}
