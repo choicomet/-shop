@@ -31,7 +31,7 @@ GPT/Codex가 이 문서대로 만들고, Claude가 `검증_KG.py`로 확인해�
 |---|---|---|
 | `kg/kgo_hub.ttl` | 허브. `GPT_지식그래프_1205/kgo_hub_교재발췌.ttl` 그대로 복사 | 10 |
 | `kg/ontology.ttl` | 팀 온톨로지(4장) | 10 (P8) |
-| `kg/validate_ontology.py` | 교재 실습 10-3 검증 스크립트 그대로, `TEAM = Namespace("http://localhost:3333/kosh/")`만 바꿈. 결과 오류 0건 | 10 |
+| `kg/validate_ontology.py` | 교재 실습 10-3의 온톨로지 검증(C1~C5). 교재 원문은 저장소에 없으니 7-1의 설명대로 직접 짜요(`검증_KG.py` 2절과 같은 검사). 결과 오류 0건 | 10 |
 | `kg/categories.ttl` | 상가유형 분류 3개(4장 끝) | 10 |
 | `kg/datasets.ttl` | 데이터셋 노드(5장) | 4·11 |
 | `kg/instances/<정제 파일 이름>.ttl` | 42개. 정제 JSON-LD 하나당 Turtle 하나(6장) | 11 (P9) |
@@ -205,7 +205,16 @@ GPT/Codex가 이 문서대로 만들고, Claude가 `검증_KG.py`로 확인해�
 
 `kg/load_kg.py`: `ox.Store("kg/oxigraph_db")`(디스크)에 `kgo_hub.ttl, ontology.ttl, categories.ttl, datasets.ttl, instances/*.ttl, links.ttl` 순서로 `bulk_load`. 이미 있으면 지우고 새로. 끝에 전체 트리플 수와 `SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a/rdfs:subClassOf* kgo:Place }` 결과를 출력.
 
-`kg/serve_sparql.py`: 교재 12장 §2.4 코드 그대로(Flask, `/sparql`, GET·POST, 결과 `application/sparql-results+json`, 포트 7878), 저장소는 `kg/oxigraph_db`를 읽기 전용으로 열기. 키·비밀번호 없음.
+`kg/serve_sparql.py` (교재 12장 §2.4와 같은 동작, 원문 없이 이 설명대로): Flask 앱 하나. `ox.Store.read_only("kg/oxigraph_db")`로 열고, 주소 `/sparql`이 GET·POST 둘 다 받아 요청 값 `query`(SPARQL 1.1 Protocol 규약)를 실행해 결과를 `QueryResultsFormat.JSON`으로 직렬화, mimetype `application/sparql-results+json`으로 돌려줌. 포트 7878. 확인: SPARQLWrapper(또는 requests)로 `http://localhost:7878/sparql`에 `SELECT (COUNT(*) AS ?n) WHERE {?s ?p ?o}`를 보내 4,287,915 + 온톨로지 등 숫자가 나오는지 작업기록에 적기. 키·비밀번호 없음.
+
+### 7-1. `kg/validate_ontology.py`가 하는 일 (교재 실습 10-3)
+rdflib으로 `kg/kgo_hub.ttl`(허브)과 `kg/ontology.ttl`(팀)을 읽어 합친 뒤 다섯 가지를 세고, "허브 N / 팀 N 트리플, 클래스 N개, 프로퍼티 N개, 오류 N건, 경고 N건"과 각 줄을 출력해요.
+- **C1 (오류)** 허브에 없는 kgo 용어: 두 그래프의 주어·술어·IRI 목적어 중 `https://example.ac.kr/kg/2026/ontology#`로 시작하는데 허브 파일의 주어에 없는 것(지어낸 어휘, 예: kgo:hasName).
+- **C2 (오류)** 고아 클래스: 팀 파일에서 `a rdfs:Class`인 것 중 `rdfs:subClassOf`를 거듭 따라가도(전이적) 허브 용어에 닿지 않는 것.
+- **C3 (경고)** 허브 미연결 프로퍼티: 팀 파일에서 `a rdf:Property`인 것 중 `rdfs:subPropertyOf`를 거듭 따라가도 허브 용어에 닿지 않는 것. 우리 기대값은 18건(4-3 표의 "상위 없음").
+- **C4 (오류)** 팀 프로퍼티에 `rdfs:domain` 또는 `rdfs:range`가 없음.
+- **C5** 팀 클래스·프로퍼티에 `rdfs:label`이 없음(오류), `rdfs:comment`가 없음(경고).
+결과가 "오류 0건, 경고 18건(C3)"이어야 해요.
 
 ## 8. 품질 점검 `kg/quality_check.py` → `docs/kg_quality_report.md`
 
@@ -321,5 +330,6 @@ GPT/Codex가 이 문서대로 만들고, Claude가 `검증_KG.py`로 확인해�
 ---
 
 ## 변경 내역
+- v1.2 (2026-12-05 00:35): Codex가 교재 원문 코드를 못 찾음 → `validate_ontology.py`(7-1)와 `serve_sparql.py`(7장)를 "원문 그대로" 대신 하는 일을 직접 설명.
 - v1.1 (2026-12-05 00:30): 10장 웹 채움 — 해성님 결정 "전국 요약, 전체 다 보는 것도 가능하게 하고 필터도 있게". 지역 보기(처음 마포구) + 전국 전체 보기(위치 고정, 물리 계산 끔), 노드·엣지·props 표, 화면 구성.
 - v1 (2026-12-05): 처음 만듦. Oxigraph 적재 확인, 허브 교재 발췌본, 온톨로지 표, 출처 표, 나누기 규칙, 품질 점검 기대값, 질의 10개 안, 검증_KG.py(참고 출력으로 시험: 맞는 출력 통과, 일부러 틀린 출력 5곳 모두 잡음).
