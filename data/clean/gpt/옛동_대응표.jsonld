@@ -1,0 +1,9 @@
+{"@context": {"@base": "http://localhost:3333/", "schema": "http://schema.org/", "dcterms": "http://purl.org/dc/terms/", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "xsd": "http://www.w3.org/2001/XMLSchema#"},
+"@graph": [
+{"@id": "dong/11230536", "@type": "schema:AdministrativeArea", "rdfs:label": "용신동", "dcterms:isReplacedBy": [{"@id": "dong/11230515"}, {"@id": "dong/11230533"}]},
+{"@id": "dong/11740520", "@type": "schema:AdministrativeArea", "rdfs:label": "상일동", "dcterms:isReplacedBy": [{"@id": "dong/11740525"}, {"@id": "dong/11740526"}]},
+{"@id": "dong/41461530", "@type": "schema:AdministrativeArea", "rdfs:label": "유림동", "dcterms:isReplacedBy": [{"@id": "dong/41461535"}, {"@id": "dong/41461536"}]},
+{"@id": "dong/28110628", "@type": "schema:AdministrativeArea", "rdfs:label": "운서동", "dcterms:isReplacedBy": [{"@id": "dong/28155540"}, {"@id": "dong/28155550"}]},
+{"@id": "dong/28260740", "@type": "schema:AdministrativeArea", "rdfs:label": "아라동", "dcterms:isReplacedBy": [{"@id": "dong/28290570"}, {"@id": "dong/28290580"}]},
+{"@id": "dong/47130515", "@type": "schema:AdministrativeArea", "rdfs:label": "중부동", "dcterms:isReplacedBy": [{"@id": "dong/47130530"}]}
+]}
