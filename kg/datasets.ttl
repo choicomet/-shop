@@ -1,0 +1,143 @@
+@prefix kgo:   <https://example.ac.kr/kg/2026/ontology#> .
+@prefix dset:  <https://example.ac.kr/kg/2026/dataset/> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+dset:1 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_지역별 임대료(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:source "https://www.reb.or.kr/r-one/portal/openapi/openApiIntroPage.do" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:2 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_층별 임대료 및 효용비율(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:source "https://www.reb.or.kr/r-one/portal/openapi/openApiIntroPage.do" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:3 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_지역별 공실률(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:source "https://www.reb.or.kr/r-one/portal/openapi/openApiIntroPage.do" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:4 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_지역별 전환율(소규모 상가)" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:source "https://www.reb.or.kr/r-one/portal/openapi/openApiIntroPage.do" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:5 a kgo:Dataset ;
+    dct:title "국토교통부_상업업무용 부동산 매매 실거래가 자료" ;
+    dct:publisher "국토교통부" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15126463/openapi.do" ;
+    dct:issued "2026-10-16"^^xsd:date .
+
+dset:6 a kgo:Dataset ;
+    dct:title "한국부동산원_상업용부동산 임대동향조사_전국 17개시도 상권 구획도" ;
+    dct:publisher "한국부동산원" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15086933/fileData.do" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:7 a kgo:Dataset ;
+    dct:title "소상공인시장진흥공단_상가(상권)정보_20260630" ;
+    dct:publisher "소상공인시장진흥공단" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15083033/fileData.do" ;
+    dct:issued "2026-10-02"^^xsd:date .
+
+dset:8 a kgo:Dataset ;
+    dct:title "소상공인시장진흥공단_상가(상권)정보 업종코드_20230228" ;
+    dct:publisher "소상공인시장진흥공단" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15067631/fileData.do" ;
+    dct:issued "2026-09-28"^^xsd:date .
+
+dset:9 a kgo:Dataset ;
+    dct:title "행정안전부_식품_휴게음식점 조회서비스" ;
+    dct:publisher "행정안전부" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15154921/openapi.do" ;
+    dct:issued "2026-10-13"^^xsd:date .
+
+dset:10 a kgo:Dataset ;
+    dct:title "행정안전부_식품_일반음식점 조회서비스" ;
+    dct:publisher "행정안전부" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15154916/openapi.do" ;
+    dct:issued "2026-10-07"^^xsd:date .
+
+dset:11 a kgo:Dataset ;
+    dct:title "서울시 상권분석서비스(점포-행정동)" ;
+    dct:publisher "서울특별시(서울신용보증재단)" ;
+    dct:license "공공누리 1유형: 출처표시 (상업적 이용 및 변경 가능)" ;
+    dct:source "https://data.seoul.go.kr/dataList/OA-22172/S/1/datasetView.do" ;
+    dct:issued "2026-10-06"^^xsd:date .
+
+dset:12 a kgo:Dataset ;
+    dct:title "행정안전부 지역별(행정동) 성별 연령별 주민등록 인구" ;
+    dct:publisher "행정안전부" ;
+    dct:license "이용허락범위 제한 없음" ;
+    dct:source "https://www.data.go.kr/data/15097972/fileData.do" ;
+    dct:issued "2026-10-12"^^xsd:date .
+
+dset:13 a kgo:Dataset ;
+    dct:title "SGIS 전국사업체조사 사업체·종사자(읍면동)" ;
+    dct:publisher "국가데이터처 SGIS" ;
+    dct:license "확인 필요: SGIS 저작권 정책은 KOGL 표시 여부 확인을 요구함; 본 API별 표시 미확인" ;
+    dct:source "https://link.mods.go.kr/developer/html/openApi/api/data.html" ;
+    dct:issued "2026-10-12"^^xsd:date .
+
+dset:14 a kgo:Dataset ;
+    dct:title "서울시 상권분석서비스 추정매출-행정동" ;
+    dct:publisher "서울특별시·서울신용보증재단" ;
+    dct:license "공공누리 제1유형: 출처표시" ;
+    dct:source "https://data.seoul.go.kr/dataList/OA-22175/A/1/datasetView.do" ;
+    dct:issued "2026-10-12"^^xsd:date .
+
+dset:15 a kgo:Dataset ;
+    dct:title "서울시 상권분석서비스 길단위인구-행정동" ;
+    dct:publisher "서울특별시·서울신용보증재단" ;
+    dct:license "공공누리 제1유형: 출처표시" ;
+    dct:source "https://data.seoul.go.kr/dataList/OA-22178/A/1/datasetView.do" ;
+    dct:issued "2026-10-12"^^xsd:date .
+
+dset:16 a kgo:Dataset ;
+    dct:title "서울시 역사마스터 정보" ;
+    dct:publisher "서울특별시" ;
+    dct:license "공공누리 제1유형: 출처표시" ;
+    dct:source "https://data.seoul.go.kr/dataList/OA-21232/A/1/datasetView.do" ;
+    dct:issued "2026-10-12"^^xsd:date .
+
+
+dset:rone-mid a kgo:Dataset ;
+    dct:title "한국부동산원 상업용부동산 임대동향조사 중대형 상가 (임대료·층별 임대료·공실률·전환율)" ;
+    dct:publisher "한국부동산원" ;
+    dct:source "https://www.reb.or.kr/r-one/portal/openapi/openApiIntroPage.do" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:identifier "T244363134858603", "T241873134863890", "T249633134845544", "T241883134877452" ;
+    dct:issued "2026-12-01"^^xsd:date .
+
+dset:rone-coll a kgo:Dataset ;
+    dct:title "한국부동산원 상업용부동산 임대동향조사 집합 상가 (임대료·층별 임대료·공실률·전환율)" ;
+    dct:publisher "한국부동산원" ;
+    dct:source "https://www.reb.or.kr/r-one/portal/openapi/openApiIntroPage.do" ;
+    dct:license "R-ONE 서비스이용약관 제10조: 저작자·출처(한국부동산원) 표시 조건으로 자유 이용" ;
+    dct:identifier "T244913134948657", "T249023134703697", "T243283134931290", "T243133134985812" ;
+    dct:issued "2026-12-01"^^xsd:date .
+
+dset:17 a kgo:Dataset ;
+    dct:title "경기도_데이터분석 카드매출 행정동 집계" ;
+    dct:publisher "경기도" ;
+    dct:source "https://www.data.go.kr/data/15151650/fileData.do" .
+
+dset:admdong-2026 a kgo:Dataset ;
+    dct:title "행정동 경계 HangJeongDong_ver20260701.geojson" ;
+    dct:description "2026-07 기준 전국 3,558개 행정동 경계. 출처·라이선스는 팀 확인 후 기입"@ko .

@@ -1,0 +1,151 @@
+@prefix kgo: <https://example.ac.kr/kg/2026/ontology#> .
+@prefix kosh: <http://localhost:3333/kosh/> .
+@prefix schema: <http://schema.org/> .
+@prefix koad: <http://vocab.datahub.kr/def/administrative-division/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:3333/kosh> a owl:Ontology ;
+    owl:imports <https://example.ac.kr/kg/2026/ontology> ;
+    rdfs:label "#shop 상권 분석 온톨로지 v1"@ko ;
+    rdfs:comment "T4 지역경제. 전국 16종 공공데이터 정제 결과(2026-12-04)의 용어 정의와 허브 kgo 연결."@ko ;
+    owl:versionInfo "1.0.0" .
+
+kosh:AreaDongLink a rdfs:Class ;
+    rdfs:label "상권과 행정동의 연결"@ko ;
+    rdfs:comment "6번 상권-동 연결의 연결주소. 해당 동과 상권에서 집계한 점포 수를 담는 관측이다."@ko .
+
+kosh:linkDong a rdf:Property ;
+    rdfs:domain kosh:AreaDongLink ;
+    rdfs:range schema:AdministrativeArea ;
+    rdfs:label "연결 행정동"@ko ;
+    rdfs:comment "6번 동주소. 상권과 연결된 행정동을 가리킨다."@ko .
+
+kosh:linkArea a rdf:Property ;
+    rdfs:domain kosh:AreaDongLink ;
+    rdfs:range schema:Place ;
+    rdfs:label "연결 상권"@ko ;
+    rdfs:comment "6번 상권주소. 행정동과 연결된 상권을 가리킨다."@ko .
+
+kosh:storeCountInArea a rdf:Property ;
+    rdfs:domain kosh:AreaDongLink ;
+    rdfs:range xsd:integer ;
+    rdfs:label "상권 안 점포 수"@ko ;
+    rdfs:comment "6번 점포수. 해당 동과 상권 안에 위치한 7번 점포의 수(개). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:storeCount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "점포 수"@ko ;
+    rdfs:comment "7번 점포수, 9·10번 영업중수, 11번 전체_점포_수(개). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:franchiseStoreCount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "프랜차이즈 점포 수"@ko ;
+    rdfs:comment "11번 프랜차이즈_점포_수(개). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:openedStoreCount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "허가·개업 점포 수"@ko ;
+    rdfs:comment "9·10번 최근1년허가수(2025-11-26~2026-11-25)와 11번 개업_점포_수(분기), 단위는 개. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:closedStoreCount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "폐업 점포 수"@ko ;
+    rdfs:comment "11번 폐업_점포_수(분기, 개). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:salesAmount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "서울 분기 매출액"@ko ;
+    rdfs:comment "14번 당월_매출_금액. 분기 3개월 합계(원). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:salesCount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "서울 분기 매출 건수"@ko ;
+    rdfs:comment "14번 당월_매출_건수. 분기 3개월 합계(건). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:cardSalesAmount a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "경기 분기 카드매출액"@ko ;
+    rdfs:comment "17번 매출금액. 일부 표본의 2026년 4~6월 합계(원). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:footTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "총 유동인구 지수"@ko ;
+    rdfs:comment "15번 총_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:time00to06FootTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "00~06시 유동인구 지수"@ko ;
+    rdfs:comment "15번 시간대_00_06_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:time06to11FootTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "06~11시 유동인구 지수"@ko ;
+    rdfs:comment "15번 시간대_06_11_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:time11to14FootTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "11~14시 유동인구 지수"@ko ;
+    rdfs:comment "15번 시간대_11_14_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:time14to17FootTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "14~17시 유동인구 지수"@ko ;
+    rdfs:comment "15번 시간대_14_17_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:time17to21FootTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "17~21시 유동인구 지수"@ko ;
+    rdfs:comment "15번 시간대_17_21_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:time21to24FootTraffic a rdf:Property ;
+    rdfs:domain schema:Observation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "21~24시 유동인구 지수"@ko ;
+    rdfs:comment "15번 시간대_21_24_유동인구_수. 공식 단위가 없는 상대 지수. 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:workerCount a rdf:Property ;
+    rdfs:domain schema:AdministrativeArea ;
+    rdfs:range xsd:integer ;
+    rdfs:label "종사자 수"@ko ;
+    rdfs:comment "13번 tot_worker. 2024년 해당 행정동의 종사자 수(명). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:sgisCode a rdf:Property ;
+    rdfs:domain schema:AdministrativeArea ;
+    rdfs:range xsd:string ;
+    rdfs:label "통계청 행정동 코드"@ko ;
+    rdfs:comment "6번 부속 adm_cd. 통계청 행정동 식별 코드(8자리 문자열). 허브에 대응 프로퍼티가 없어 팀 고유로 정의."@ko .
+
+kosh:nearStation a rdf:Property ;
+    rdfs:domain schema:AdministrativeArea ;
+    rdfs:range schema:SubwayStation ;
+    rdfs:label "500m 이내 역"@ko ;
+    rdfs:comment "16번 역주소. 반경 500m 안에 해당 행정동이 닿는 역. kgo:nearby의 domain이 kgo:Place라 동이 장소로 추론되므로 잇지 않음."@ko .
+
+schema:Observation rdfs:subClassOf kgo:Observation .
+schema:Place rdfs:subClassOf kgo:Place .
+schema:AdministrativeArea rdfs:subClassOf kgo:AdministrativeArea .
+schema:SubwayStation rdfs:subClassOf schema:Place .
+kosh:AreaDongLink rdfs:subClassOf kgo:Observation .
+schema:observationAbout rdfs:subPropertyOf kgo:observedAt .
+schema:additionalType rdfs:subPropertyOf kgo:hasCategory .
+schema:containedInPlace rdfs:subPropertyOf kgo:locatedIn .
+kosh:linkDong rdfs:subPropertyOf kgo:observedAt .
+kosh:linkArea rdfs:subPropertyOf kgo:observedAt .

@@ -1,0 +1,5 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://localhost:3333/shoptype/소규모> a skos:Concept ; skos:prefLabel "소규모 상가"@ko .
+<http://localhost:3333/shoptype/중대형> a skos:Concept ; skos:prefLabel "중대형 상가"@ko .
+<http://localhost:3333/shoptype/집합> a skos:Concept ; skos:prefLabel "집합 상가"@ko .
