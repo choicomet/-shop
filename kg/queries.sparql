@@ -1,0 +1,212 @@
+### ---
+# 1. 서울 마포구에서 카페 점포가 많은 동 상위 10곳의 카페 점포 수와 주민 수는?
+# 홉: 2
+# 쓰는 데이터: 7번, 8번, 12번, 6부속
+SELECT ?dong ?name ?stores ?population WHERE {
+  ?dong schema:containedInPlace <http://localhost:3333/sgg/11440> ; rdfs:label ?name ; koad:population ?population .
+  ?category prov:wasDerivedFrom dset:8 ; skos:prefLabel "카페" .
+  FILTER(STRSTARTS(STR(?category), "http://localhost:3333/induty/"))
+  ?obs prov:wasDerivedFrom dset:7 ; schema:observationAbout ?dong ; schema:additionalType ?category ; kosh:storeCount ?stores .
+}
+ORDER BY DESC(?stores) ?dong LIMIT 10
+
+### ---
+# 2. 마포구에서 상권 내 점포 수로 가중한 동별 2026Q2 소규모 상가 임대료는?
+# 홉: 3
+# 쓰는 데이터: 1번, 6번, 6부속
+SELECT ?dong ?name ?rent WHERE {
+  {
+    SELECT ?dong (SUM(?price * ?weight) / SUM(?weight) AS ?rent)
+    WHERE {
+      ?dong schema:containedInPlace <http://localhost:3333/sgg/11440> .
+      ?link kosh:linkDong ?dong ; kosh:linkArea ?area ; kosh:storeCountInArea ?weight .
+      ?obs prov:wasDerivedFrom dset:1 ; schema:observationAbout ?area ;
+           schema:variableMeasured "임대료" ; schema:value ?price ;
+           schema:additionalType <http://localhost:3333/shoptype/소규모> ; dcterms:issued "2026Q2" .
+      FILTER NOT EXISTS { ?obs schema:floorLevel ?floor }
+    }
+    GROUP BY ?dong
+    HAVING (SUM(?weight) > 0)
+  }
+  ?dong rdfs:label ?name .
+}
+ORDER BY ?dong
+
+### ---
+# 3. 서울에서 동별 소규모 상가 임대료와 한식 음식점 수가 모두 각 자치구 평균보다 낮은 동은?
+# 홉: 3
+# 쓰는 데이터: 1번, 6번, 7번, 8번, 6부속
+SELECT ?gu ?dong ?name ?rent ?meanRent ?stores ?meanStores WHERE {
+  {
+    SELECT ?gu ?dong (SUM(?price * ?weight) / SUM(?weight) AS ?rent)
+    WHERE {
+      ?dong schema:containedInPlace ?gu . ?gu schema:containedInPlace <http://localhost:3333/sido/11> .
+      ?link kosh:linkDong ?dong ; kosh:linkArea ?area ; kosh:storeCountInArea ?weight .
+      ?obs prov:wasDerivedFrom dset:1 ; schema:observationAbout ?area ;
+           schema:variableMeasured "임대료" ; schema:value ?price ;
+           schema:additionalType <http://localhost:3333/shoptype/소규모> ; dcterms:issued "2026Q2" .
+      FILTER NOT EXISTS { ?obs schema:floorLevel ?floor }
+    }
+    GROUP BY ?gu ?dong
+    HAVING (SUM(?weight) > 0)
+  }
+  {
+    SELECT ?gu (AVG(?rent) AS ?meanRent) WHERE {
+      {
+        SELECT ?gu ?dong (SUM(?price * ?weight) / SUM(?weight) AS ?rent)
+        WHERE {
+          ?dong schema:containedInPlace ?gu . ?gu schema:containedInPlace <http://localhost:3333/sido/11> .
+          ?link kosh:linkDong ?dong ; kosh:linkArea ?area ; kosh:storeCountInArea ?weight .
+          ?obs prov:wasDerivedFrom dset:1 ; schema:observationAbout ?area ;
+               schema:variableMeasured "임대료" ; schema:value ?price ;
+               schema:additionalType <http://localhost:3333/shoptype/소규모> ; dcterms:issued "2026Q2" .
+          FILTER NOT EXISTS { ?obs schema:floorLevel ?floor }
+        }
+        GROUP BY ?gu ?dong
+        HAVING (SUM(?weight) > 0)
+      }
+    } GROUP BY ?gu
+  }
+  {
+    SELECT ?gu ?dong (SUM(IF(?mid = <http://localhost:3333/induty/I201>, ?n, 0)) AS ?stores)
+    WHERE {
+      ?dong schema:containedInPlace ?gu . ?gu schema:containedInPlace <http://localhost:3333/sido/11> .
+      ?obs prov:wasDerivedFrom dset:7 ; schema:observationAbout ?dong ;
+           schema:additionalType ?small ; kosh:storeCount ?n .
+      ?small skos:broader ?mid .
+    }
+    GROUP BY ?gu ?dong
+  }
+  {
+    SELECT ?gu (AVG(?stores) AS ?meanStores) WHERE {
+      {
+        SELECT ?gu ?dong (SUM(IF(?mid = <http://localhost:3333/induty/I201>, ?n, 0)) AS ?stores)
+        WHERE {
+          ?dong schema:containedInPlace ?gu . ?gu schema:containedInPlace <http://localhost:3333/sido/11> .
+          ?obs prov:wasDerivedFrom dset:7 ; schema:observationAbout ?dong ;
+               schema:additionalType ?small ; kosh:storeCount ?n .
+          ?small skos:broader ?mid .
+        }
+        GROUP BY ?gu ?dong
+      }
+    } GROUP BY ?gu
+  }
+  ?dong rdfs:label ?name .
+  FILTER(?rent < ?meanRent && ?stores < ?meanStores)
+}
+ORDER BY ?gu ?dong
+
+### ---
+# 4. 500m 이내 역이 3개 이상인 동 중 최근 1년 일반음식점 허가가 많은 상위 10곳은?
+# 홉: 2
+# 쓰는 데이터: 16번, 10번, 6부속
+SELECT ?dong ?name ?stations ?opened WHERE {
+  { SELECT ?dong (COUNT(DISTINCT ?station) AS ?stations) WHERE {
+      ?dong kosh:nearStation ?station .
+    } GROUP BY ?dong HAVING (COUNT(DISTINCT ?station) >= 3) }
+  { SELECT ?dong (SUM(?n) AS ?opened) WHERE {
+      ?obs prov:wasDerivedFrom dset:10 ; schema:observationAbout ?dong ; kosh:openedStoreCount ?n .
+    } GROUP BY ?dong }
+  ?dong rdfs:label ?name .
+}
+ORDER BY DESC(?opened) ?dong LIMIT 10
+
+### ---
+# 5. 전국의 7번 점포 수를 업종 대분류별로 합하면?
+# 홉: 2
+# 쓰는 데이터: 7번, 8번
+SELECT ?category ?name (SUM(?n) AS ?stores) WHERE {
+  { SELECT ?small (SUM(?count) AS ?n) WHERE {
+      ?obs prov:wasDerivedFrom dset:7 ; schema:additionalType ?small ; kosh:storeCount ?count .
+    } GROUP BY ?small }
+  ?small skos:broader+ ?category .
+  ?category prov:wasDerivedFrom dset:8 ; skos:prefLabel ?name .
+  FILTER NOT EXISTS { ?category skos:broader ?parent }
+}
+GROUP BY ?category ?name ORDER BY DESC(?stores) ?category
+
+### ---
+# 6. 서울에서 2026Q2 추정 매출 합을 유동인구 지수로 나눈 값이 큰 동 상위 10곳은?
+# 홉: 2
+# 쓰는 데이터: 14번, 15번, 6부속
+SELECT ?dong ?name ?sales ?traffic (?sales / ?traffic AS ?ratio) WHERE {
+  { SELECT ?dong (SUM(?amount) AS ?sales) WHERE {
+      ?obs prov:wasDerivedFrom dset:14 ; schema:observationAbout ?dong ; dcterms:issued "2026Q2" ; kosh:salesAmount ?amount .
+    } GROUP BY ?dong }
+  ?flow prov:wasDerivedFrom dset:15 ; schema:observationAbout ?dong ; dcterms:issued "2026Q2" ; kosh:footTraffic ?traffic .
+  ?dong rdfs:label ?name .
+  FILTER(?traffic > 0)
+}
+ORDER BY DESC(?ratio) ?dong LIMIT 10
+
+### ---
+# 7. 경기 시군구별 카드매출 합을 같은 시군구의 점포 수로 나눈 값이 큰 상위 10곳은?
+# 홉: 2
+# 쓰는 데이터: 17번, 7번, 6부속
+SELECT ?gu ?name ?sales ?stores (?sales / ?stores AS ?ratio) WHERE {
+  { SELECT ?gu (SUM(?amount) AS ?sales) WHERE {
+      ?gu schema:containedInPlace <http://localhost:3333/sido/41> .
+      ?dong schema:containedInPlace ?gu .
+      ?obs prov:wasDerivedFrom dset:17 ; schema:observationAbout ?dong ; kosh:cardSalesAmount ?amount .
+    } GROUP BY ?gu }
+  { SELECT ?gu (SUM(?n) AS ?stores) WHERE {
+      ?gu schema:containedInPlace <http://localhost:3333/sido/41> .
+      ?dong schema:containedInPlace ?gu .
+      ?obs prov:wasDerivedFrom dset:7 ; schema:observationAbout ?dong ; kosh:storeCount ?n .
+    } GROUP BY ?gu }
+  ?gu rdfs:label ?name .
+  FILTER(?stores > 0)
+}
+ORDER BY DESC(?ratio) ?gu LIMIT 10
+
+### ---
+# 8. 경기 시군구 중 카드매출 관측이 없는 동이 있는 곳과 해당 동 수는?
+# 홉: 2
+# 쓰는 데이터: 17번, 6부속
+SELECT ?gu ?name (COUNT(DISTINCT ?dong) AS ?missing) WHERE {
+  ?gu schema:containedInPlace <http://localhost:3333/sido/41> ; rdfs:label ?name .
+  ?dong prov:wasDerivedFrom dset:admdong-2026 ; schema:containedInPlace ?gu .
+  FILTER NOT EXISTS {
+    ?obs schema:observationAbout ?dong .
+    FILTER(STRSTARTS(STR(?obs), "http://localhost:3333/obs/card/") &&
+           EXISTS { ?obs prov:wasDerivedFrom dset:17 })
+  }
+}
+GROUP BY ?gu ?name ORDER BY ?gu
+
+### ---
+# 9. R-ONE 상권별 2026Q2 소규모·중대형·집합 상가 공실률은?
+# 홉: 1
+# 쓰는 데이터: 3번, 중대형·집합 공실률
+SELECT ?area ?name ?small ?medium ?collective WHERE {
+  ?area a schema:Place ; rdfs:label ?name .
+  FILTER(STRSTARTS(STR(?area), "http://localhost:3333/area/"))
+  OPTIONAL {
+    ?smallObs prov:wasDerivedFrom dset:3 ; schema:observationAbout ?area ; dcterms:issued "2026Q2" ;
+        schema:variableMeasured "공실률" ; schema:additionalType <http://localhost:3333/shoptype/소규모> ; schema:value ?small .
+    FILTER NOT EXISTS { ?smallObs schema:floorLevel ?floor }
+  }
+  OPTIONAL {
+    ?mediumObs prov:wasDerivedFrom dset:rone-mid ; schema:observationAbout ?area ; dcterms:issued "2026Q2" ;
+        schema:variableMeasured "공실률" ; schema:additionalType <http://localhost:3333/shoptype/중대형> ; schema:value ?medium .
+    FILTER NOT EXISTS { ?mediumObs schema:floorLevel ?floor }
+  }
+  OPTIONAL {
+    ?collectiveObs prov:wasDerivedFrom dset:rone-coll ; schema:observationAbout ?area ; dcterms:issued "2026Q2" ;
+        schema:variableMeasured "공실률" ; schema:additionalType <http://localhost:3333/shoptype/집합> ; schema:value ?collective .
+    FILTER NOT EXISTS { ?collectiveObs schema:floorLevel ?floor }
+  }
+}
+ORDER BY ?area
+
+### ---
+# 10. 분할·통합된 옛 동 6곳의 새 동과 새 동의 주민 수·종사자 수는?
+# 홉: 2
+# 쓰는 데이터: 옛동_대응표, 12번, 13번, 6부속
+SELECT ?old ?oldName ?new ?newName ?population ?workers WHERE {
+  ?old dcterms:isReplacedBy ?new ; rdfs:label ?oldName .
+  ?new rdfs:label ?newName .
+  OPTIONAL { ?new koad:population ?population }
+  OPTIONAL { ?new kosh:workerCount ?workers }
+}
+ORDER BY ?old ?new
