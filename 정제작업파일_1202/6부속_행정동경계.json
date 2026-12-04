@@ -1,0 +1,98 @@
+[
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "text",
+          "name": "sido",
+          "columnName": "sido",
+          "query": "^(11|41)$",
+          "mode": "regex",
+          "caseSensitive": true,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "sido 이 ^(11|41)$ 에 맞지 않는 행 지우기 (서울·경기만 남김)"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "adm_cd2",
+    "expression": "grel:value[0,8]",
+    "onError": "set-to-blank",
+    "newColumnName": "동코드8",
+    "columnInsertIndex": 7,
+    "description": "새 칸 동코드8"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 8,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "sgg",
+    "expression": "grel:\"sgg/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "시군구주소",
+    "columnInsertIndex": 9,
+    "description": "새 칸 시군구주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "sido",
+    "expression": "grel:\"sido/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "시도주소",
+    "columnInsertIndex": 10,
+    "description": "새 칸 시도주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "adm_nm",
+    "expression": "grel:value.split(\" \")[value.split(\" \").length() - 1]",
+    "onError": "set-to-blank",
+    "newColumnName": "동이름",
+    "columnInsertIndex": 11,
+    "description": "새 칸 동이름"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "adm_nm",
+    "expression": "grel:value.split(\" \")[1].replace(/^(.+?시).+구$/, \"$1\") + \" \" + value.split(\" \")[value.split(\" \").length() - 1]",
+    "onError": "set-to-blank",
+    "newColumnName": "시동이름",
+    "columnInsertIndex": 12,
+    "description": "새 칸 시동이름"
+  }
+]

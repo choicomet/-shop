@@ -1,0 +1,41 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "행정동코드",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 3,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "소분류코드",
+    "expression": "grel:\"induty/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "업종주소",
+    "columnInsertIndex": 4,
+    "description": "새 칸 업종주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "행정동코드",
+    "expression": "grel:\"obs/store/\" + value + \"_\" + cells[\"소분류코드\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키",
+    "columnInsertIndex": 5,
+    "description": "새 칸 관측값키"
+  }
+]

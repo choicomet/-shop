@@ -1,0 +1,158 @@
+[
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "STATBL_ID",
+          "columnName": "STATBL_ID",
+          "expression": "value",
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": "T241883134877452",
+                "l": "T241883134877452"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "STATBL_ID = T241883134877452 이 아닌 행 지우기"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "text",
+          "name": "CLS_FULLNM",
+          "columnName": "CLS_FULLNM",
+          "query": "^(서울|경기)",
+          "mode": "regex",
+          "caseSensitive": true,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "CLS_FULLNM 이 ^(서울|경기) 에 맞지 않는 행 지우기 (서울·경기만 남김)"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "DTACYCLE_CD",
+    "description": "DTACYCLE_CD 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "GRP_ID",
+    "description": "GRP_ID 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "GRP_NM",
+    "description": "GRP_NM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "CLS_ID",
+    "description": "CLS_ID 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "CLS_NM",
+    "description": "CLS_NM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "ITM_ID",
+    "description": "ITM_ID 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "GRP_FULLNM",
+    "description": "GRP_FULLNM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "ITM_FULLNM",
+    "description": "ITM_FULLNM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "WRTTIME_DESC",
+    "description": "WRTTIME_DESC 칸 지우기"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "CLS_FULLNM",
+    "expression": "grel:if(value.contains(\">\"), if(and(value.startsWith(\"서울\"), value.split(\">\").length() == 2), \"권역\", \"상권\"), \"시도평균\")",
+    "onError": "set-to-blank",
+    "newColumnName": "수준",
+    "columnInsertIndex": 6,
+    "description": "새 칸 수준"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "WRTTIME_IDTFR_ID",
+    "expression": "grel:value[0,4] + \"Q\" + value[5,6]",
+    "onError": "set-to-blank",
+    "newColumnName": "분기",
+    "columnInsertIndex": 7,
+    "description": "새 칸 분기"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "CLS_FULLNM",
+    "expression": "grel:if(cells[\"수준\"].value == \"시도평균\", \"sido/\" + if(value == \"서울\", \"11\", \"41\"), if(cells[\"수준\"].value == \"권역\", \"region/\" + value.replace(\">\", \"-\"), \"area/\" + value.split(\">\")[value.split(\">\").length() - 1].replace(\"/\", \"-\").replace(\" \", \"_\")))",
+    "onError": "set-to-blank",
+    "newColumnName": "대상주소",
+    "columnInsertIndex": 8,
+    "description": "새 칸 대상주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "STATBL_ID",
+    "expression": "grel:\"중대형\"",
+    "onError": "set-to-blank",
+    "newColumnName": "상가유형",
+    "columnInsertIndex": 9,
+    "description": "새 칸 상가유형"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "STATBL_ID",
+    "expression": "grel:\"obs/convrate-mid/\" + cells[\"대상주소\"].value.replace(\"/\", \"-\") + \"_\" + cells[\"분기\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키",
+    "columnInsertIndex": 10,
+    "description": "새 칸 관측값키"
+  }
+]

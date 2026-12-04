@@ -1,0 +1,67 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 4,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "업태구분명",
+    "expression": "grel:\"licbiz/\" + value.replace(\"/\", \"-\").replace(\" \", \"_\")",
+    "onError": "set-to-blank",
+    "newColumnName": "업태주소",
+    "columnInsertIndex": 5,
+    "description": "새 칸 업태주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"obs/licfood/\" + value + \"_\" + cells[\"업태구분명\"].value.replace(\"/\", \"-\").replace(\" \", \"_\")",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키",
+    "columnInsertIndex": 6,
+    "description": "새 칸 관측값키"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"obs/licfood-new/\" + value + \"_\" + cells[\"업태구분명\"].value.replace(\"/\", \"-\").replace(\" \", \"_\")",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키_최근1년",
+    "columnInsertIndex": 7,
+    "description": "새 칸 관측값키_최근1년"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "업태구분명",
+    "expression": "grel:if(isBlank(value), \"업태 빈칸\", \"\")",
+    "onError": "set-to-blank",
+    "newColumnName": "비고",
+    "columnInsertIndex": 8,
+    "description": "새 칸 비고"
+  }
+]

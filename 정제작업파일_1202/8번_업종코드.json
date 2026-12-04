@@ -1,0 +1,41 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "대분류코드",
+    "expression": "grel:\"induty/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "대분류주소",
+    "columnInsertIndex": 6,
+    "description": "새 칸 대분류주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "중분류코드",
+    "expression": "grel:\"induty/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "중분류주소",
+    "columnInsertIndex": 7,
+    "description": "새 칸 중분류주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "소분류코드",
+    "expression": "grel:\"induty/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "소분류주소",
+    "columnInsertIndex": 8,
+    "description": "새 칸 소분류주소"
+  }
+]

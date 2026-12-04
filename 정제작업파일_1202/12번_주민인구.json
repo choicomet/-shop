@@ -1,0 +1,68 @@
+[
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "text",
+          "name": "행정기관코드",
+          "columnName": "행정기관코드",
+          "query": "^(11|41)",
+          "mode": "regex",
+          "caseSensitive": true,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "행정기관코드 이 ^(11|41) 에 맞지 않는 행 지우기 (서울·경기만 남김)"
+  },
+  {
+    "op": "core/column-reorder",
+    "columnNames": [
+      "행정기관코드",
+      "기준연월",
+      "계"
+    ],
+    "description": "남길 칸만 남기고 나머지 칸 지우기 (Re-order / remove columns)"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "행정기관코드",
+    "expression": "grel:value[0,8]",
+    "onError": "set-to-blank",
+    "newColumnName": "동코드8",
+    "columnInsertIndex": 3,
+    "description": "새 칸 동코드8"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 4,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:if(cell.cross(\"행정동경계_2026\", \"동코드8\").length() > 0, \"\", \"2026 경계에 없음\")",
+    "onError": "set-to-blank",
+    "newColumnName": "비고",
+    "columnInsertIndex": 5,
+    "description": "새 칸 비고"
+  }
+]

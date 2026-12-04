@@ -1,0 +1,107 @@
+[
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "기준_년분기_코드",
+          "columnName": "기준_년분기_코드",
+          "expression": "value",
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": "20262",
+                "l": "20262"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "기준_년분기_코드 = 20262 이 아닌 행 지우기"
+  },
+  {
+    "op": "core/column-reorder",
+    "columnNames": [
+      "기준_년분기_코드",
+      "행정동_코드",
+      "서비스_업종_코드",
+      "서비스_업종_코드_명",
+      "당월_매출_금액",
+      "당월_매출_건수"
+    ],
+    "description": "남길 칸만 남기고 나머지 칸 지우기 (Re-order / remove columns)"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "기준_년분기_코드",
+    "expression": "grel:value[0,4] + \"Q\" + value[4,5]",
+    "onError": "set-to-blank",
+    "newColumnName": "분기",
+    "columnInsertIndex": 6,
+    "description": "새 칸 분기"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "행정동_코드",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 7,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "서비스_업종_코드",
+    "expression": "grel:\"svc/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "업종주소",
+    "columnInsertIndex": 8,
+    "description": "새 칸 업종주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "행정동_코드",
+    "expression": "grel:\"obs/sales/\" + value + \"_\" + cells[\"서비스_업종_코드\"].value + \"_\" + cells[\"분기\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키",
+    "columnInsertIndex": 9,
+    "description": "새 칸 관측값키"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "행정동_코드",
+    "expression": "grel:if(cell.cross(\"행정동경계_2026\", \"동코드8\").length() > 0, \"\", \"2026 경계에 없음\")",
+    "onError": "set-to-blank",
+    "newColumnName": "비고",
+    "columnInsertIndex": 10,
+    "description": "새 칸 비고"
+  }
+]

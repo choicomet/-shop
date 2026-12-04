@@ -1,0 +1,194 @@
+[
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "STATBL_ID",
+          "columnName": "STATBL_ID",
+          "expression": "value",
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": "T249023134703697",
+                "l": "T249023134703697"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "STATBL_ID = T249023134703697 이 아닌 행 지우기"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "text",
+          "name": "GRP_FULLNM",
+          "columnName": "GRP_FULLNM",
+          "query": "^(서울|경기)",
+          "mode": "regex",
+          "caseSensitive": true,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "GRP_FULLNM 이 ^(서울|경기) 에 맞지 않는 행 지우기 (서울·경기만 남김)"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "ITM_NM",
+          "columnName": "ITM_NM",
+          "expression": "value",
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": "효용비율",
+                "l": "효용비율"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false,
+          "invert": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "ITM_NM = 효용비율 인 행 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "DTACYCLE_CD",
+    "description": "DTACYCLE_CD 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "GRP_ID",
+    "description": "GRP_ID 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "GRP_NM",
+    "description": "GRP_NM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "CLS_ID",
+    "description": "CLS_ID 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "ITM_ID",
+    "description": "ITM_ID 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "CLS_FULLNM",
+    "description": "CLS_FULLNM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "ITM_FULLNM",
+    "description": "ITM_FULLNM 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "WRTTIME_DESC",
+    "description": "WRTTIME_DESC 칸 지우기"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "GRP_FULLNM",
+    "expression": "grel:if(value.contains(\">\"), if(and(value.startsWith(\"서울\"), value.split(\">\").length() == 2), \"권역\", \"상권\"), \"시도평균\")",
+    "onError": "set-to-blank",
+    "newColumnName": "수준",
+    "columnInsertIndex": 7,
+    "description": "새 칸 수준"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "WRTTIME_IDTFR_ID",
+    "expression": "grel:value[0,4] + \"Q\" + value[5,6]",
+    "onError": "set-to-blank",
+    "newColumnName": "분기",
+    "columnInsertIndex": 8,
+    "description": "새 칸 분기"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "GRP_FULLNM",
+    "expression": "grel:if(cells[\"수준\"].value == \"시도평균\", \"sido/\" + if(value == \"서울\", \"11\", \"41\"), if(cells[\"수준\"].value == \"권역\", \"region/\" + value.replace(\">\", \"-\"), \"area/\" + value.split(\">\")[value.split(\">\").length() - 1].replace(\"/\", \"-\").replace(\" \", \"_\")))",
+    "onError": "set-to-blank",
+    "newColumnName": "대상주소",
+    "columnInsertIndex": 9,
+    "description": "새 칸 대상주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "STATBL_ID",
+    "expression": "grel:\"집합\"",
+    "onError": "set-to-blank",
+    "newColumnName": "상가유형",
+    "columnInsertIndex": 10,
+    "description": "새 칸 상가유형"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "DTA_VAL",
+    "expression": "grel:if(isBlank(value), \"빈칸\", if(toNumber(value) == 0, \"0\", \"정상\"))",
+    "onError": "set-to-blank",
+    "newColumnName": "값상태",
+    "columnInsertIndex": 11,
+    "description": "새 칸 값상태"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "STATBL_ID",
+    "expression": "grel:\"obs/floor-coll/\" + cells[\"대상주소\"].value.replace(\"/\", \"-\") + \"_\" + cells[\"CLS_NM\"].value + \"_\" + cells[\"분기\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키",
+    "columnInsertIndex": 12,
+    "description": "새 칸 관측값키"
+  }
+]

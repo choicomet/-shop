@@ -1,0 +1,79 @@
+[
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "text",
+          "name": "adm_cd",
+          "columnName": "adm_cd",
+          "query": "^(11|31)",
+          "mode": "regex",
+          "caseSensitive": true,
+          "invert": true
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "adm_cd 이 ^(11|31) 에 맞지 않는 행 지우기 (통계청 코드 서울 11·경기 31만 남김)"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "all_corp_cnt",
+    "description": "all_corp_cnt 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "all_worker_cnt",
+    "description": "all_worker_cnt 칸 지우기"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "corp_cnt",
+    "description": "corp_cnt 칸 지우기"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "adm_cd",
+    "expression": "grel:if(cell.cross(\"행정동경계_2026\", \"adm_cd\").length() > 0, cell.cross(\"행정동경계_2026\", \"adm_cd\")[0].cells[\"동코드8\"].value, if(value.startsWith(\"31240\"), cross(\"화성시 \" + cells[\"adm_nm\"].value.trim(), \"행정동경계_2026\", \"시동이름\")[0].cells[\"동코드8\"].value, \"\"))",
+    "onError": "set-to-blank",
+    "newColumnName": "동코드8",
+    "columnInsertIndex": 3,
+    "description": "새 칸 동코드8"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:if(isBlank(value), \"\", \"dong/\" + value)",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 4,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "adm_cd",
+    "expression": "grel:if(isBlank(cells[\"동코드8\"].value), \"2026 경계에 없음\", if(cell.cross(\"행정동경계_2026\", \"adm_cd\").length() > 0, \"\", \"화성시 구 신설로 코드 바뀜: 이름으로 연결\"))",
+    "onError": "set-to-blank",
+    "newColumnName": "비고",
+    "columnInsertIndex": 5,
+    "description": "새 칸 비고"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "adm_nm",
+    "description": "adm_nm 칸 지우기"
+  }
+]

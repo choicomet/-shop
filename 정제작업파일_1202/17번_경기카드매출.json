@@ -1,0 +1,54 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 3,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "업종코드",
+    "expression": "grel:\"card/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "업종주소",
+    "columnInsertIndex": 4,
+    "description": "새 칸 업종주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"obs/card/\" + value + \"_\" + cells[\"업종코드\"].value + \"_2026Q2\"",
+    "onError": "set-to-blank",
+    "newColumnName": "관측값키",
+    "columnInsertIndex": 5,
+    "description": "새 칸 관측값키"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:if(cell.cross(\"행정동경계_2026\", \"동코드8\").length() > 0, \"\", \"2026 경계에 없음\")",
+    "onError": "set-to-blank",
+    "newColumnName": "비고",
+    "columnInsertIndex": 6,
+    "description": "새 칸 비고"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "상권",
+    "expression": "grel:\"area/\" + value.replace(\"/\", \"-\").replace(\" \", \"_\")",
+    "onError": "set-to-blank",
+    "newColumnName": "상권주소",
+    "columnInsertIndex": 3,
+    "description": "새 칸 상권주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"dong/\" + value",
+    "onError": "set-to-blank",
+    "newColumnName": "동주소",
+    "columnInsertIndex": 4,
+    "description": "새 칸 동주소"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "동코드8",
+    "expression": "grel:\"link/\" + value + \"_\" + cells[\"상권\"].value.replace(\"/\", \"-\").replace(\" \", \"_\")",
+    "onError": "set-to-blank",
+    "newColumnName": "연결주소",
+    "columnInsertIndex": 5,
+    "description": "새 칸 연결주소"
+  }
+]
