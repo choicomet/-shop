@@ -1,0 +1,71 @@
+# 수업 허브 온톨로지 kgo — 교재 10장 §2.4 발췌로 다시 적은 판 (2026-12-05, Claude)
+# 원본 kg/kgo_hub.ttl(강의 공유 저장소, 72트리플)을 받으면 이 파일 대신 그 파일을 쓴다. 이 파일은 고치지 않는다.
+# 교재에 TTL이 그대로 나온 것: Thing, Place, AdministrativeArea, Event, Category, areaCode, locatedIn, hostedAt, nearby.
+# 교재 10장 표(5대 연결키, 핵심 관계 프로퍼티)와 실습 10-3 프롬프트의 어휘 목록에만 나온 것: Organization, Observation,
+#   Dataset, roadAddress, date, year, operatedBy, hasCategory, observedAt. 이들의 domain·range는 교재 표 그대로이고,
+#   교재에 없는 rdfs:comment·label은 적지 않았다(표의 '의미' 칸만 label로 씀).
+@prefix kgo: <https://example.ac.kr/kg/2026/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.ac.kr/kg/2026/ontology> a owl:Ontology ;
+  rdfs:label "2026 공공데이터 지식그래프 허브 온톨로지"@ko .
+
+kgo:Thing a rdfs:Class ;
+  rdfs:label "사물"@ko ;
+  rdfs:comment "허브 온톨로지의 최상위 추상 클래스."@ko .
+
+kgo:Place a rdfs:Class ;
+  rdfs:subClassOf kgo:Thing ;
+  rdfs:label "장소"@ko ;
+  rdfs:comment "좌표를 갖는 지점. 관광지, 병원, 정류소, 점포 등."@ko .
+
+kgo:AdministrativeArea a rdfs:Class ;
+  rdfs:subClassOf kgo:Thing ;
+  rdfs:label "행정구역"@ko ;
+  rdfs:comment "시도, 시군구, 읍면동. 모든 트랙이 공유하는 최상위 연결 허브."@ko .
+
+kgo:Event a rdfs:Class ;
+  rdfs:subClassOf kgo:Thing ;
+  rdfs:label "사건"@ko ;
+  rdfs:comment "시간 축을 갖는 것. 축제, 사고, 개업 등."@ko .
+
+kgo:Category a rdfs:Class ;
+  rdfs:subClassOf kgo:Thing , skos:Concept ;
+  rdfs:label "분류"@ko .
+
+kgo:Organization a rdfs:Class ; rdfs:subClassOf kgo:Thing .
+kgo:Observation a rdfs:Class ; rdfs:subClassOf kgo:Thing .
+kgo:Dataset a rdfs:Class ; rdfs:subClassOf kgo:Thing .
+
+kgo:areaCode a rdf:Property ;
+  rdfs:label "행정구역코드"@ko ;
+  rdfs:comment "법정동코드 10자리. 연결키 K1."@ko ;
+  rdfs:domain kgo:Thing ;
+  rdfs:range xsd:string .
+
+kgo:roadAddress a rdf:Property ; rdfs:range xsd:string .
+kgo:date a rdf:Property ; rdfs:range xsd:date .
+kgo:year a rdf:Property ; rdfs:range xsd:gYear .
+
+kgo:locatedIn a rdf:Property ;
+  rdfs:label "위치함"@ko ;
+  rdfs:domain kgo:Thing ;
+  rdfs:range kgo:AdministrativeArea .
+
+kgo:hostedAt a rdf:Property ;
+  rdfs:label "개최장소"@ko ;
+  rdfs:domain kgo:Event ;
+  rdfs:range kgo:Place .
+
+kgo:nearby a rdf:Property ;
+  rdfs:label "인접함"@ko ;
+  rdfs:domain kgo:Place ;
+  rdfs:range kgo:Place .
+
+kgo:operatedBy a rdf:Property ; rdfs:label "운영 주체"@ko ; rdfs:domain kgo:Place ; rdfs:range kgo:Organization .
+kgo:hasCategory a rdf:Property ; rdfs:label "분류"@ko ; rdfs:domain kgo:Thing ; rdfs:range kgo:Category .
+kgo:observedAt a rdf:Property ; rdfs:label "관측 대상"@ko ; rdfs:domain kgo:Observation .
