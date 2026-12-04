@@ -463,6 +463,37 @@ PREFIX owl:<http://www.w3.org/2002/07/owl#> """
             bad(f"id·label·type 이 없는 노드 {len(miss_f)}개")
         if dangling:
             bad(f"없는 노드를 가리키는 엣지 {len(dangling)}개")
+        # 규칙서 10-1 표
+        pre = Counter(i.split("/")[0] for i in ids if i)
+        for k, v in {"dong": 3558, "sgg": 256, "sido": 16, "area": 368, "station": 784}.items():
+            if pre.get(k, 0) != v:
+                bad(f"{k}/ 노드 {pre.get(k, 0):,}개 (규칙 {v:,})")
+        extra_pre = set(pre) - {"dong", "sgg", "sido", "area", "station"}
+        if extra_pre:
+            bad(f"규칙에 없는 종류의 노드: {sorted(extra_pre)}")
+        el = Counter(e.get("label") for e in d.get("edges", []))
+        for k, v in {"locatedIn": 3814, "stationIn": 784, "areaDong": 1056, "nearStation": 2623}.items():
+            if el.get(k, 0) != v:
+                bad(f"엣지 {k} {el.get(k, 0):,}개 (규칙 {v:,})")
+        nopos = [n["id"] for n in d.get("nodes", []) if not isinstance(n.get("lat"), (int, float)) or not isinstance(n.get("lng"), (int, float))]
+        if nopos:
+            bad(f"lat·lng 가 없는 노드 {len(nopos)}개 예: {nopos[:3]}")
+        pop = {r[0].value.replace(B, ""): int(r[1].value) for r in st.query(PFX + "SELECT ?d ?p WHERE { ?d <http://vocab.datahub.kr/def/administrative-division/population> ?p }")}
+        stores = {r[0].value.replace(B, ""): int(r[1].value) for r in st.query(PFX + f"SELECT ?d (SUM(?c) AS ?n) WHERE {{ ?o schema:observationAbout ?d ; kosh:storeCount ?c FILTER(STRSTARTS(STR(?o), '{B}obs/store/')) }} GROUP BY ?d")}
+        wrong = []
+        for n in d.get("nodes", []):
+            if not str(n.get("id", "")).startswith("dong/"):
+                continue
+            pr = n.get("props", {})
+            for keyname, ref in (("주민수", pop), ("점포수", stores)):
+                kgv = ref.get(n["id"])
+                gv = pr.get(keyname)
+                if (kgv is None) != (gv is None) or (kgv is not None and int(gv) != kgv):
+                    wrong.append(f"{n['id']} {keyname} {gv} (KG {kgv})")
+        if wrong:
+            bad(f"동 props 가 KG 값과 다른 곳 {len(wrong)}개 예: {wrong[:3]}")
+        else:
+            ok("동 props 주민수·점포수가 KG 값과 모두 같음")
     finish(t0, args)
 
 
