@@ -89,6 +89,8 @@ SPEC['16번_역_동'] = dict(key='역주소', rows=None, t=[
     ('역주소', RDF.type, S.SubwayStation, 'type'), ('역주소', D.identifier, 'BLDN_ID', 'text'), ('역주소', R.label, 'BLDN_NM', 'text'),
     ('역주소', S.containedInPlace, '동주소', 'iri')])
 SPEC['16번_동_역세권'] = dict(key=None, rows=None, t=[('동주소', KS.nearStation, '역주소', 'iri')])
+SPEC['옛동_대응표'] = dict(key=None, rows=lambda d: d[d['관계'] != '이름만 바뀜'], t=[   # 이름만 바뀐 동은 값을 새 동으로 옮겨서 옛 동 노드가 없음
+    ('옛동주소', RDF.type, S.AdministrativeArea, 'type'), ('옛동주소', R.label, '옛동이름', 'text'), ('옛동주소', D.isReplacedBy, '새동주소', 'iri')])
 SPEC['17번_경기카드매출'] = dict(key='관측값키', rows=None, t=[
     ('관측값키', RDF.type, S.Observation, 'type'), ('관측값키', S.observationAbout, '동주소', 'iri'), ('관측값키', S.additionalType, '업종주소', 'iri'),
     ('관측값키', KS.cardSalesAmount, '매출금액', 'dec'), ('관측값키', D.issued, '2026Q2', 'const'),

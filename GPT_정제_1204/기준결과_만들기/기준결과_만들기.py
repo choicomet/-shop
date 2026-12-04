@@ -21,6 +21,11 @@ RAW = {
     "역": "data/raw/demand_api/first_run/stations/seoul_stations_raw.csv",
     "9번": "03_휴게음식점_인허가/식품_휴게음식점.csv",          # GitHub main 압축(shop_데이터셋_날짜통합ver)을 푼 위치
     "10번": "04_일반음식점_인허가/일반음식점_인허가_폐업포함.csv",
+    "11번": "shop-data/raw/seoul/서울시 상권분석서비스(점포-행정동)_20261006.csv",
+    "14번": "shop-data/raw/seoul/서울시 상권분석서비스(추정매출-행정동)_20260930.csv",
+    "15번": "shop-data/raw/seoul/서울시 상권분석서비스(길단위인구-행정동)_20260930.csv",
+    "17번": "경기_카드매출/카드매출_행정동_집계.csv",
+    "8번": "shop-data/raw/sbiz/소상공인시장진흥공단_상가(상권)정보 업종코드_20230228.csv",   # main 압축의 02_상권업종코드/상권업종코드.csv(UTF-8)도 같은 내용
     "rone": "data/raw/rone_{t}{s}_raw.csv",                      # t = rent/floor/vacancy/convrate, s = "" / _mid / _coll
     # 소규모(s="")는 릴리스 raw_01-04_rone, 중대형·집합(_mid·_coll)은 이 브랜치 data/raw_추가_1201/rone_중대형_집합_raw.zip 을 data/raw/ 에 풀어서
 }
@@ -34,6 +39,50 @@ SG = ("11", "41")                 # 서울·경기 (행안부 시도 코드)
 SIDO = {"서울": "11", "부산": "26", "대구": "27", "인천": "28", "광주": "29", "대전": "30", "울산": "31",
         "세종": "36", "경기": "41", "충북": "43", "충남": "44", "전남": "46", "경북": "47", "경남": "48",
         "제주": "50", "강원": "51", "전북": "52"}
+
+# 옛 동 대응표 (12/04). 원본 데이터에 남아 있는 2026-07 경계 밖 동 코드와, 그 동이 바뀐 2026 동.
+# 근거 = 행안부 주민등록 인구 월별 자료(릴리스 raw_12_population, population/YYYYMM/population_raw.csv):
+#   옛 코드가 사라진 달에 같은 시군구에서 새로 생긴 코드와 인구 합이 거의 같음을 확인함.
+# 관계: 이름만 바뀜(구역 같음) → 값을 새 동 코드로 바꿔 적음 / 나뉨·합쳐짐 → 값은 옛 동 노드에 그대로 두고 dcterms:isReplacedBy 새 동
+# 칸: 옛동코드8, 통계청코드(13번 2024 자료의 adm_cd, 없으면 ""), 옛동이름, 시군구, 관계, 새동코드8(| 로 여러 개), 바뀐시점, 근거
+OLD_DONG = [
+    ("11230536", "11060810", "용신동", "서울 동대문구", "나뉨", "11230515|11230533", "2025-07", "인구 2025-06 용신동 38,829 → 2025-07 신설동 16,405 + 용두동 22,425"),
+    ("11680740", "", "일원2동", "서울 강남구", "이름만 바뀜", "11680675", "2022-12", "인구 2022-11 일원2동 17,358 → 2022-12 개포3동 17,318"),
+    ("11740520", "", "상일동", "서울 강동구", "나뉨", "11740525|11740526", "2022-02 전", "인구 자료 첫 달(2022-02)에 상일동 없고 상일제1동 38,680·상일제2동 10,185만 있음"),
+    ("41171580", "31041580", "안양8동", "경기 안양시 만안구", "이름만 바뀜", "41171582", "2026-07", "인구 2026-06 안양8동 7,804 → 2026-07 명학동 7,788"),
+    ("41171581", "31041590", "안양9동", "경기 안양시 만안구", "이름만 바뀜", "41171583", "2026-07", "인구 2026-06 안양9동 15,493 → 2026-07 병목안동 15,478"),
+    ("41171621", "31041630", "박달1동", "경기 안양시 만안구", "이름만 바뀜", "41171640", "2025-07", "인구 2025-06 박달1동 13,543 → 2025-07 박달동 13,503"),
+    ("41171630", "31041640", "박달2동", "경기 안양시 만안구", "이름만 바뀜", "41171650", "2025-07", "인구 2025-06 박달2동 20,236 → 2025-07 호현동 20,186"),
+    ("41461360", "31191360", "양지면", "경기 용인시 처인구", "이름만 바뀜", "41461262", "2026-01", "인구 2025-12 양지면 21,455 → 2026-01 양지읍 21,387 (면 → 읍)"),
+    ("41461530", "31191530", "유림동", "경기 용인시 처인구", "나뉨", "41461535|41461536", "2025-07", "인구 2025-06 유림동 51,531 → 2025-07 유림1동 13,230 + 유림2동 38,342"),
+    ("28110628", "23010640", "운서동", "인천 중구(2026-07 영종구)", "나뉨", "28155540|28155550", "2026-01", "인구 2025-12 운서동 39,685 → 2026-01 운서1동 17,451 + 운서2동 22,383 (2026-07 영종구로 코드 바뀜)"),
+    ("28260740", "23080880", "아라동", "인천 서구(2026-07 검단구)", "나뉨", "28290570|28290580", "2025-10", "인구 2025-09 아라동 73,728 → 2025-10 아라1동 45,259 + 아라2동 30,745 (2026-07 검단구로 코드 바뀜)"),
+    ("43770340", "33570340", "대소면", "충북 음성군", "이름만 바뀜", "43770256", "2026-03", "인구 2026-02 대소면 20,924 → 2026-03 대소읍 21,152 (면 → 읍)"),
+    ("47130515", "37020510", "중부동", "경북 경주시", "합쳐짐", "47130530", "2025-09", "인구 2025-08 중부동 4,364 없어지고 황오동 5,502 → 9,835"),
+]
+
+
+def old_dong_table(out, bnd):
+    rows = []
+    names = dict(zip(bnd["동코드8"], bnd["동이름"]))
+    for o, sg, nm, sgg, rel, new, when, why in OLD_DONG:
+        for n in new.split("|"):
+            assert n in names, f"새 동 {n} 이 2026 경계에 없음"
+            rows.append([o, sg, nm, sgg, rel, n, names[n], when, why, "dong/" + o, "dong/" + n])
+    t = pd.DataFrame(rows, columns=["옛동코드8", "통계청코드", "옛동이름", "시군구", "관계", "새동코드8", "새동이름", "바뀐시점", "근거", "옛동주소", "새동주소"])
+    print("옛동 대응표", len(t), "줄", t["관계"].value_counts().to_dict())
+    save(t, "옛동_대응표", out)
+    return t
+
+
+def old_dong_fix(code8):
+    """옛 동 코드 → (동주소, 비고). 2026 경계에 있는 코드는 쓰지 않음."""
+    for o, sg, nm, sgg, rel, new, when, why in OLD_DONG:
+        if o == code8:
+            if rel == "이름만 바뀜":
+                return "dong/" + new, f"동 이름 바뀜: {nm} → 새 코드 {new}로 연결"
+            return "dong/" + o, f"옛 동({rel}): 값은 옛 동에 둠, 옛동_대응표 참고"
+    return "dong/" + code8, "2026 경계에 없음"
 
 
 def save(df, name, out):
@@ -301,7 +350,8 @@ def company(scope, out, bnd):
     1) 6부속 표의 adm_cd(통계청)와 같으면 그 동.
     2) 안 맞으면(2026 개편으로 코드가 바뀐 동) '코드로 짝이 안 된 2026 동' 가운데 동 이름이 같은 동이 하나뿐이면 그 동.
     3) 이름이 같은 동이 여럿이면, 같은 옛 시군구(adm_cd 앞 5자리)에서 2)로 짝지어진 동들의 2026 시군구 안에서 하나뿐이면 그 동.
-    4) 그래도 못 찾으면 빈칸 + 비고 '2026 경계에 없음' (KG에서 빠짐). 값은 바꾸지 않고 코드만 바꿔 적음(추정 아님)."""
+    4) 그래도 못 찾으면 옛동 대응표(OLD_DONG): 이름만 바뀐 동 → 새 동 코드, 나뉘거나 합쳐진 동 → 옛 동 코드(옛 동 노드에 값).
+    5) 대응표에도 없으면 빈칸 + 비고 '2026 경계에 없음' (KG에서 빠짐). 값은 바꾸지 않고 코드만 바꿔 적음(추정 아님)."""
     s = pd.read_csv(RAW["사업체"], dtype=str, keep_default_na=False)
     if scope != "전국":
         s = s[s.adm_cd.str.match(r"^(11|31)")]
@@ -323,10 +373,20 @@ def company(scope, out, bnd):
         cand = free[(free["동이름"] == name_of[i]) & free.sgg.isin(learned.get(s.adm_cd[i][:5], set()))]
         if len(cand) == 1:
             res[i] = cand["동코드8"].iat[0]
+    note = {i: ("" if code_hit[i] else "코드 바뀜: 이름으로 연결") for i in res}
+    # 4) 그래도 못 찾은 동은 옛동 대응표(OLD_DONG)로: 이름만 바뀜 → 새 동 코드, 나뉨·합쳐짐 → 옛 동 코드(옛 동 노드)
+    by_sgis = {sg: (o, nm, rel, new) for o, sg, nm, sgg, rel, new, when, why in OLD_DONG if sg}
+    for i in s.index:
+        if i in res or s.adm_cd[i] not in by_sgis:
+            continue
+        o, nm, rel, new = by_sgis[s.adm_cd[i]]
+        if rel == "이름만 바뀜":
+            res[i], note[i] = new, f"동 이름 바뀜: {nm} → 새 코드 {new}로 연결"
+        else:
+            res[i], note[i] = o, f"옛 동({rel}): 값은 옛 동에 둠, 옛동_대응표 참고"
     s["동코드8"] = [res.get(i, "") for i in s.index]
     s["동주소"] = ["dong/" + c if c else "" for c in s["동코드8"]]
-    s["비고"] = ["2026 경계에 없음" if not c else ("" if h else "코드 바뀜: 이름으로 연결")
-                for c, h in zip(s["동코드8"], code_hit)]
+    s["비고"] = [note.get(i, "2026 경계에 없음") for i in s.index]
     s = s.drop(columns=["adm_nm"])
     dup = s[s["동코드8"] != ""]["동코드8"].duplicated().sum()
     print("13번 비고", s["비고"].value_counts().to_dict(), "/ 동코드8 겹침", int(dup))
@@ -356,16 +416,80 @@ def stations(out, finder, codes, geoms):
     save(a, "16번_역_동", out); save(near, "16번_동_역세권", out)
 
 
+# ---------- 8번 ----------
+def induty(out):
+    enc = "cp949"
+    try:
+        d = pd.read_csv(RAW["8번"], dtype=str, keep_default_na=False, encoding=enc)
+    except UnicodeDecodeError:
+        d = pd.read_csv(RAW["8번"], dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    for a in ("대", "중", "소"):
+        d[a + "분류주소"] = "induty/" + d[a + "분류코드"]
+    save(d, "8번_업종코드", out)
+
+
+# ---------- 11·14·15번 (서울 상권분석, 2026Q2) ----------
+def seoul(out, bnd):
+    valid = set(bnd["동코드8"])
+    jobs = [("11번", "11번_서울점포", "svcstore", ["행정동_코드_명", "일반_점포_수", "개업_율", "폐업_률"], None),
+            ("14번", "14번_서울매출", "sales", None, ["기준_년분기_코드", "행정동_코드", "서비스_업종_코드", "서비스_업종_코드_명", "당월_매출_금액", "당월_매출_건수"]),
+            ("15번", "15번_서울유동인구", "foot", None, ["기준_년분기_코드", "행정동_코드", "총_유동인구_수", "시간대_00_06_유동인구_수", "시간대_06_11_유동인구_수",
+                                                  "시간대_11_14_유동인구_수", "시간대_14_17_유동인구_수", "시간대_17_21_유동인구_수", "시간대_21_24_유동인구_수"])]
+    for key, name, pre, drop, keep in jobs:
+        d = pd.read_csv(RAW[key], dtype=str, keep_default_na=False, encoding="cp949")
+        d = d[d["기준_년분기_코드"] == "20262"]
+        d = d.drop(columns=drop) if drop else d[keep]
+        d = d.copy()
+        d["분기"] = d["기준_년분기_코드"].str[0:4] + "Q" + d["기준_년분기_코드"].str[4:5]
+        fix = {c: (("dong/" + c, "") if c in valid else old_dong_fix(c)) for c in set(d["행정동_코드"])}
+        d["동주소"] = d["행정동_코드"].map(lambda c: fix[c][0])
+        if pre != "foot":
+            d["업종주소"] = "svc/" + d["서비스_업종_코드"]
+            d["관측값키"] = f"obs/{pre}/" + d["행정동_코드"] + "_" + d["서비스_업종_코드"] + "_" + d["분기"]
+        else:
+            d["관측값키"] = f"obs/{pre}/" + d["행정동_코드"] + "_" + d["분기"]
+        d["비고"] = d["행정동_코드"].map(lambda c: fix[c][1])
+        print(name, d["비고"].value_counts().to_dict())
+        save(d, name, out)
+
+
+# ---------- 17번 (경기 카드매출, 2026년 4~6월 합) ----------
+def card(out, bnd):
+    valid = set(bnd["동코드8"])
+    d = pd.read_csv(RAW["17번"], encoding="cp949", dtype=str, keep_default_na=False)
+    d = d[d["기준년월"].isin(["202604", "202605", "202606"]) & (d["중분류업종코드"] != "TO")].copy()
+    d["동코드8"] = d["행정동코드"].str[:8]
+    d["금액"] = d["매출금액"].map(Decimal)
+    agg = d.groupby(["동코드8", "중분류업종코드"])["금액"].sum().reset_index()
+    agg["금액"] = agg["금액"].map(lambda v: format(v.normalize(), "f"))
+    agg.columns = ["동코드8", "업종코드", "매출금액"]
+    fix = {c: (("dong/" + c, "") if c in valid else old_dong_fix(c)) for c in set(agg["동코드8"])}
+    agg["동주소"] = agg["동코드8"].map(lambda c: fix[c][0])
+    agg["업종주소"] = "card/" + agg["업종코드"]
+    agg["관측값키"] = "obs/card/" + agg["동코드8"] + "_" + agg["업종코드"] + "_2026Q2"
+    agg["비고"] = agg["동코드8"].map(lambda c: fix[c][1])
+    print("17번", agg["비고"].value_counts().to_dict())
+    save(agg, "17번_경기카드매출", out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--범위", default="전국", choices=["전국", "서울경기"])
     ap.add_argument("--출력", default="GPT_정제_1204/기준결과_전국")
-    ap.add_argument("--할것", default="rone,6부속,6,7,9_10,12,13,16")
+    ap.add_argument("--할것", default="rone,6부속,6,7,8,9_10,11_14_15,12,13,16,17,옛동")
     a = ap.parse_args(); os.makedirs(a.출력, exist_ok=True); todo = a.할것.split(",")
     print("범위:", a.범위)
     if "rone" in todo:
         rone(a.범위, a.출력)
     bnd = boundary_table(a.범위, a.출력)
+    if "옛동" in todo:
+        old_dong_table(a.출력, boundary_table("전국", tempfile.mkdtemp()) if a.범위 != "전국" else bnd)
+    if "8" in todo:
+        induty(a.출력)
+    if "11_14_15" in todo:
+        seoul(a.출력, bnd)
+    if "17" in todo:
+        card(a.출력, bnd)
     if {"6", "7", "9_10", "16"} & set(todo):
         _, _, codes, geoms = load_boundary(a.범위)
         finder = DongFinder(codes, geoms)

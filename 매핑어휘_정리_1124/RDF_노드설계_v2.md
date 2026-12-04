@@ -101,7 +101,7 @@
 - 확인(전국): 9번 영업 중 합계 194,219 (업태 있는 동×업태 20,999), 최근 1년 허가가 1 이상인 곳 8,997 / 10번 영업 중 합계 669,038 (동×업태 43,238), 최근 1년 1 이상 14,629. (기준결과 `GPT_정제_1204/기준결과/`)
 
 ### 11·14·15번 서울시 상권분석서비스 (11번 백승환, 14·15번 조준영)
-- 2026년 2분기(20262) 행만. 옛 동 3개(용신 11230536, 일원2 11680740, 상일 11740520)는 지우지 않고 옛 동 노드에 그대로 달아요.
+- 2026년 2분기(20262) 행만. 옛 동 코드 3개는 지우지 않고 `옛동_대응표`대로: 일원2동 11680740은 이름만 바뀐 동이라 개포3동(`dong/11680675`)에, 나뉜 용신 11230536·상일 11740520은 옛 동 노드에 그대로 달아요.
 - 공통: 관측 → `rdf:type schema:Observation`, `schema:observationAbout` 동주소, `dcterms:issued` 분기.
 - 11번 `obs/svcstore/{동}_{업종}_2026Q2` → `schema:additionalType` 업종주소(`svc/…`), `kosh:storeCount` 전체_점포_수, `kosh:franchiseStoreCount` 프랜차이즈_점포_수, `kosh:openedStoreCount` 개업_점포_수, `kosh:closedStoreCount` 폐업_점포_수 (모두 xsd:integer). 35,301개.
 - 14번 `obs/sales/{동}_{업종}_2026Q2` → `schema:additionalType` 업종주소, `kosh:salesAmount` 당월_매출_금액(원, 분기 합계), `kosh:salesCount` 당월_매출_건수 (xsd:integer). 16,659개.
@@ -112,16 +112,19 @@
 동 노드(동주소) → `koad:population` 계(xsd:integer). 2026 경계에 없는 코드 62행(출장소 등, 서울·경기는 4136025700·4136025800)은 뺌. 3,557개 동. 기준 2026-09-30은 동 노드에 붙이지 않고 데이터세트 목록에 적어요(12/04).
 
 ### 13번 사업체·종사자 2024 (조준영)
-adm_cd(통계청)를 `행정동경계_2026`(6번 부속)의 adm_cd로 동코드8로 바꿈. 코드가 안 맞으면(2026 개편: 광주·전남 통합, 인천 구 개편, 화성 구 신설 등) 코드로 짝이 안 된 동끼리 같은 동 이름으로 연결(규칙서 4장). 동 노드 → `kosh:workerCount` tot_worker(xsd:integer). 3,554행 중 3,543 연결(이름으로 468), 11행은 동이 나뉘거나 합쳐져 연결 안 됨 → KG에서 빠짐.
+adm_cd(통계청)를 `행정동경계_2026`(6번 부속)의 adm_cd로 동코드8로 바꿈. 코드가 안 맞으면(2026 개편: 광주·전남 통합, 인천 구 개편, 화성 구 신설 등) 코드로 짝이 안 된 동끼리 같은 동 이름으로 연결(규칙서 4장). 동 노드 → `kosh:workerCount` tot_worker(xsd:integer). 그래도 못 찾은 11행은 `옛동_대응표`로(이름만 바뀐 6곳 → 새 동, 나뉘거나 합쳐진 5곳 → 옛 동 노드). 3,554행 모두 연결(코드 3,075, 이름 468, 대응표 11).
 
 ### 16번 역사마스터 (조준영)
 역 노드 `station/{BLDN_ID}` → `rdf:type schema:SubwayStation`, `dcterms:identifier` BLDN_ID, `rdfs:label` BLDN_NM, `schema:containedInPlace` 역이 있는 동. 동 노드 → `kosh:nearStation` 역(반경 500m 원에 닿는 동). 수도권 전철 784역 모두(서울 401, 경기 268, 인천 98, 충남 11, 강원 6), 역세권 줄 2,623개.
 
 ### 17번 경기 카드매출 (백승환)
-2026년 4·5·6월, TO(합계 줄) 뺀 행을 (동코드8, 업종코드)별로 더함. 관측 `obs/card/{동}_{업종}_2026Q2` → `rdf:type schema:Observation`, `schema:observationAbout` 동주소, `schema:additionalType` 업종주소(`card/…`), `kosh:cardSalesAmount` 매출금액(xsd:decimal), `dcterms:issued` "2026Q2". 업종 노드 `card/…` → `rdf:type skos:Concept`, `skos:notation` 업종코드. 34,999개.
+2026년 4·5·6월, TO(합계 줄) 뺀 행을 (동코드8, 업종코드)별로 더함. 관측 `obs/card/{동}_{업종}_2026Q2` → `rdf:type schema:Observation`, `schema:observationAbout` 동주소, `schema:additionalType` 업종주소(`card/…`), `kosh:cardSalesAmount` 매출금액(xsd:decimal), `dcterms:issued` "2026Q2". 업종 노드 `card/…` → `rdf:type skos:Concept`, `skos:notation` 업종코드. 34,999개. 안양 옛 코드 41171580·41171581은 이름만 바뀐 동이라 명학동·병목안동 주소에 붙여요.
 
-### 옛 동
-옛 동 노드 → `dcterms:isReplacedBy` → 새 동. 옛 동 → 새 동 대응표는 아직 없어요(남은 일). 새 동으로 나누는 값은 화면에서 7번 점포 비율로 계산해요.
+### 옛 동 (`옛동_대응표`, 12/04)
+원본에 남은 2026 경계 밖 동 13개를 행안부 주민등록 인구 월별 자료로 확인해 만든 표(`GPT_정제_1204/기준결과/옛동_대응표_정제결과.csv`).
+- **이름만 바뀐 동**(일원2→개포3, 안양8→명학, 안양9→병목안, 박달1→박달, 박달2→호현, 양지면→양지읍, 대소면→대소읍): 구역이 같아서 11·13·14·15·17번 값을 새 동 주소에 붙여요. 옛 동 노드는 만들지 않아요.
+- **나뉘거나 합쳐진 동**(용신 → 신설·용두, 상일 → 상일제1·2, 유림 → 유림1·2, 운서 → 운서1·2, 아라 → 아라1·2, 경주 중부 → 황오): 값은 옛 동 노드(`dong/옛코드`)에 그대로. 옛 동 노드 → `rdf:type schema:AdministrativeArea`, `rdfs:label` 옛동이름, `dcterms:isReplacedBy` 새 동(여럿이면 여러 개).
+- 새 동으로 나누는 값은 화면에서 7번 점포 비율로 계산해 "나눈 값"으로 보여 줘요(KG에는 안 넣음).
 
 ---
 
@@ -174,5 +177,5 @@ RDF Transform으로 내보낸 파일은 맨 위에 `"@id": "http://localhost:333
 5. 전화번호·좌표·가게 이름이 들어가지 않았는지.
 
 ## 변경 내역
-- v2 (2026-12-04): 범위를 전국으로. R-ONE `nation/KR`(전국 행), 시도 평균 → 2026 시도 코드(광주 29·전남 46 옛 코드), 13번 이름 연결 규칙 일반화, 7·9·10·12·13·16번 확인 숫자를 전국으로. v1 파일은 그대로 남김.
+- v2 (2026-12-04): 범위를 전국으로. 같은 날 낮: 옛동_대응표 추가(옛 동 → 새 동 `dcterms:isReplacedBy`, 이름만 바뀐 동은 새 동 주소로). R-ONE `nation/KR`(전국 행), 시도 평균 → 2026 시도 코드(광주 29·전남 46 옛 코드), 13번 이름 연결 규칙 일반화, 7·9·10·12·13·16번 확인 숫자를 전국으로. v1 파일은 그대로 남김.
 - v1 (2026-12-04): 처음 만듦. v5 엑셀과 같은 내용. 12/04 새로 정한 것: 노드 타입, 상가유형(`shoptype/`), 업종 이름표를 `skos:prefLabel`로 통일, 12번 동 노드에서 `dcterms:issued` 뺌, 13번 `kosh:workerCount`, 17번 `kosh:cardSalesAmount`, kosh 임시 주소 `http://localhost:3333/kosh/`.
