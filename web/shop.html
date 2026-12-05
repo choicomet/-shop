@@ -409,7 +409,6 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         basis: guById.get(d.sgg).name + " 상권 " + refs.length + "곳 평균",
         detail: refs.map(ref => ref.iri).join("\n")
       };
-      if (linked.size) return null;
       const province = roneProvince(d),
         ref = sum.sidoAvg[province]?.[field];
       const name = sidoById.get(province)?.name ?? {
