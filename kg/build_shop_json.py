@@ -88,6 +88,7 @@ def build():
                 flow=None,
                 area=None,
                 areas=[],
+                legal=[],
                 types={
                     t: dict(comp=None, sales=None, svc=None, compRefs=[])
                     for t in SERVICES.values()
@@ -115,6 +116,7 @@ def build():
         if d.removeprefix(BASE) in dongs:
             dongs[d.removeprefix(BASE)]["flow"] = evidence(iri, 15, value=int(val))
 
+    sido_avg = {}
     for ds, field, metric in [
         (1, "rent", "임대료"),
         (3, "vacancy", "공실률"),
@@ -128,6 +130,23 @@ def build():
                 areas[a.removeprefix(BASE)][field] = evidence(
                     iri, ds, value=Decimal(val)
                 )
+            elif a.startswith(BASE + "sido/"):
+                values = sido_avg.setdefault(a.removeprefix(BASE), {})
+                if field in values:
+                    raise ValueError(f"같은 시도·지표·분기의 관측이 여럿입니다: {a} {field}")
+                values[field] = evidence(iri, ds, value=Decimal(val))
+
+    for link, dong, code, label, count in rows("""
+        SELECT ?link ?dong ?code ?label ?count WHERE {
+          ?link a kosh:LegalDongLink ; kosh:linkAdminDong ?dong ;
+                kosh:linkLegalDong ?legal ; kosh:storeCountInLegalDong ?count .
+          ?legal koad:divisionCode ?code . OPTIONAL { ?legal rdfs:label ?label }
+        }"""):
+        dongs[dong.removeprefix(BASE)]["legal"].append(
+            dict(iri=link, name=label, code=code, stores=int(count))
+        )
+    for d in dongs.values():
+        d["legal"].sort(key=lambda link: (-link["stores"], link["code"]))
 
     for ds, field in [(11, "svc"), (14, "sales")]:
         names = {label for (label,) in rows(f"""SELECT DISTINCT ?label WHERE {{
@@ -229,6 +248,14 @@ def build():
             d["area"] = evidence(
                 iri, [6, 7], id=ak, share=pct(share.numerator, share.denominator)
             )
+    # Nationwide observations reuse the same industry suffixes. Keep each exact
+    # suffix once; compRefs still index the dong's original observation order.
+    suffix_table = sorted({suffix for d in dongs.values()
+                           for suffix in d.get("storeEvidence", {}).get("suffixes", [])})
+    suffix_index = {suffix: i for i, suffix in enumerate(suffix_table)}
+    for d in dongs.values():
+        if ev := d.get("storeEvidence"):
+            ev["suffixIds"] = [suffix_index[suffix] for suffix in ev.pop("suffixes")]
     return dict(
         meta=meta,
         sidos=sidos,
@@ -236,6 +263,8 @@ def build():
         areas=areas,
         dongs=list(dongs.values()),
         stations=stations,
+        sidoAvg=sido_avg,
+        storeSuffixes=suffix_table,
     )
 
 

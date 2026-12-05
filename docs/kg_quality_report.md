@@ -6,40 +6,41 @@
 |---|---|---:|---:|
 | Q1 | 고아 노드 | 0 | 0 |
 | Q2 | 타입 누락 | 0 | 0 |
-| Q3 | 라벨 누락 | 83 | 83 |
+| Q3 | 라벨 누락 | 18,225 | 83 |
 | Q4 | 행정구역 연결키 미보유 | 7 | 7 |
 | Q5 | 출처 누락 | 0 | 0 |
-| Q6 | 미연결 중복 행정구역 쌍 | 0 | 0 |
+| Q6 | 미연결 중복 행정구역 쌍 | 83,383 | 0 |
 
 Q3의 카드 업종 83개는 17번 원본에 코드만 있다. 코드 이름표를 받으면 확인할 수 있다.
 Q4의 7개는 전국 평균, 통합 이전 광주·전남 평균, 서울 도심·강남·영등포신촌·기타 권역이다. R-ONE 통계 단위로 유지했다.
 
 ## 적재 통계
 
-데이터 4,287,915트리플과 허브·팀 온톨로지·데이터셋 302트리플을 합해 총 **4,288,217트리플**이다.
-타입이 있는 데이터 엔티티는 679,944개다. 수업 기준인 엔티티 500개와 트리플 3,000개를 모두 충족한다.
+데이터 4,464,057트리플과 허브·팀 온톨로지·데이터셋 323트리플을 합해 총 **4,464,380트리플**이다.
+타입이 있는 데이터 엔티티는 715,173개다. 수업 기준인 엔티티 500개와 트리플 3,000개를 모두 충족한다.
 
 ### 타입별 노드 수
 
 | 타입 | 서로 다른 주어 |
 |---|---:|
 | `schema:Observation` | 673,332 |
-| `schema:AdministrativeArea` | 3,836 |
+| `schema:AdministrativeArea` | 20,926 |
+| `kosh:LegalDongLink` | 18,139 |
 | `kosh:AreaDongLink` | 1,056 |
 | `schema:SubwayStation` | 784 |
 | `skos:Concept` | 561 |
 | `schema:Place` | 390 |
-| `rdf:Property` | 30 |
+| `rdf:Property` | 33 |
 | `kgo:Dataset` | 20 |
-| `rdfs:Class` | 9 |
+| `rdfs:Class` | 10 |
 | `owl:Ontology` | 2 |
 
 ### 술어별 트리플 수
 
 | 술어 | 트리플 |
 |---|---:|
-| `prov:wasDerivedFrom` | 690,369 |
-| `rdf:type` | 680,020 |
+| `prov:wasDerivedFrom` | 725,598 |
+| `rdf:type` | 715,253 |
 | `schema:observationAbout` | 673,332 |
 | `schema:additionalType` | 672,907 |
 | `dcterms:issued` | 544,876 |
@@ -53,12 +54,15 @@ Q4의 7개는 전국 평균, 통합 이전 광주·전남 평균, 서울 도심�
 | `kosh:franchiseStoreCount` | 35,301 |
 | `kosh:cardSalesAmount` | 34,999 |
 | `schema:floorLevel` | 33,212 |
+| `rdfs:label` | 22,136 |
+| `schema:containedInPlace` | 21,688 |
+| `koad:divisionCode` | 20,648 |
+| `kosh:linkAdminDong` | 18,139 |
+| `kosh:linkLegalDong` | 18,139 |
+| `kosh:storeCountInLegalDong` | 18,139 |
 | `kosh:salesAmount` | 16,659 |
 | `kosh:salesCount` | 16,659 |
-| `rdfs:label` | 5,045 |
-| `schema:containedInPlace` | 4,598 |
 | `kosh:sgisCode` | 3,558 |
-| `koad:divisionCode` | 3,558 |
 | `koad:fullName` | 3,558 |
 | `koad:population` | 3,557 |
 | `kosh:workerCount` | 3,554 |
@@ -76,16 +80,16 @@ Q4의 7개는 전국 평균, 통합 이전 광주·전남 평균, 서울 도심�
 | `kosh:time17to21FootTraffic` | 425 |
 | `kosh:time21to24FootTraffic` | 425 |
 | `skos:broader` | 322 |
-| `rdfs:range` | 29 |
-| `rdfs:comment` | 27 |
-| `rdfs:domain` | 27 |
+| `rdfs:range` | 32 |
+| `rdfs:comment` | 31 |
+| `rdfs:domain` | 30 |
 | `dcterms:title` | 20 |
 | `dcterms:publisher` | 19 |
 | `dcterms:source` | 19 |
 | `dcterms:license` | 18 |
-| `rdfs:subClassOf` | 13 |
+| `rdfs:subClassOf` | 14 |
 | `dcterms:isReplacedBy` | 11 |
-| `rdfs:subPropertyOf` | 5 |
+| `rdfs:subPropertyOf` | 7 |
 | `dcterms:description` | 1 |
 | `owl:imports` | 1 |
 | `owl:versionInfo` | 1 |
@@ -97,7 +101,7 @@ Q4의 7개는 전국 평균, 통합 이전 광주·전남 평균, 서울 도심�
 | 파일 | 트리플 |
 |---|---:|
 | `kg/kgo_hub.ttl` | 61 |
-| `kg/ontology.ttl` | 118 |
+| `kg/ontology.ttl` | 139 |
 | `kg/categories.ttl` | 6 |
 | `kg/datasets.ttl` | 123 |
 | `kg/instances/10번_일반음식점_동업태수.ttl` | 432,467 |
@@ -109,6 +113,7 @@ Q4의 7개는 전국 평균, 통합 이전 광주·전남 평균, 서울 도심�
 | `kg/instances/16번_동_역세권.ttl` | 905 |
 | `kg/instances/16번_역_동.ttl` | 3,920 |
 | `kg/instances/17번_경기카드매출.ttl` | 210,243 |
+| `kg/instances/18번_행정동_법정동.ttl` | 176,142 |
 | `kg/instances/1번_소규모_임대료.ttl` | 20,700 |
 | `kg/instances/2번_소규모_층별임대료.ttl` | 54,778 |
 | `kg/instances/3번_소규모_공실률.ttl` | 20,700 |

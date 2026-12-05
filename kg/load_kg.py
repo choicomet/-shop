@@ -16,8 +16,9 @@ SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a/rdfs:subClassOf* kgo:Place }
 
 def turtle_files():
     instances = sorted((KG / "instances").glob("*.ttl"))
-    if len(instances) != 42:
-        raise ValueError("instances Turtle 파일 42개가 필요합니다.")
+    legal = KG / "instances/18번_행정동_법정동.ttl"
+    if legal not in instances or len(instances) != 43:
+        raise ValueError("기존 인스턴스 42개와 18번 법정동 연결 파일이 필요합니다.")
     return [KG / name for name in ("kgo_hub.ttl", "ontology.ttl", "categories.ttl", "datasets.ttl")] + instances + [KG / "links.ttl"]
 
 

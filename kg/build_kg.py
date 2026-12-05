@@ -101,13 +101,32 @@ def write_catalog(stage):
     (stage / "datasets.ttl").write_bytes(original + ("\n\n" + "\n\n".join(additions) + "\n").encode())
 
 
+LEGAL_STEM = "18번_행정동_법정동"
+
+
+def write_legal_instance(destination):
+    """18번의 법정동과 연결 관측은 같은 인스턴스 파일에 둔다."""
+    source = ROOT / "data/clean/gpt" / (LEGAL_STEM + ".jsonld")
+    origin = ox.NamedNode(PREFIXES["dset"] + "7")
+    def triples():
+        seen = set()
+        for q in ox.parse(path=source, format=ox.RdfFormat.JSON_LD, base_iri=BASE):
+            if q.subject not in seen:
+                seen.add(q.subject)
+                yield ox.Triple(q.subject, PROV, origin)
+            yield ox.Triple(q.subject, q.predicate, q.object)
+    ox.serialize(triples(), destination, ox.RdfFormat.TURTLE, prefixes=PREFIXES)
+
+
 def main():
     files = sorted((ROOT / "data/clean/gpt").glob("*.jsonld"))
+    files = [p for p in files if p.stem != LEGAL_STEM]
     if len(files) != 42:
         raise ValueError(f"정제 파일 수 확인 필요: {len(files)}")
     with TemporaryDirectory(dir=KG) as tmp:
         stage = Path(tmp)
         (stage / "instances").mkdir()
+        write_legal_instance(stage / "instances" / (LEGAL_STEM + ".ttl"))
         write_catalog(stage)
         categories = ['@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '']
         for name in ("소규모", "중대형", "집합"):
@@ -121,7 +140,7 @@ def main():
         (KG / "instances").mkdir(exist_ok=True)
         for path in sorted(stage.rglob("*.ttl")):
             path.replace(KG / path.relative_to(stage))
-        print(f"정제 파일 {len(files)}개 변환, 연결 트리플 {len(links):,}개")
+        print(f"정제 파일 {len(files) + 1}개 변환, links.ttl 트리플 {len(links):,}개")
 
 
 if __name__ == "__main__":

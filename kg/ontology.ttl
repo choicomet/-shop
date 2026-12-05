@@ -149,3 +149,23 @@ schema:additionalType rdfs:subPropertyOf kgo:hasCategory .
 schema:containedInPlace rdfs:subPropertyOf kgo:locatedIn .
 kosh:linkDong rdfs:subPropertyOf kgo:observedAt .
 kosh:linkArea rdfs:subPropertyOf kgo:observedAt .
+
+kosh:LegalDongLink a rdfs:Class ;
+    rdfs:subClassOf kgo:Observation ;
+    rdfs:label "행정동과 법정동의 연결"@ko ;
+    rdfs:comment "7번 점포에서 함께 관측한 행정동과 법정동의 연결이다."@ko .
+
+kosh:linkAdminDong a rdf:Property ;
+    rdfs:subPropertyOf kgo:observedAt ;
+    rdfs:domain kosh:LegalDongLink ; rdfs:range schema:AdministrativeArea ;
+    rdfs:label "연결된 행정동"@ko ; rdfs:comment "점포 수를 집계한 행정동이다."@ko .
+
+kosh:linkLegalDong a rdf:Property ;
+    rdfs:subPropertyOf kgo:observedAt ;
+    rdfs:domain kosh:LegalDongLink ; rdfs:range schema:AdministrativeArea ;
+    rdfs:label "연결된 법정동"@ko ; rdfs:comment "해당 행정동의 점포에서 확인한 법정동이다."@ko .
+
+kosh:storeCountInLegalDong a rdf:Property ;
+    rdfs:domain kosh:LegalDongLink ; rdfs:range xsd:integer ;
+    rdfs:label "법정동별 점포 수"@ko ;
+    rdfs:comment "이 행정동 점포 중 이 법정동에 있는 수."@ko .

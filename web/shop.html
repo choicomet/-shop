@@ -186,6 +186,21 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
 #mapnote{max-width:300px}.exfilter{max-width:none}
 .station-pin{padding:0 3px;background:white;color:var(--ink);border:1px solid var(--ink);border-radius:3px;font:600 10px var(--font-body);cursor:pointer}
 .kg code {overflow-wrap:anywhere;white-space:normal}
+.filter-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.filter-head h2{margin:0}.filter-head+div:not([hidden]){margin-top:6px}
+#view-analysis.filters-folded .float-left{bottom:auto;width:auto;padding:8px 12px}
+#view-analysis.filters-folded .legend{left:12px}
+.cond-group summary{cursor:pointer;font-weight:600}.cond-group[open] summary{margin-bottom:6px}
+.estimated small,.cap-note,.score small{display:block;font:normal 11px var(--font-body);color:var(--muted);white-space:normal}
+.estimate-badge{font:600 11px var(--font-body);border:1px dashed var(--accent-dark);color:var(--accent-dark);border-radius:4px;padding:0 3px}
+.boundary-tip{background:white;border:1px solid var(--line);padding:3px 7px;border-radius:5px;pointer-events:none}
+@media(max-width:900px){
+ #view-analysis .float-left{z-index:7;max-width:73vw}
+ #view-analysis .float-right{top:60%;bottom:6px;left:6px;right:6px;width:auto}
+ #view-analysis .kgfind{left:150px;right:6px;max-height:25%}
+ #view-analysis .legend{left:8px;bottom:42%}
+ #view-analysis .mapnote{bottom:42%;right:6px;max-width:48vw;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -212,7 +227,8 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
     </div>
     <div class="stage-panes">
       <aside class="panel float-pane float-left">
-        <h2>창업 조건</h2>
+        <div class="filter-head"><h2>창업 조건</h2><button id="fold-panel" type="button" class="ghost" aria-expanded="true" aria-controls="filter-body">접기</button></div>
+        <div id="filter-body">
         <p class="lead">원하는 조건을 설정하고, 맞춤 상권을 분석해 보세요.</p>
         <form id="cond" novalidate>
           <label for="budget">총예산
@@ -224,14 +240,14 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
           <label for="rentcap">㎡당 임대료 상한 (천원/㎡)
             <div class="unit"><input id="rentcap" type="number" min="0" step="any" placeholder="상한 없음"></div>
           </label>
-          <fieldset class="cond-group"><legend>업종</legend><div class="choices" id="btype"></div></fieldset>
-          <fieldset class="cond-group"><legend>시도</legend><div class="choices" id="sido"></div></fieldset>
-          <fieldset class="cond-group"><legend>시군구</legend><div class="choices" id="region"></div></fieldset>
+          <details class="cond-group" id="btype-group"><summary>업종 · <span id="btype-label"></span></summary><div class="choices" id="btype"></div></details>
+          <details class="cond-group" id="sido-group"><summary>시도 · <span id="sido-label"></span></summary><div class="choices" id="sido"></div></details>
+          <details class="cond-group" id="region-group"><summary>시군구 · <span id="region-label"></span></summary><div class="choices" id="region"></div></details>
           <button type="button" role="switch" aria-checked="false" class="switch" id="norent">임대료 정보가 없는 동도 후보에 포함</button>
           <p class="error" id="err" role="alert"></p>
           <button class="primary" type="submit">🔍 상권 분석</button>
           <p class="hint">점수는 선택한 시군구 또는 시도 안의 동끼리 비교해요.</p>
-        </form>
+        </form></div>
       </aside>
 
       <section class="panel mapbox" aria-label="지도">
@@ -239,10 +255,10 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         <div class="map-msg" id="mapmsg" hidden></div>
         <div class="legend" aria-label="지도 범례">
           <span><i class="area"></i>상권 대표점</span>
-          <span><i style="background:#658390"></i>행정동 대표점</span>
+          <span><i style="background:#658390"></i>행정동 경계</span>
           <span><i class="st"></i>연결된 역</span>
         </div>
-        <div class="mapnote" id="mapnote">점포 위치·상권 경계는 지식그래프에 없어서 점으로만 표시합니다.</div>
+        <div class="mapnote" id="mapnote">점포 위치·상권 경계는 지식그래프에 없어서 상권은 점으로 표시해요. 행정동은 경계로 표시해요.</div>
       </section>
 
       <section class="side float-pane float-right" id="compare-scroll">
@@ -254,7 +270,7 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         <div class="panel">
           <h3 style="margin-bottom:10px">비교 항목</h3>
           <div class="groups" id="groups"></div>
-          <div class="banner">📊 <span>데이터로 보는 더 나은 선택. 값에 마우스를 올리면 <b>어느 데이터셋의 어떤 그래프 노드</b>에서 온 값인지 보여요. 관측값이 없으면 "자료 없음"으로 표시해요.</span></div>
+          <div class="banner">📊 <span>데이터로 보는 더 나은 선택. 값에 마우스를 올리면 <b>어느 데이터셋의 어떤 그래프 노드</b>에서 온 값인지 보여요. 관측이 빠진 값 중 근거가 있는 경우에만 추정값과 계산 근거를 표시해요.</span></div>
         </div>
       </section>
     </div>
@@ -329,11 +345,160 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
     const demandText = () => seoul() ? "업종 한 곳당 추정매출 (14번 ÷ 11번)" : "동종 점포 한 곳당 주민수 (12번 ÷ 7번)";
     const compText = () => seoul() ? "동종 점포 한 곳당 유동인구 지수 (15번 ÷ 7번)" : "전체 점포 중 동종 점포 비율 (7번, 낮을수록 유리)";
 
+    // 화면에만 쓰는 통계. evaluate()는 원래 관측만으로 순위를 매긴다.
+    const districts = new Map(),
+      medianSales = new Map();
+    const metricLabels = {
+      rent: "임대료",
+      vacancy: "공실률",
+      conv: "전환율"
+    };
+
+    function indexDisplayData() {
+      districts.clear();
+      medianSales.clear();
+      const samples = new Map();
+      for (const d of sum.dongs) {
+        if (!districts.has(d.sgg)) districts.set(d.sgg, new Set());
+        d.areas.forEach(id => districts.get(d.sgg).add(id));
+        if (d.sido !== "sido/11") continue;
+        for (const [type, t] of Object.entries(d.types)) {
+          const value = ratio(t.sales?.value, t.svc?.stores);
+          if (value == null) continue;
+          const key = d.sgg + type;
+          if (!samples.has(key)) samples.set(key, []);
+          samples.get(key).push(value);
+        }
+      }
+      for (const [key, values] of samples) {
+        values.sort((a, b) => a - b);
+        const mid = Math.floor(values.length / 2);
+        medianSales.set(key, {
+          value: (values[mid] + values[Math.floor((values.length - 1) / 2)]) / 2,
+          n: values.length
+        });
+      }
+    }
+
+    function roneProvince(d) {
+      if (d.sido !== "sido/12") return d.sido;
+      return ["동구", "서구", "남구", "북구", "광산구"].includes(guById.get(d.sgg).name) ? "sido/29" : "sido/46";
+    }
+
+    function propertyValue(d, field, area = sum.areas[d.area?.id]) {
+      const real = area?.[field];
+      if (real) return {
+        value: real.value
+      };
+      const linked = districts.get(d.sgg);
+      const refs = [...linked].map(id => sum.areas[id][field]).filter(Boolean);
+      if (refs.length) return {
+        value: refs.reduce((total, ref) => total + ref.value, 0) / refs.length,
+        basis: guById.get(d.sgg).name + " 상권 " + refs.length + "곳 평균",
+        detail: refs.map(ref => ref.iri).join("\n")
+      };
+      if (linked.size) return null;
+      const province = roneProvince(d),
+        ref = sum.sidoAvg[province]?.[field];
+      const name = sidoById.get(province)?.name ?? {
+        "sido/29": "광주",
+        "sido/46": "전남"
+      } [province] ?? province;
+      return ref ? {
+        value: ref.value,
+        basis: "R-ONE " + name + " 시도평균",
+        detail: province + " · " + ref.iri
+      } : null;
+    }
+
+    function salesValue(d, perStore = false) {
+      const t = d.types[state.type];
+      if (t.sales) return {
+        value: perStore ? ratio(t.sales.value, t.svc?.stores) : t.sales.value
+      };
+      if (d.sido !== "sido/11") return null;
+      const med = medianSales.get(d.sgg + state.type),
+        stores = t.svc?.stores ?? t.comp;
+      if (!med || stores == null || (perStore && !stores)) return null;
+      return {
+        value: perStore ? med.value : med.value * stores,
+        basis: guById.get(d.sgg).name + " " + state.type + " " + med.n + "개 동 점포당 매출 중앙값" + (perStore ? "" : " × " + stores + "곳"),
+        detail: "14번 매출 ÷ 11번 점포 수 중앙값 · 대상 점포 수 " + (t.svc?.stores != null ? "11번" : "7번")
+      };
+    }
+
+    function present(ref, format, field) {
+      if (ref?.value == null) return na;
+      const value = format(ref.value);
+      if (!ref.basis) return value;
+      const tip = ref.basis + (field ? " · 실제와 ±20~30% 차이 날 수 있음" : "") + "\n" + ref.detail;
+      return '<span class="estimated" title="' + esc(tip) + '">약 ' + value + ' <span class="estimate-badge">추정</span><small>' + esc(ref.basis) + '</small></span>' +
+        (field === "rent" ? '<small class="cap-note">상한 비교 안 함 (추정값)</small>' : '');
+    }
+
+    function propertyHtml(d, field, area, monthly = false) {
+      const ref = propertyValue(d, field, area);
+      return present(ref, v => monthly ? display(state.deposit * v / 1200, "만원/월", 1) : display(v, field === "rent" ? "천원/㎡" : "%", 1), field);
+    }
+
+    function salesHtml(d, perStore = false) {
+      return present(salesValue(d, perStore), man);
+    }
+
+    function regionScoreText() {
+      return "점수는 전국이 아니라 고른 지역(" + regionLabel() + ") 안의 동끼리 비교한 0~100 순위 점수예요.";
+    }
+
+    function legalNames(d) {
+      const names = d.legal.slice(0, 4).map(l => esc(l.name ?? "이름 자료 없음"));
+      return names.join(" · ") + (d.legal.length > 4 ? " 외 " + (d.legal.length - 4) + "곳" : "");
+    }
+
+    const foldKey = "shop-filter-folds-v1";
+
+    function rememberFolds() {
+      const saved = {
+        panel: $("fold-panel").getAttribute("aria-expanded") === "true"
+      };
+      for (const id of ["btype", "sido", "region"]) saved[id] = $(id + "-group").open;
+      try {
+        localStorage.setItem(foldKey, JSON.stringify(saved));
+      } catch {}
+    }
+
+    function foldPanel(expanded) {
+      $("fold-panel").setAttribute("aria-expanded", String(expanded));
+      $("fold-panel").textContent = expanded ? "접기" : "펼치기";
+      $("view-analysis").classList.toggle("filters-folded", !expanded);
+      $("filter-body").hidden = !expanded;
+    }
+
+    function setupFolds() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(foldKey)) || {};
+      } catch {}
+      foldPanel(saved.panel ?? !window.matchMedia("(max-width:900px)").matches);
+      for (const id of ["btype", "sido", "region"]) {
+        const group = $(id + "-group");
+        group.open = saved[id] ?? (id !== "sido");
+        group.addEventListener("toggle", rememberFolds);
+      }
+      $("fold-panel").addEventListener("click", () => {
+        foldPanel($("fold-panel").getAttribute("aria-expanded") !== "true");
+        rememberFolds();
+        drawMap(true);
+      });
+    }
+
     function choices(id, items, value, field) {
       $(id).innerHTML = items.map(([key, name]) => `<button type="button" data-${field}="${esc(key)}" aria-pressed="${key===value}">${esc(name)}</button>`).join("");
     }
 
     function controls() {
+      $("btype-label").textContent=state.type;
+      $("sido-label").textContent=sidoById.get(state.sido).name;
+      $("region-label").textContent=regionLabel();
       choices("btype", ["카페", "한식"].map(s => [s, s]), state.type, "type");
       choices("sido", sum.sidos.map(s => [s.id, s.name]), state.sido, "sido");
       const gus = sum.sggs.filter(g => g.sido === state.sido).sort((a, b) => a.name.localeCompare(b.name, "ko"));
@@ -350,7 +515,7 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       sidoById = new Map(sum.sidos.map(s => [s.id, s]));
       areaDongs = new Map(Object.keys(sum.areas).map(id => [id, sum.areas[id].links.map(l => dById.get(l.dong))]));
       $("kgtag").innerHTML = `지식그래프 · 전국 · 트리플 <b>${fmt(sum.meta.triples)}</b> · 노드 <b>${fmt(sum.meta.nodes)}</b> · 선 <b>${fmt(sum.meta.edges)}</b>`;
-      $("sources").textContent = "전국 지식그래프 · 1~6번 최해성 · 7~11번·17번 백승환 · 12~16번 조준영. " + Object.entries(sum.meta.periods).map(([k, v]) => k + " " + v).join(" · ");
+      $("sources").textContent = "전국 지식그래프 · 1~6번 최해성 · 7~11번·17번 백승환 · 12~16번 조준영. 행정동 경계: 6부속 원본 geojson(2026-07), 그림용. " + Object.entries(sum.meta.periods).map(([k, v]) => k + " " + v).join(" · ");
       controls();
     }
 
@@ -426,7 +591,8 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
     function storeIris(d, indices) {
       const ev = d.storeEvidence;
       if (!ev) return [];
-      const suffixes = indices === undefined ? ev.suffixes : indices.map(i => ev.suffixes[i]);
+      const all = ev.suffixes ?? ev.suffixIds.map(i => sum.storeSuffixes[i]);
+      const suffixes = indices === undefined ? all : indices.map(i => all[i]);
       return suffixes.map(s => ev.iriPrefix + s);
     }
 
@@ -445,6 +611,7 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
           focus
         });
       }
+      if (d.legal.length) list.push({title:"법정동 연결",ds:7,iris:d.legal.map(l=>l.iri),focus:d.id});
       add("주민수", d.pop);
       add("종사자수", d.workers);
       add("유동인구 지수", d.flow);
@@ -496,50 +663,55 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         const d = r.d;
         return `<article class="card${d.id===state.selected?" sel":""}" data-dong="${esc(d.id)}" tabindex="0">
           <div class="card-head"><span class="badge" style="background:${CAND[i]}">${L[i]}</span>
-          <div><b>${esc(d.name)}</b><div class="sub">${esc(guById.get(d.sgg).name)} · ${esc(r.a?.label??"상권 자료 없음")} · ${state.type}</div></div>
-          <div class="score">종합 점수<strong>${fmt(r.score)}</strong></div></div>
-          <div class="kv"><div><span>수요 · 점포당 ${seoul()?"매출":"주민"}</span><strong>${seoul()?show(man(r.demand)):display(r.demand,"명",1)}</strong></div>
+          <div><b>${esc(d.name)}</b><div class="sub">${esc(guById.get(d.sgg).name)} · ${esc(r.a?.label??"가까운 조사 상권 없음")} · ${state.type}</div><div class="sub legal-names">네이버에서는: ${legalNames(d)}</div></div>
+          <div class="score">종합 점수<strong>${fmt(r.score)}</strong><small>${esc(regionLabel())} ${DONGS.length}개 동 중</small></div></div>
+          <div class="kv"><div><span>수요 · 점포당 ${seoul()?"매출":"주민"}</span><strong>${seoul()?salesHtml(r.d,true):display(r.demand,"명",1)}</strong></div>
           <div><span>경쟁 · 동종 점포</span><strong>${display(r.t.comp,"곳")}</strong></div>
-          <div><span>㎡당 임대료</span><strong>${display(r.rent,"천원/㎡",1)}</strong></div></div>
+          <div><span>㎡당 임대료</span><strong>${propertyHtml(d,"rent")}</strong></div></div>
           <ul class="reasons"><li>${demandText()}</li><li>${compText()} · ${seoul()?display(r.competition,"",1):display(r.competition==null?null:r.competition*100,"%",1)}</li>
           <li>비용은 기준 상권의 ㎡당 임대료가 낮을수록 유리합니다.</li></ul>
           <details class="kg"><summary>지식그래프 근거</summary><ol>${evidenceHtml(r)}</ol></details>
           <div class="card-foot"><button type="button" class="ghost" data-save="${esc(d.id)}">보관함에 저장</button>
           <a class="ghost" target="_blank" rel="noopener" href="${esc(naverUrl(d))}">네이버부동산에서 매물 보기</a>
-          <small class="hint">네이버부동산 사이트로 이동 (그 동 위치의 상가 전세·월세 매물)</small></div></article>`;
+          <small class="hint">네이버부동산은 법정동 이름으로 보여요</small></div></article>`;
       }).join("");
-      el.innerHTML = filters + (cards || '<p class="excluded">조건에 맞는 후보가 없습니다. 임대료 상한과 자료가 없는 동의 포함 여부를 확인하세요.</p>') +
-        `<p class="hint">${esc(regionLabel())} ${DONGS.length}개 동 안에서 수요·경쟁·비용의 순위를 0~100으로 바꾸고, 값이 있는 두 가지 이상 항목의 평균으로 점수를 계산합니다.</p>`;
+      const inspected=findRow(state.selected);
+      const preview=inspected && !R.includes(inspected) ? '<div class="inspect-dong panel"><b>지도 선택 · '+esc(inspected.d.name)+'</b><div>네이버에서는: '+legalNames(inspected.d)+'</div><div>㎡당 임대료 '+propertyHtml(inspected.d,"rent")+' · 공실률 '+propertyHtml(inspected.d,"vacancy")+'</div><small>지역 점수 '+display(inspected.score)+' · 아래 비교 항목에서 상세 보기</small></div>' : "";
+      el.innerHTML = preview + filters + (cards || '<p class="excluded">조건에 맞는 후보가 없습니다. 임대료 상한과 자료가 없는 동의 포함 여부를 확인하세요.</p>') +
+        `<p class="hint">${esc(regionScoreText())} ${DONGS.length}개 동 안에서 수요·경쟁·비용의 순위를 0~100으로 바꾸고, 값이 있는 두 가지 이상 항목의 평균으로 점수를 계산합니다.</p>`;
     }
 
     function renderGroups() {
-      const R = state.ranked;
+      const picked=findRow(state.selected);
+      const inspected=picked && !state.ranked.includes(picked);
+      const R = inspected ? [picked] : state.ranked;
       if (!R.length) {
         $("groups").replaceChildren();
         return;
       }
-      const head = "<tr><th></th>" + R.map((r, i) => `<th style="color:${CAND[i]}">${L[i]} ${esc(r.d.name)}</th>`).join("") + "</tr>";
+      const head = "<tr><th></th>" + R.map((r, i) => `<th style="color:${CAND[i]}">${inspected?"선택":L[i]} ${esc(r.d.name)}</th>`).join("") + "</tr>";
       const line = (label, get, ref) => "<tr><td>" + esc(label) + "</td>" + R.map(r => `<td class="src" title="${esc(ref?.(r)??"")}">${get(r)}</td>`).join("") + "</tr>";
       const group = (ico, title, desc, rows) => `<div class="group"><div class="group-head"><span class="ico">${ico}</span><div><h3>${title}</h3><p>${desc}</p></div></div><div class="tablewrap"><table>${head}${rows}</table></div></div>`;
       const info = x => x ? x.dataset + "번 · " + x.iri : "자료 없음";
       const demand = line("주민수", r => display(r.d.pop?.value, "명"), r => info(r.d.pop)) +
         line("종사자수", r => display(r.d.workers?.value, "명"), r => info(r.d.workers)) +
-        (seoul() ? line("유동인구 지수", r => display(r.d.flow?.value), r => info(r.d.flow)) + line("추정매출", r => show(man(r.t.sales?.value)), r => info(r.t.sales)) : "") +
-        line(demandText(), r => seoul() ? show(man(r.demand)) : display(r.demand, "명", 1));
+        (seoul() ? line("유동인구 지수", r => display(r.d.flow?.value), r => info(r.d.flow)) + line("추정매출", r => salesHtml(r.d), r => info(r.t.sales)) : "") +
+        line(demandText(), r => seoul() ? salesHtml(r.d,true) : display(r.demand, "명", 1));
       const comp = line("동종 점포", r => display(r.t.comp, "곳"), r => r.t.comp == null ? "자료 없음" : "7번 · " + storeIris(r.d, r.t.compRefs).join("\n")) +
         line("전체 점포", r => display(r.d.stores, "곳"), r => r.d.storeEvidence ? "7번 · " + storeIris(r.d).join("\n") : "자료 없음") +
         line(compText(), r => seoul() ? display(r.competition, "", 1) : display(r.competition == null ? null : r.competition * 100, "%", 1)) +
         (seoul() ? line("점포 수 (서울시)", r => display(r.t.svc?.stores, "곳"), r => info(r.t.svc)) +
           line("개업률 / 폐업률", r => display(r.t.svc?.open, "%", 1) + " / " + display(r.t.svc?.close, "%", 1), r => info(r.t.svc) + " · 개업·폐업 수 ÷ 전체 점포 수") : "");
-      const cost = line("기준 상권 (이 동 비율)", r => r.a ? esc(r.a.label) + " (" + fmt(r.d.area.share, 1) + "%)" : na, r => info(r.d.area)) +
-        line("㎡당 임대료", r => display(r.rent, "천원/㎡", 1), r => info(r.a?.rent)) + line("공실률", r => display(r.a?.vacancy?.value, "%", 1), r => info(r.a?.vacancy)) +
-        line("보증금 월세 환산", r => display(r.a?.conv ? state.deposit * r.a.conv.value / 100 / 12 : null, "만원/월", 1), r => info(r.a?.conv) + " · 보증금 × 전환율 ÷ 12");
+      const cost = line("기준 상권 (이 동 비율)", r => r.a ? esc(r.a.label) + " (" + fmt(r.d.area.share, 1) + "%)" : "가까운 조사 상권 없음", r => info(r.d.area)) +
+        line("㎡당 임대료", r => propertyHtml(r.d,"rent"), r => info(r.a?.rent)) + line("공실률", r => propertyHtml(r.d,"vacancy"), r => info(r.a?.vacancy)) +
+        line("전환율", r => propertyHtml(r.d,"conv"), r=>info(r.a?.conv)) +
+        line("보증금 월세 환산", r => propertyHtml(r.d,"conv",r.a,true), r => info(r.a?.conv) + " · 보증금 × 전환율 ÷ 12");
       const selected = R.find(r => r.d.id === state.selected) || R[0];
       const pct = ratio(state.deposit, state.budget);
       $("groups").innerHTML = group("👥", "수요 지표", demandText(), demand) + group("🏪", "경쟁 현황", compText(), comp) + group("💰", "예산 검토", "소규모 상가 임대료·공실률·전환율", cost) +
         `<div class="group"><div class="group-head"><span class="ico">🧾</span><h3>내 예산 (${esc(selected.d.name)})</h3></div><div class="totals">
         <div class="total"><span>초기 비용 (보증금)</span><strong>${fmt(state.deposit)}만원</strong><span>총예산 대비 ${display(pct==null?null:pct*100,"%",1)}</span></div>
-        <div class="total"><span>㎡당 임대료</span><strong>${display(selected.rent,"천원/㎡",1)}</strong></div>
+        <div class="total"><span>㎡당 임대료</span><strong>${propertyHtml(selected.d,"rent")}</strong></div>
         <div class="total"><span>남는 예산</span><strong>${fmt(state.budget-state.deposit)}만원</strong></div></div></div>`;
     }
 
@@ -564,15 +736,23 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         if (!byArea && !local.length) continue;
         const sourceDongs = byArea ? ds : local;
         let detail = sourceDongs.map(d => d.name).join(" · ");
-        if (term === "보증금" || term === "전환율") detail = "전환율 " + display(a.conv?.value, "%", 2) + " · 보증금 월세 환산 " + display(a.conv ? state.deposit * a.conv.value / 1200 : null, "만원/월", 1);
-        else if (term?.startsWith("공실")) detail = "공실률 " + display(a.vacancy?.value, "%", 1);
-        else if (term === "임대료") detail = "㎡당 임대료 " + display(a.rent?.value, "천원/㎡", 1);
-        else if (term) detail = sourceDongs.map(d => esc(d.name) + " " + (term === "매출" ? show(man(d.types[state.type].sales?.value)) : term === "유동인구" ? display(d.flow?.value) : display(d.pop?.value, "명"))).join(" · ");
+        if (term==="보증금" || term==="전환율" || term?.startsWith("공실") || term==="임대료") {
+          const field=term==="임대료"?"rent":term.startsWith("공실")?"vacancy":"conv";
+          // A market can span districts. Show each distinct district basis separately.
+          const examples=a[field]?[sourceDongs[0]]:[...new Map(sourceDongs.map(d=>[d.sgg,d])).values()];
+          detail=examples.map(d=>metricLabels[field]+" "+propertyHtml(d,field,a)+(term==="보증금"?" · 월세 환산 "+propertyHtml(d,"conv",a,true):"")).join(" · ");
+        } else if (term) detail = sourceDongs.map(d => esc(d.name) + " " + (term === "매출" ? salesHtml(d) : term === "유동인구" ? display(d.flow?.value) : display(d.pop?.value, "명"))).join(" · ");
         else detail = esc(detail);
         result.push('<button class="kghit" data-area="' + esc(id) + '"><b>' + esc(a.label) + '</b><small>' + detail + '</small></button>');
       }
+      if (name && term) {
+        for (const d of sum.dongs.filter(d=>d.sido===state.sido && !d.areas.length && matches(d.name))) {
+          const val=term==="매출"?salesHtml(d):term==="임대료"?propertyHtml(d,"rent"):term.startsWith("공실")?propertyHtml(d,"vacancy"):term==="전환율"||term==="보증금"?propertyHtml(d,"conv",undefined,term==="보증금"):term==="유동인구"?display(d.flow?.value):display(d.pop?.value,"명");
+          result.push('<button class="kghit" data-focus="'+esc(d.id)+'"><b>'+esc(d.name)+'</b>가까운 조사 상권 없음 · '+val+'</button>');
+        }
+      }
       if (name && !term) {
-        for (const d of sum.dongs.filter(d => d.sido === state.sido && !d.areas.length && matches(d.name))) result.push('<button class="kghit" data-focus="' + esc(d.id) + '">' + esc(d.name) + ' · 상권 자료 없음</button>');
+        for (const d of sum.dongs.filter(d => d.sido === state.sido && !d.areas.length && matches(d.name))) result.push('<button class="kghit" data-focus="' + esc(d.id) + '">' + esc(d.name) + ' · 가까운 조사 상권 없음</button>');
         for (const [id, s] of Object.entries(sum.stations))
           if (dById.get(s.dong)?.sido === state.sido && matches(s.name)) result.push('<button class="kghit" data-focus="' + esc(id) + '">' + esc(s.name) + ' · 역 노드 보기</button>');
         for (const g of sum.sggs)
@@ -611,10 +791,10 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       ];
       if (seoul()) cols.push(["유동인구 지수", r => display(r.d.flow?.value)]);
       cols.push(["동종 점포", r => display(r.t.comp, "곳")]);
-      if (seoul()) cols.push(["점포 수 (서울시)", r => display(r.t.svc?.stores, "곳")], ["개업률 / 폐업률", r => display(r.t.svc?.open, "%", 1) + " / " + display(r.t.svc?.close, "%", 1)], ["추정매출", r => show(man(r.t.sales?.value))]);
-      cols.push(["기준 상권", r => r.a ? esc(r.a.label) : na], ["㎡당 임대료", r => display(r.rent, "천원/㎡", 1)], ["공실률", r => display(r.a?.vacancy?.value, "%", 1)]);
+      if (seoul()) cols.push(["점포 수 (서울시)", r => display(r.t.svc?.stores, "곳")], ["개업률 / 폐업률", r => display(r.t.svc?.open, "%", 1) + " / " + display(r.t.svc?.close, "%", 1)], ["추정매출", r => salesHtml(r.d)]);
+      cols.push(["기준 상권", r => r.a ? esc(r.a.label) : "가까운 조사 상권 없음"], ["㎡당 임대료", r => propertyHtml(r.d,"rent")], ["공실률", r => propertyHtml(r.d,"vacancy")]);
       const chunk = rows.slice((explore.page - 1) * explore.size, explore.page * explore.size);
-      $("dtable").innerHTML = "<thead><tr>" + cols.map(([h]) => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>" + chunk.map(r => '<tr data-inspect="' + esc(r.d.id) + '">' + cols.map(([, get]) => "<td>" + get(r) + "</td>").join("") + "</tr>").join("") + "</tbody>";
+      $("dtable").innerHTML = "<thead><tr>" + cols.map(([h]) => (h==="점수"?'<th title="'+esc(regionScoreText())+'">':"<th>") + h + "</th>").join("") + "</tr></thead><tbody>" + chunk.map(r => '<tr data-inspect="' + esc(r.d.id) + '">' + cols.map(([, get]) => "<td>" + get(r) + "</td>").join("") + "</tr>").join("") + "</tbody>";
       $("ex-pager").innerHTML = '<button class="ghost" data-page="-1" ' + (explore.page === 1 ? "disabled" : "") + '>이전</button> ' + explore.page + " / " + pages + ' <button class="ghost" data-page="1" ' + (explore.page === pages ? "disabled" : "") + '>다음</button> · ' + rows.length + "개 동";
     }
     const SKEY = "shop-kg-saved";
@@ -720,6 +900,82 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       box.style.setProperty("z-index", "4", "important");
     }
 
+    const geoCache = new Map(),
+      geoPending = new Map();
+    const geoNote = "점포 위치·상권 경계는 지식그래프에 없어서 상권은 점으로 표시해요. 행정동은 경계로 표시해요.";
+
+    function provinceGeometry(sido) {
+      if (geoCache.has(sido)) return geoCache.get(sido);
+      if (!geoPending.has(sido)) {
+        const request = fetch("shop/geo/" + sido.split("/")[1] + ".json")
+          .then(r => {
+            if (!r.ok) throw Error("경계 파일");
+            return r.json();
+          })
+          .then(data => {
+            geoCache.set(sido, data);
+            if (state.sido === sido) {
+              $("mapnote").textContent = geoNote;
+              drawMap(true);
+            }
+          }).catch(() => {
+            if (state.sido === sido) $("mapnote").textContent = "행정동 경계를 불러오지 못했어요.";
+          })
+          .finally(() => geoPending.delete(sido));
+        geoPending.set(sido, request);
+      }
+      return null;
+    }
+
+    function selectBoundary(r) {
+      state.selected = r.d.id;
+      renderCards();
+      renderGroups();
+      drawMap(false);
+      const pane = $("compare-scroll");
+      const item = pane.querySelector(".card.sel") ?? pane.querySelector(".inspect-dong");
+      if (item) item.scrollIntoView({
+        block: "nearest"
+      });
+    }
+
+    function drawBoundaries(k, geometry) {
+      if (!geometry) return;
+      const label = document.createElement("span");
+      label.className = "boundary-tip";
+      const tip = new k.CustomOverlay({
+        content: label,
+        zIndex: 12,
+        yAnchor: 1.4
+      });
+      layers.push(tip);
+      for (const r of state.rows) {
+        const rings = geometry[r.d.id];
+        if (!rings) continue;
+        const index = state.ranked.indexOf(r),
+          selected = state.selected === r.d.id;
+        const color = index >= 0 ? CANDHEX[index] : r.score == null ? "#80898c" : "hsl(" + Math.round(210 - r.score * 0.6) + ",48%,50%)";
+        const shape = new k.Polygon({
+          map,
+          path: rings.map(ring => ring.map(([x, y]) => new k.LatLng(y, x))),
+          strokeColor: selected || index >= 0 ? color : "#748186",
+          strokeOpacity: selected ? 1 : index >= 0 ? .85 : .5,
+          strokeWeight: selected ? 4 : index >= 0 ? 3 : 1,
+          fillColor: color,
+          fillOpacity: selected ? .24 : index >= 0 ? .15 : .065,
+          zIndex: selected ? 3 : index >= 0 ? 2 : 1
+        });
+        layers.push(shape);
+        k.event.addListener(shape, "mouseover", e => {
+          label.textContent = r.d.name + " · 점수 " + (r.score == null ? "자료 없음" : fmt(r.score));
+          tip.setPosition(e.latLng);
+          tip.setMap(map);
+        });
+        k.event.addListener(shape, "mouseout", () => tip.setMap(null));
+        k.event.addListener(shape, "click", () => selectBoundary(r));
+      }
+    }
+
     function drawMap(fit) {
       if (!map || $("view-analysis").hidden) return;
       for (const layer of layers) layer.setMap(null);
@@ -746,7 +1002,8 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         layers.push(layer);
       }
       const areas = new Set(DONGS.flatMap(d => d.areas));
-      for (const d of DONGS) marker(d, '<button class="dong-dot"></button>', d.name, () => openGraph(d.id), 1);
+      const geometry = provinceGeometry(state.sido);
+      drawBoundaries(k,geometry);
       for (const id of areas) marker(sum.areas[id], '<button class="market-dot"></button>', sum.areas[id].label, () => chooseArea(id), 2);
       const selected = findRow(state.selected);
       for (const id of selected?.a?.stations ?? []) {
@@ -755,13 +1012,18 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       }
       state.ranked.forEach((r, i) => marker(r.d, '<button class="pin" style="border:0;padding:0;background:none"><span class="head" style="background:' + CANDHEX[i] + '"><b>' + L[i] + '</b></span><span class="tag" style="background:' + CANDHEX[i] + '">' + L[i] + " " + esc(r.d.name) + '</span></button>', r.d.name, () => inspectDong(r.d.id), 10));
       if (fit) {
-        const coords = (state.ranked.length ? state.ranked.map(r => r.d) : DONGS).filter(d => d.lat != null && d.lng != null);
+        const coords = DONGS.filter(d => d.lat != null && d.lng != null);
         if (coords.length) {
           const bounds = new k.LatLngBounds();
-          coords.forEach(d => bounds.extend(new k.LatLng(d.lat, d.lng)));
+          for (const d of coords) {
+            if (!geometry?.[d.id]) bounds.extend(new k.LatLng(d.lat, d.lng));
+            else for (const ring of geometry[d.id]) {
+              for (const [lng,lat] of ring) bounds.extend(new k.LatLng(lat,lng));
+            }
+          }
           const cs = getComputedStyle($("view-analysis")),
             wide = window.innerWidth > 900;
-          const left = wide ? parseFloat(cs.getPropertyValue("--pane-l")) || 0 : 0,
+          const left = wide && !$("view-analysis").classList.contains("filters-folded") ? parseFloat(cs.getPropertyValue("--pane-l")) || 0 : 0,
             right = wide ? parseFloat(cs.getPropertyValue("--pane-r")) || 0 : 0;
           map.relayout();
           map.setBounds(bounds, Math.min(260, ($("kgq").closest(".kgfind")?.offsetHeight || 60) + 85), right + 50, 95, left + 50);
@@ -823,6 +1085,7 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       const b = e.target.closest("button");
       if (!sum || !b || b.type === "submit") return;
       if (b.dataset.sido) {
+        $("sido-group").open=false; $("region-group").open=true;
         state.sido = b.dataset.sido;
         state.region = "all";
         clearScope();
@@ -912,12 +1175,14 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       run(false);
       inspectDong(id);
     });
+    setupFolds();
     fetch("shop/summary.json").then(r => {
         if (!r.ok) throw Error("HTTP " + r.status);
         return r.json();
       })
       .then(data => {
         build(data);
+        indexDisplayData();
         renderSaved();
         run(false);
         loadKakao();
