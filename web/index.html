@@ -194,8 +194,9 @@ function start(data) {
 function focusFromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h.startsWith("focus=")) return;
-  const id = h.slice(6);
-  if (byId && byId.has(id)) reveal(id);
+  // "a|b" 처럼 여러 개를 주면 그래프에 있는 첫 번째 노드를 연다 (#shop 화면이 찾을 수 없을 때 후보 동으로 넘어가게)
+  const id = h.slice(6).split("|").find(x => byId && byId.has(x));
+  if (id) reveal(id);
 }
 window.addEventListener("hashchange", focusFromHash);
 
