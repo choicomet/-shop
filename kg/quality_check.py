@@ -18,7 +18,7 @@ CHECKS = [
         FILTER NOT EXISTS {{ ?x ?p ?s FILTER(?p NOT IN (rdf:type, prov:wasDerivedFrom)) }}"""),
     ("Q2", "타입 누락", 0, f"""{{ ?s ?p ?o }} UNION {{ ?x ?p ?s FILTER(isIRI(?s) && ?p != rdf:type) }}
         {OUR} FILTER NOT EXISTS {{ ?s a ?t }}"""),
-    ("Q3", "라벨 누락", 83, f"""?s a ?t . {OUR} FILTER(?t NOT IN (schema:Observation,kosh:AreaDongLink))
+    ("Q3", "라벨 누락", 84, f"""?s a ?t . {OUR} FILTER(?t NOT IN (schema:Observation,kosh:AreaDongLink,kosh:LegalDongLink))
         FILTER NOT EXISTS {{ ?s rdfs:label|skos:prefLabel ?label }}"""),
     ("Q4", "행정구역 연결키 미보유", 7, f"""?s a/rdfs:subClassOf* kgo:Place . {OUR}
         FILTER NOT EXISTS {{ ?s a/rdfs:subClassOf* kgo:AdministrativeArea }}
@@ -29,7 +29,9 @@ CHECKS = [
     ("Q6", "미연결 중복 행정구역 쌍", 0, """?a a schema:AdministrativeArea ; rdfs:label ?name ; schema:containedInPlace ?parent .
         ?b a schema:AdministrativeArea ; rdfs:label ?name ; schema:containedInPlace ?parent .
         FILTER(STR(?a) < STR(?b))
-        FILTER NOT EXISTS { ?a dcterms:isReplacedBy|^dcterms:isReplacedBy|owl:sameAs|^owl:sameAs ?b }"""),
+        FILTER NOT EXISTS { ?a dcterms:isReplacedBy|^dcterms:isReplacedBy|owl:sameAs|^owl:sameAs ?b }
+        FILTER NOT EXISTS { ?k kosh:linkAdminDong ?a ; kosh:linkLegalDong ?b }
+        FILTER NOT EXISTS { ?k2 kosh:linkAdminDong ?b ; kosh:linkLegalDong ?a }"""),
 ]
 
 
@@ -58,7 +60,7 @@ def main():
         print(code, n, flush=True)
     data = count(store, "*", f"?s ?p ?o . {OUR}")
     entities = count(store, "DISTINCT ?s", f"?s a ?type . {OUR}")
-    lines += ["", "Q3의 카드 업종 83개는 17번 원본에 코드만 있다. 코드 이름표를 받으면 확인할 수 있다.",
+    lines += ["", "Q3의 카드 업종 83개는 17번 원본에 코드만 있다. 코드 이름표를 받으면 확인할 수 있다. 나머지 1개는 법정동 bdong/4159710400 (7번 원본에서 이 코드의 법정동명이 모두 빈칸).",
               "Q4의 7개는 전국 평균, 통합 이전 광주·전남 평균, 서울 도심·강남·영등포신촌·기타 권역이다. R-ONE 통계 단위로 유지했다.",
               "", "## 적재 통계", "",
               f"데이터 {data:,}트리플과 허브·팀 온톨로지·데이터셋 {len(store)-data:,}트리플을 합해 총 **{len(store):,}트리플**이다.",
@@ -77,7 +79,7 @@ def main():
     report = KG.parent / "docs/kg_quality_report.md"
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    if not passed or data != 4_287_915:
+    if not passed or data != 4_343_259:   # 12/05 법정동 연결 18번 더함
         raise SystemExit("규칙 기대값과 다름. 품질 보고서를 확인하세요.")
 
 

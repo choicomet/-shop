@@ -70,7 +70,7 @@ TERMS = {
     "nearStation": (A, ST), "storeCountInArea": (L, XSD.integer),
     "linkDong": (L, A), "linkArea": (L, SCHEMA.Place),
 }
-C3_EXPECTED = {t for t in TERMS if t not in ("linkDong", "linkArea")}
+C3_EXPECTED = {t for t in TERMS if t not in ("linkDong", "linkArea")} | {"storeCountInLegalDong"}   # 법정동 연결 v1: 숫자 속성이라 허브 정렬 없음 (storeCountInArea 와 같음)
 SHOPTYPE = {B + "shoptype/소규모": "소규모 상가", B + "shoptype/중대형": "중대형 상가", B + "shoptype/집합": "집합 상가"}
 NEW_DS = ["rone-mid", "rone-coll", "17", "admdong-2026"]
 LINK_PRED = {B + "kosh/nearStation", str(DCT.isReplacedBy)}
@@ -88,6 +88,8 @@ def dsets(name):
         return ["6", "7"]
     if name.startswith("옛동"):
         return ["12"]
+    if name.startswith("18번"):   # 법정동 연결 규칙 v1: 7번 원본에서 나옴 → 출처 dset:7
+        return ["7"]
     return [re.match(r"(\d+)번", name).group(1)]
 
 
@@ -257,7 +259,7 @@ def main():
     if (KOSH.AreaDongLink, RDF.type, RDFS.Class) not in team:
         bad("kosh:AreaDongLink a rdfs:Class 없음")
     team_terms = {str(s)[len(str(KOSH)):] for s in team.subjects() if str(s).startswith(str(KOSH))}
-    unknown = team_terms - set(TERMS) - {"AreaDongLink"}
+    unknown = team_terms - set(TERMS) - {"AreaDongLink", "LegalDongLink", "linkAdminDong", "linkLegalDong", "storeCountInLegalDong"}   # 뒤 4개 = 법정동 연결 규칙 v1
     if unknown:
         bad(f"규칙서에 없는 kosh 용어를 만듦: {sorted(unknown)}")
     if not [p for p in problems if "온톨로지" in p or "kosh" in p or "[C" in p or "허브" in p]:
@@ -309,7 +311,7 @@ def main():
             k = key(t)
             allC.add(k)
             subs.add(k[0])
-            if k[0].startswith(B + "link/") or k[1] in LINK_PRED:
+            if (k[0].startswith(B + "link/") or k[1] in LINK_PRED) and not n.startswith("18번"):
                 exp_link.add(k)
             else:
                 inst.add(k)
@@ -317,7 +319,7 @@ def main():
             for d in dsets(n):
                 pk = (s, str(prov), f"<{DS}{d}>")
                 exp_prov.add(pk)
-                if s.startswith(B + "link/"):
+                if s.startswith(B + "link/") and not n.startswith("18번"):   # 18번 연결은 자기 인스턴스 파일에 둠
                     exp_link.add(pk)
                 else:
                     inst.add(pk)
@@ -387,19 +389,19 @@ PREFIX owl:<http://www.w3.org/2002/07/owl#> """
         "Q2 타입 누락 (우리 주소의 노드인데 rdf:type 없음)":
             f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {{ ?s ?p ?o }} UNION {{ ?x ?p ?s . FILTER(isIRI(?s) && ?p != rdf:type) }} {INST} FILTER NOT EXISTS {{ ?s a ?t }} }}",
         "Q3 라벨 누락 (관측·연결 노드 빼고 rdfs:label·skos:prefLabel 없음)":
-            f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ ?s a ?t . {INST} FILTER(?t NOT IN (schema:Observation, kosh:AreaDongLink)) FILTER NOT EXISTS {{ ?s rdfs:label|skos:prefLabel ?l }} }}",
+            f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ ?s a ?t . {INST} FILTER(?t NOT IN (schema:Observation, kosh:AreaDongLink, kosh:LegalDongLink)) FILTER NOT EXISTS {{ ?s rdfs:label|skos:prefLabel ?l }} }}",
         "Q4 연결키 미보유 (장소인데 어느 행정구역과도 이어지지 않음)":
             f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ ?s a/rdfs:subClassOf* kgo:Place . {INST} FILTER NOT EXISTS {{ ?s a/rdfs:subClassOf* kgo:AdministrativeArea }} FILTER NOT EXISTS {{ ?s schema:containedInPlace ?a }} FILTER NOT EXISTS {{ ?l kosh:linkArea ?s }} }}",
         "Q5 출처 누락 (타입 있는 노드인데 prov:wasDerivedFrom 없음)":
             f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ ?s a ?t . {INST} FILTER(!STRSTARTS(STR(?s), '{B}shoptype/')) FILTER NOT EXISTS {{ ?s prov:wasDerivedFrom ?d }} }}",
         "Q6 미연결 중복 후보 (같은 이름·같은 상위 행정구역인데 다른 노드, 대응 관계 없음)":
-            "SELECT (COUNT(*) AS ?n) WHERE { ?a a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . ?b a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . FILTER(STR(?a) < STR(?b)) FILTER NOT EXISTS { ?a dcterms:isReplacedBy|owl:sameAs|^dcterms:isReplacedBy|^owl:sameAs ?b } }",
+            "SELECT (COUNT(*) AS ?n) WHERE { ?a a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . ?b a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . FILTER(STR(?a) < STR(?b)) FILTER NOT EXISTS { ?a dcterms:isReplacedBy|owl:sameAs|^dcterms:isReplacedBy|^owl:sameAs ?b } FILTER NOT EXISTS { ?k kosh:linkAdminDong ?a ; kosh:linkLegalDong ?b } FILTER NOT EXISTS { ?k2 kosh:linkAdminDong ?b ; kosh:linkLegalDong ?a } }",
     }
     SAMPLE = {
         "Q1": f"SELECT DISTINCT ?s WHERE {{ ?s a ?t . {INST} FILTER NOT EXISTS {{ ?s ?p ?o . {REL} }} FILTER NOT EXISTS {{ ?x ?p2 ?s . FILTER(?p2 NOT IN (rdf:type, prov:wasDerivedFrom)) }} }} LIMIT 3",
-        "Q3": f"SELECT DISTINCT ?s WHERE {{ ?s a ?t . {INST} FILTER(?t NOT IN (schema:Observation, kosh:AreaDongLink)) FILTER NOT EXISTS {{ ?s rdfs:label|skos:prefLabel ?l }} }} LIMIT 3",
+        "Q3": f"SELECT DISTINCT ?s WHERE {{ ?s a ?t . {INST} FILTER(?t NOT IN (schema:Observation, kosh:AreaDongLink, kosh:LegalDongLink)) FILTER NOT EXISTS {{ ?s rdfs:label|skos:prefLabel ?l }} }} LIMIT 3",
         "Q4": f"SELECT DISTINCT ?s ?l WHERE {{ ?s a/rdfs:subClassOf* kgo:Place . {INST} FILTER NOT EXISTS {{ ?s a/rdfs:subClassOf* kgo:AdministrativeArea }} FILTER NOT EXISTS {{ ?s schema:containedInPlace ?a }} FILTER NOT EXISTS {{ ?x kosh:linkArea ?s }} OPTIONAL {{ ?s rdfs:label ?l }} }} LIMIT 6",
-        "Q6": "SELECT ?a ?b ?l WHERE { ?a a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . ?b a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . FILTER(STR(?a) < STR(?b)) FILTER NOT EXISTS { ?a dcterms:isReplacedBy|owl:sameAs|^dcterms:isReplacedBy|^owl:sameAs ?b } } LIMIT 3",
+        "Q6": "SELECT ?a ?b ?l WHERE { ?a a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . ?b a schema:AdministrativeArea ; rdfs:label ?l ; schema:containedInPlace ?p . FILTER(STR(?a) < STR(?b)) FILTER NOT EXISTS { ?a dcterms:isReplacedBy|owl:sameAs|^dcterms:isReplacedBy|^owl:sameAs ?b } FILTER NOT EXISTS { ?k kosh:linkAdminDong ?a ; kosh:linkLegalDong ?b } FILTER NOT EXISTS { ?k2 kosh:linkAdminDong ?b ; kosh:linkLegalDong ?a } } LIMIT 3",
     }
     say("")
     say("| 점검 | 건수 | 기대 | 예 |")
@@ -511,9 +513,9 @@ def finish(t0, args):
 
 # 기대값 (Claude가 규칙대로 만든 참고 출력으로 잰 값, 2026-12-05)
 # 정제 3,597,540 + prov 690,369 + shoptype 6 = 4,287,915
-EXPECTED_DATA = 4_287_915
-# Q3 83 = 17번 card/ 업종(원본에 이름 없음), Q4 7 = nation/KR, sido/29·46(옛 광주·전남), region/서울 권역 4 (규칙서 8장)
-EXPECTED_Q = {"Q1": 0, "Q2": 0, "Q3": 83, "Q4": 7, "Q5": 0, "Q6": 0}
+EXPECTED_DATA = 4_343_259   # 12/05 법정동 연결(18번, 읍면동 단위) 더함: 4,287,915 + 55,344
+# Q3 84 = 17번 card/ 업종 83(원본에 이름 없음) + 18번 bdong/4159710400 1(7번 원본에 법정동명이 빈칸), Q4 7 = nation/KR, sido/29·46(옛 광주·전남), region/서울 권역 4 (규칙서 8장)
+EXPECTED_Q = {"Q1": 0, "Q2": 0, "Q3": 84, "Q4": 7, "Q5": 0, "Q6": 0}
 
 if __name__ == "__main__":
     main()

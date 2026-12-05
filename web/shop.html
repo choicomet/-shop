@@ -959,10 +959,10 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
           map,
           path: rings.map(ring => ring.map(([x, y]) => new k.LatLng(y, x))),
           strokeColor: selected || index >= 0 ? color : "#748186",
-          strokeOpacity: selected ? 1 : index >= 0 ? .85 : .5,
-          strokeWeight: selected ? 4 : index >= 0 ? 3 : 1,
+          strokeOpacity: selected ? 1 : index >= 0 ? .85 : .8,
+          strokeWeight: selected ? 4 : index >= 0 ? 3 : 1.5,
           fillColor: color,
-          fillOpacity: selected ? .24 : index >= 0 ? .15 : .065,
+          fillOpacity: selected ? .24 : index >= 0 ? .15 : .1,
           zIndex: selected ? 3 : index >= 0 ? 2 : 1
         });
         layers.push(shape);
