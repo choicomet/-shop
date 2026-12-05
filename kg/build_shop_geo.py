@@ -1,15 +1,18 @@
 """전국 경계 원본에서 웹 지도용 시도별 고리를 만든다."""
 
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
+import shapely
 from shapely.geometry import shape
 from shapely.geometry.polygon import orient
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOP = ROOT / "web/shop"
 SOURCE = ROOT / "shop-data/raw/boundary/HangJeongDong_ver20260701.geojson"
+TOLERANCE = 0.0003  # 약 30m
 
 
 def main():
@@ -17,13 +20,17 @@ def main():
         d["id"]: d["sido"].split("/")[1]
         for d in json.loads((SHOP / "summary.json").read_bytes())["dongs"]
     }
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else SOURCE
+    features = json.loads(source.read_bytes())["features"]
+    # 동마다 따로 줄이면 이웃 동과 붙은 선이 서로 다르게 줄어 어긋난다.
+    # 전체를 한 덩어리(커버리지)로 줄여서 맞닿은 선은 두 동이 같은 점을 쓰게 한다.
+    simplified = shapely.coverage_simplify([shape(f["geometry"]) for f in features], TOLERANCE)
     provinces = defaultdict(dict)
-    for feature in json.loads(SOURCE.read_bytes())["features"]:
+    for feature, geom in zip(features, simplified):
         key = "dong/" + feature["properties"]["adm_cd2"][:8]
         province = provinces[dongs[key]]
         if key in province:
             raise ValueError(f"경계 중복: {key}")
-        geom = shape(feature["geometry"]).simplify(0.0003, preserve_topology=True)
         rings = []
         for polygon in geom.geoms if geom.geom_type == "MultiPolygon" else [geom]:
             polygon = orient(polygon)
