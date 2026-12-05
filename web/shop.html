@@ -188,8 +188,15 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
 .kg code {overflow-wrap:anywhere;white-space:normal}
 .filter-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .filter-head h2{margin:0}.filter-head+div:not([hidden]){margin-top:6px}
-#view-analysis.filters-folded .float-left{bottom:auto;width:auto;padding:8px 12px}
-#view-analysis.filters-folded .legend{left:12px}
+/* 칸 접기 화살표: 왼쪽 칸은 오른쪽 끝, 오른쪽 칸은 왼쪽 끝 (접으면 칸 너비 변수를 0으로 → 검색창·범례·지도 맞춤이 따라옴) */
+.edge-tab{position:absolute;z-index:8;top:28%;width:22px;height:56px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 18px/1 var(--font-body);cursor:pointer;box-shadow:0 4px 14px rgba(21,32,31,.16)}
+.edge-tab:hover,.edge-tab:focus-visible{background:var(--soft)}
+#fold-panel{left:calc(var(--pane-l) + 10px);border-left:0;border-radius:0 8px 8px 0}
+#fold-compare{right:calc(var(--pane-r) + 10px);border-right:0;border-radius:8px 0 0 8px}
+#view-analysis.filters-folded{--pane-l:0px}#view-analysis.filters-folded .float-left{display:none}
+#view-analysis.filters-folded #fold-panel{border-left:1px solid var(--line)}
+#view-analysis.compare-folded{--pane-r:0px}#view-analysis.compare-folded .float-right{display:none}
+#view-analysis.compare-folded #fold-compare{border-right:1px solid var(--line)}
 .cond-group summary{cursor:pointer;font-weight:600}.cond-group[open] summary{margin-bottom:6px}
 .estimated small,.cap-note,.score small{display:block;font:normal 11px var(--font-body);color:var(--muted);white-space:normal}
 .estimate-badge{font:600 11px var(--font-body);border:1px dashed var(--accent-dark);color:var(--accent-dark);border-radius:4px;padding:0 3px}
@@ -197,6 +204,9 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
 @media(max-width:900px){
  #view-analysis .float-left{z-index:7;max-width:73vw}
  #view-analysis .float-right{top:60%;bottom:6px;left:6px;right:6px;width:auto}
+ #fold-panel{left:calc(min(73vw, var(--pane-l)) + 10px)}
+ #fold-compare{top:calc(60% - 22px);right:12px;transform:none;width:56px;height:22px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+ #view-analysis.compare-folded #fold-compare{top:auto;bottom:6px;border-bottom:1px solid var(--line)}
  #view-analysis .kgfind{left:150px;right:6px;max-height:25%}
  #view-analysis .legend{left:8px;bottom:42%}
  #view-analysis .mapnote{bottom:42%;right:6px;max-width:48vw;font-size:10px}
@@ -226,8 +236,10 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       <div class="kghits" id="kghits"></div>
     </div>
     <div class="stage-panes">
+      <button id="fold-panel" type="button" class="edge-tab" aria-expanded="true" aria-label="창업 조건 접기" title="창업 조건 접기">‹</button>
+      <button id="fold-compare" type="button" class="edge-tab" aria-expanded="true" aria-label="후보 비교 접기" title="후보 비교 접기">›</button>
       <aside class="panel float-pane float-left">
-        <div class="filter-head"><h2>창업 조건</h2><button id="fold-panel" type="button" class="ghost" aria-expanded="true" aria-controls="filter-body">접기</button></div>
+        <div class="filter-head"><h2>창업 조건</h2></div>
         <div id="filter-body">
         <p class="lead">원하는 조건을 설정하고, 맞춤 상권을 분석해 보세요.</p>
         <form id="cond" novalidate>
@@ -458,7 +470,8 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
 
     function rememberFolds() {
       const saved = {
-        panel: $("fold-panel").getAttribute("aria-expanded") === "true"
+        panel: $("fold-panel").getAttribute("aria-expanded") === "true",
+        compare: $("fold-compare").getAttribute("aria-expanded") === "true"
       };
       for (const id of ["btype", "sido", "region"]) saved[id] = $(id + "-group").open;
       try {
@@ -468,9 +481,19 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
 
     function foldPanel(expanded) {
       $("fold-panel").setAttribute("aria-expanded", String(expanded));
-      $("fold-panel").textContent = expanded ? "접기" : "펼치기";
+      $("fold-panel").textContent = expanded ? "‹" : "›";
+      const label = expanded ? "창업 조건 접기" : "창업 조건 펼치기";
+      $("fold-panel").setAttribute("aria-label", label); $("fold-panel").title = label;
       $("view-analysis").classList.toggle("filters-folded", !expanded);
-      $("filter-body").hidden = !expanded;
+    }
+
+    function foldCompare(expanded) {
+      const narrow = window.matchMedia("(max-width:900px)").matches;
+      $("fold-compare").setAttribute("aria-expanded", String(expanded));
+      $("fold-compare").textContent = narrow ? (expanded ? "⌄" : "⌃") : (expanded ? "›" : "‹");
+      const label = expanded ? "후보 비교 접기" : "후보 비교 펼치기";
+      $("fold-compare").setAttribute("aria-label", label); $("fold-compare").title = label;
+      $("view-analysis").classList.toggle("compare-folded", !expanded);
     }
 
     function setupFolds() {
@@ -479,6 +502,7 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
         saved = JSON.parse(localStorage.getItem(foldKey)) || {};
       } catch {}
       foldPanel(saved.panel ?? !window.matchMedia("(max-width:900px)").matches);
+      foldCompare(saved.compare ?? true);
       for (const id of ["btype", "sido", "region"]) {
         const group = $(id + "-group");
         group.open = saved[id] ?? (id !== "sido");
@@ -486,6 +510,11 @@ body:has(#view-graph:not([hidden])) .sources { display: none; }
       }
       $("fold-panel").addEventListener("click", () => {
         foldPanel($("fold-panel").getAttribute("aria-expanded") !== "true");
+        rememberFolds();
+        drawMap(true);
+      });
+      $("fold-compare").addEventListener("click", () => {
+        foldCompare($("fold-compare").getAttribute("aria-expanded") !== "true");
         rememberFolds();
         drawMap(true);
       });
