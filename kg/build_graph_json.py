@@ -176,6 +176,19 @@ def main():
                 }} GROUP BY ?d"""):
                 put(key, field, Decimal(val) if ds == "17" else int(val), ds)
 
+    for field, category in [
+        ("카페_점포수", '?cat skos:prefLabel "카페" .'),
+        ("한식_점포수", "?cat skos:broader <http://localhost:3333/induty/I201> ."),
+    ]:
+        for dong, count in rows(f"""SELECT ?d (SUM(?n) AS ?count) WHERE {{
+            ?o prov:wasDerivedFrom dset:7 ; schema:observationAbout ?d ;
+               schema:additionalType ?cat ; kosh:storeCount ?n .
+            ?cat prov:wasDerivedFrom dset:8 .
+            {category}
+        }} GROUP BY ?d"""):
+            if dong.startswith("dong/"):
+                put(dong, field, int(count))
+
     top = defaultdict(list)
     for key, name, count, category in rows("""SELECT ?d ?name ?count ?cat WHERE {
         ?o prov:wasDerivedFrom dset:7 ; schema:observationAbout ?d ; schema:additionalType ?cat ; kosh:storeCount ?count .

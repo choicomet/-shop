@@ -1,34 +1,504 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>전국 상권 지식그래프 · #shop</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="graph.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="graph.js"></script>
-</head>
-<body>
-  <header class="mast"><div class="brand"><b>#shop</b><span>상권 데이터</span></div>
-    <h1>전국 상권 지식그래프</h1><div id="meta" aria-label="전체 그래프 통계"></div></header>
-  <main class="workspace">
-    <aside class="filters"><h2>탐색 필터</h2>
-      <fieldset><legend>보기 범위</legend><div class="switch"><button id="local" aria-pressed="true">지역 보기</button><button id="nation" aria-pressed="false">전국 전체</button></div></fieldset>
-      <fieldset><legend>지역</legend><label for="province">시도</label><select id="province"></select><label for="district">시군구</label><select id="district"></select></fieldset>
-      <fieldset><legend>노드 종류</legend><div id="types"></div></fieldset>
-      <fieldset><legend><label for="search">이름 검색</label></legend><input id="search" type="search" placeholder="동·상권·역 이름" autocomplete="off"><div id="matches" aria-live="polite"></div></fieldset>
-      <details id="periods"><summary>자료 기준 시점</summary></details>
-    </aside>
-    <section class="graph-panel"><div class="panelhead"><div><div class="overline">상권 연결망</div><h2 id="scope">그래프 불러오는 중</h2></div><span id="counts"></span></div>
-      <div class="plot"><div id="network" role="region" aria-label="노드 연결 그래프"></div>
-        <div id="status" role="status">전국 데이터를 읽고 있습니다.</div>
-        <div class="tools" aria-label="그래프 배율"><button id="zoom-in" aria-label="그래프 확대">+</button><button id="zoom-out" aria-label="그래프 축소">−</button><button id="fit" aria-label="그래프 전체 맞춤">맞춤</button></div>
+<meta charset="utf-8">
+<title>전국 상권 지식그래프</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 왼쪽 조작판 · 가운데 그래프 · 오른쪽 상세 패널 (좁으면 위아래로 쌓임). 노드 색·모양은 교재 15장 표 그대로 */
+:root {
+  --bg: #f4f6f9; --panel: #ffffff; --ink: #18202d; --muted: #5b6577; --line: #d9dee7; --soft: #eef1f6;
+  --accent: #1f4fd1; --warn: #a3520b; --edge: #9aa5b8;
+  --c-area: #003087; --c-place: #0f7b4f; --c-event: #e1590a; --c-org: #0b7fa6; --c-obs: #7a879c; --c-cat: #6a3fa0; --c-ds: #3d4c66;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141c; --panel: #161d28; --ink: #e5e9f0; --muted: #9aa5b8; --line: #2a3443; --soft: #1d2633;
+  --accent: #7ea2ff; --warn: #f0a35c; --edge: #4a566a;
+  --c-area: #6e93ff; --c-place: #3fbf86; --c-event: #ff8a4c; --c-org: #3ec0e6; --c-obs: #a3aec2; --c-cat: #b48cf0; --c-ds: #8c9ab3;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141c; --panel: #161d28; --ink: #e5e9f0; --muted: #9aa5b8; --line: #2a3443; --soft: #1d2633;
+  --accent: #7ea2ff; --warn: #f0a35c; --edge: #4a566a;
+  --c-area: #6e93ff; --c-place: #3fbf86; --c-event: #ff8a4c; --c-org: #3ec0e6; --c-obs: #a3aec2; --c-cat: #b48cf0; --c-ds: #8c9ab3;
+  color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; }
+.app { height: 100%; display: grid; grid-template-rows: auto 1fr; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); padding-block: 12px; gap: 12px; box-sizing: border-box; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+h1 { font-size: 20px; font-weight: 700; margin: 0; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 600; }
+.pending { font-size: 12px; color: var(--warn); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; }
+.main { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; gap: 12px; min-height: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; min-height: 0; overflow: auto; }
+.ctrl { padding: 14px; display: flex; flex-direction: column; gap: 16px; }
+.ctrl h2, .detail h2.sec { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+input[type=search], select { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+input:focus-visible, select:focus-visible, button:focus-visible, .chk input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.results { list-style: none; margin: 6px 0 0; padding: 0; max-height: 180px; overflow: auto; }
+.results li button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.results li button:hover, .results li button:focus-visible { background: var(--soft); }
+.results small { color: var(--muted); }
+.chk { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; font-size: 13px; }
+.chk .n { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.sw { width: 12px; height: 12px; flex: none; }
+.seg { display: flex; gap: 4px; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 13px; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.hint { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+.stage { position: relative; }
+svg { width: 100%; height: 100%; display: block; }
+.toast { position: absolute; left: 12px; bottom: 12px; right: 12px; font-size: 12.5px; color: var(--warn); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+.legend-e { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.legend-e span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--edge); vertical-align: middle; margin-right: 6px; }
+.legend-e .d::before { border-top-style: dashed; }
+.detail { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.detail h3 { margin: 0; font-size: 17px; line-height: 1.35; text-wrap: balance; }
+.chip { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; color: #fff; margin-right: 4px; }
+.sub { font-size: 12px; color: var(--muted); margin-left: 2px; }
+.iri { font-family: var(--mono); font-size: 11.5px; color: var(--muted); word-break: break-all; }
+table.kv { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.kv td { padding: 4px 0; border-bottom: 1px solid var(--soft); vertical-align: top; }
+table.kv td:first-child { color: var(--muted); font-family: var(--mono); font-size: 11.5px; padding-right: 8px; width: 42%; word-break: break-all; }
+table.kv td:last-child { font-variant-numeric: tabular-nums; word-break: break-word; }
+.agg { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+.agg li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--soft); }
+.agg li b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.nb { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+.nb li button { all: unset; cursor: pointer; color: var(--accent); }
+.nb li button:hover { text-decoration: underline; }
+.nb li { padding: 2px 0; }
+.nb em { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.empty { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.node-label { font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; pointer-events: none; }
+.edge-label { font-size: 9.5px; fill: var(--muted); pointer-events: none; }
+@media (max-width: 980px) {
+  .app { height: auto; }
+  .main { grid-template-columns: 1fr; }
+  .stage { height: 70vh; }
+  .ctrl { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#map { height: 260px; border-top: 1px solid var(--line); }
+.stage.map-open { display: grid; grid-template-rows: minmax(0, 1fr) 260px; }
+#map[hidden] { display: none; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
+<div class="app">
+  <header>
+    <h1>전국 상권 지식그래프</h1>
+    <span class="meta" id="meta">graph.json 읽는 중…</span>
+  </header>
+  <div class="main">
+    <aside class="panel ctrl" aria-label="검색과 필터">
+      <div>
+        <h2><label for="q">이름 검색</label></h2>
+        <input id="q" type="search" placeholder="예: 서교동, 디지털미디어시티, 홍대" autocomplete="off">
+        <ul class="results" id="results"></ul>
       </div>
+      <div>
+        <h2>업종</h2>
+        <div class="seg" id="focus"></div>
+      </div>
+      <div>
+        <h2>보기 범위</h2>
+        <div class="seg" id="scope"><button type="button" data-mode="region" aria-pressed="true">지역 보기</button><button type="button" data-mode="nation" aria-pressed="false">전국 전체</button></div>
+      </div>
+      <div>
+        <h2><label for="sido">시도</label></h2>
+        <select id="sido"></select>
+        <h2 style="margin-top:12px"><label for="gu">시군구</label></h2>
+        <select id="gu"></select>
+        <h2 style="margin-top:12px"><label for="dong">행정동</label></h2>
+        <select id="dong"><option value="">마포구 전체</option></select>
+        <p class="hint" style="margin-top:6px">행정동을 고르면 그 동과 직접 연결된 노드만 보여 줘요.</p>
+      </div>
+      <div>
+        <h2>노드 종류</h2>
+        <div id="types"></div>
+      </div>
+      <div>
+        <h2>선 종류</h2>
+        <div class="legend-e" id="elegend"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="map-toggle">지도 보기</label>
+      <p class="hint">노드를 누르면 오른쪽에 속성과 연결이 나와요. 두 번 누르면 이웃 노드를 펼쳐요. 휠로 확대, 끌어서 이동.</p>
+    </aside>
+    <section class="panel stage" aria-label="그래프">
+      <svg id="svg" role="img" aria-label="전국 지식그래프 노드와 선"></svg>
+      <div id="map" aria-label="현재 표시된 노드 지도" hidden></div>
+      <div class="toast" id="toast" hidden></div>
     </section>
-    <aside class="detail"><div class="heading-row"><h2>노드 상세</h2><span class="dot"></span></div><div id="detail" aria-live="polite">그래프나 지도에서 노드를 선택하세요.</div></aside>
-    <section class="map-panel"><div class="maphead"><h2>위치 지도</h2><span id="map-count"></span></div><div id="map" aria-label="현재 그래프 노드 지도"></div></section>
-  </main>
-</body>
-</html>
+    <aside class="panel detail" id="detail" aria-live="polite">
+      <p class="empty">노드를 누르면 여기에 속성, 출처 데이터셋, 연결된 노드 집계가 나와요.<br><br>먼저 <b>서교동</b>(행정동, 네모)이나 <b>홍대/합정</b>(상권, 초록 원)을 눌러 보세요.</p>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── 화면 설정 (graph.json 형식과는 별개) ──
+const TYPES = [  // 교재 15장 타입 → 시각 속성 표
+  ["AdministrativeArea", "행정구역", "--c-area", "square", 15],
+  ["Place", "장소", "--c-place", "circle", 9],
+  ["Event", "사건", "--c-event", "triangle", 9],
+  ["Organization", "기관", "--c-org", "diamond", 9],
+  ["Observation", "관측값", "--c-obs", "hexagon", 8],
+  ["Category", "분류", "--c-cat", "star", 9],
+  ["Dataset", "데이터셋", "--c-ds", "square", 8],
+];
+const KINDS = {dong:"행정동", sgg:"시군구", sido:"시도", area:"상권", station:"역"};
+const kind = id => id.split("/")[0];
+const EDGE_KO = {locatedIn:"위치함", stationIn:"역 소재지", areaDong:"상권과 행정동", nearStation:"500m 역세권"};
+const kindType = k => ["area", "station"].includes(k) ? "Place" : "AdministrativeArea";
+const sourceName = id => ({"admdong-2026":"6부속 행정동 경계", "rone-mid":"rone-mid · 중대형 상가", "rone-coll":"rone-coll · 집합 상가"})[id] || id + "번";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const propValue = v => Array.isArray(v)
+  ? v.map(x => esc(x.업종) + " " + x.수.toLocaleString("ko-KR") + "개").join("<br>")
+  : typeof v === "number" && Number.isInteger(v) ? v.toLocaleString("ko-KR") : esc(v);
+
+let RAW, byId, adj, parent, markets, state = {
+  focus:"전체", mode:"region", sido:"sido/11", gu:"sgg/11440", dong:"",
+  types:new Set(Object.keys(KINDS)), extra:new Set(), selected:null
+};
+const initialDetail = document.getElementById("detail").innerHTML;
+function clearSelection() {
+  state.selected = null; nbSet.clear();
+  document.getElementById("detail").innerHTML = initialDetail;
+}
+function start(data) {
+  RAW = data;
+  byId = new Map(RAW.nodes.map(n => [n.id,n]));
+  adj = new Map(RAW.nodes.map(n => [n.id,[]]));
+  parent = new Map(); markets = new Map();
+  for (const e of RAW.edges) {
+    adj.get(e.source).push([e,e.target,"out"]); adj.get(e.target).push([e,e.source,"in"]);
+    if (e.label === "locatedIn" || e.label === "stationIn") parent.set(e.source,e.target);
+  }
+  for (const e of RAW.edges) if (e.label === "areaDong") {
+    if (!markets.has(e.source)) markets.set(e.source,new Set());
+    markets.get(e.source).add(parent.get(e.target));
+  }
+  const m = RAW.meta, periods=m.periods;
+  const meta=document.getElementById("meta");
+  meta.innerHTML = `<b>${esc(m.team)}</b> · ${esc(m.track)} · KG 트리플 <b>${m.kgTriples.toLocaleString()}</b> · 노드 <b>${m.nodeCount.toLocaleString()}</b> · 선 <b>${m.edgeCount.toLocaleString()}</b> · 점포 ${esc(periods["점포수·상위업종"])} · 주민 ${esc(periods["주민수"])} · 종사자 ${esc(periods["종사자수"])} · 상가·서울 통계 ${esc(periods["임대료·공실률·전환율·서울 점포·매출·유동인구"])}`;
+  meta.title=Object.entries(periods).map(([k,v])=>k+" · "+v).join("\n");
+  buildControls(); scopeControls(); render(); focusFromHash();
+}
+
+// #shop 지도 화면의 "그래프에서 보기" 링크: index.html#focus=<노드 id> 로 열면 그 노드와 이웃을 펼쳐서 보여 준다
+function focusFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h.startsWith("focus=")) return;
+  const id = h.slice(6);
+  if (byId && byId.has(id)) reveal(id);
+}
+window.addEventListener("hashchange", focusFromHash);
+
+const $ = id => document.getElementById(id);
+const ordered = list => list.sort((a,b)=>a.label.localeCompare(b.label,"ko") || a.id.localeCompare(b.id));
+function districtOf(id) {
+  switch(kind(id)) {
+    case "sgg": return id;
+    case "dong": return parent.get(id);
+    case "station": return parent.get(parent.get(id));
+    case "area": {
+      const list = markets.get(id);
+      return list?.has(state.gu) ? state.gu : [...list || []].sort()[0];
+    }
+  }
+}
+function geography(id) {
+  const gu = districtOf(id), sido = kind(id)==="sido" ? id : parent.get(gu);
+  return [sido,gu].filter(Boolean).map(k=>byId.get(k).label).join(" ");
+}
+function setOptions(sel, nodes, all, value) {
+  sel.replaceChildren(new Option(all,""));
+  for (const n of ordered(nodes)) sel.add(new Option(n.label,n.id));
+  sel.value=value;
+}
+function scopeControls() {
+  const national=state.mode==="nation";
+  $("scope").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===state.mode));
+  setOptions($("sido"),RAW.nodes.filter(n=>kind(n.id)==="sido"),"전국 전체",national?"":state.sido);
+  setOptions($("gu"),RAW.nodes.filter(n=>kind(n.id)==="sgg" && parent.get(n.id)===$("sido").value),"시군구 전체",national?"":state.gu);
+  setOptions($("dong"),RAW.nodes.filter(n=>kind(n.id)==="dong" && parent.get(n.id)===$("gu").value),
+    (byId.get($("gu").value)?.label || "행정동")+" 전체",national?"":state.dong);
+  $("gu").disabled=!$("sido").value; $("dong").disabled=!$("gu").value;
+}
+function resetView() {
+  clearSelection(); posCache.clear(); svg.call(zoom.transform,d3.zoomIdentity);
+}
+function changeRegion() {
+  state.extra.clear(); scopeControls(); resetView(); render();
+  if (state.dong) select(state.dong);
+}
+function buildControls() {
+  $("types").innerHTML=Object.entries(KINDS).map(([k,name])=>{
+    const t=tinfo(kindType(k));
+    return `<label class="chk"><input type="checkbox" id="t-${k}" value="${k}" checked><svg class="sw" viewBox="-8 -8 16 16"><path d="${shape(t[3],9)}" fill="var(${t[2]})"/></svg>${name} <span class="iri" title="https://example.ac.kr/kg/2026/ontology#${t[0]} · http://localhost:3333/${k}/">${t[0]}</span><span class="n" id="count-${k}"></span></label>`;
+  }).join("");
+  $("types").onchange=e=>{const i=e.target; i.checked ? state.types.add(i.value) : state.types.delete(i.value); render();};
+  const f=$("focus");
+  f.innerHTML=["전체","카페","한식"].map(k=>`<button type="button" aria-pressed="${k===state.focus}" data-k="${k}">${k}</button>`).join("");
+  f.onclick=e=>{
+    const b=e.target.closest("button"); if (!b) return;
+    state.focus=b.dataset.k; f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();
+  };
+  $("scope").onclick=e=>{
+    const b=e.target.closest("button"); if (!b || state.mode===b.dataset.mode) return;
+    state.mode=b.dataset.mode;
+    if(state.mode==="region" && !state.sido){state.sido="sido/11";state.gu="sgg/11440";}
+    state.dong=""; changeRegion();
+  };
+  $("sido").onchange=e=>{state.sido=e.target.value;state.mode=state.sido?"region":"nation";state.gu="";state.dong="";changeRegion();};
+  $("gu").onchange=e=>{state.gu=e.target.value;state.dong="";changeRegion();};
+  $("dong").onchange=e=>{state.dong=e.target.value;if(state.dong){state.types.add("dong");$("t-dong").checked=true;}changeRegion();};
+  $("elegend").innerHTML=Object.entries(EDGE_KO).map(([k,label])=>`<span class="${k==="nearStation"?"d":""}">${k} · ${label}</span>`).join("");
+  const q=$("q"), res=$("results");
+  q.oninput=()=>{
+    const term=q.value.trim().toLocaleLowerCase("ko");
+    if (!term) {res.replaceChildren();return;}
+    const hits=ordered(RAW.nodes.filter(n=>n.label.toLocaleLowerCase("ko").includes(term)));
+    res.innerHTML=hits.length ? hits.slice(0,40).map(n=>{
+      const where=geography(n.id);
+      const number=kind(n.id)==="station" ? " · "+n.props.역번호 : "";
+      return `<li><button type="button" data-id="${esc(n.id)}">${esc(n.label)} <small>${KINDS[kind(n.id)]} · ${esc(where)}${esc(number)}</small></button></li>`;
+    }).join("") : '<li class="hint">이름이 일치하는 노드가 없어요.</li>';
+  };
+  res.onclick=e=>{const b=e.target.closest("button");if(b) reveal(b.dataset.id);};
+  $("map-toggle").onchange=()=>{
+    const open=$("map-toggle").checked;
+    $("map").hidden=!open;$("svg").parentElement.classList.toggle("map-open",open);
+    render();
+  };
+}
+function visibleNodes() {
+  let ids;
+  if (state.mode==="nation") ids=new Set(byId.keys());
+  else if(state.dong) ids=new Set([state.dong,...adj.get(state.dong).map(([,id])=>id)]);
+  else {
+    ids=new Set([state.sido]);
+    for (const n of RAW.nodes) {
+      const gu=districtOf(n.id);
+      if (["sgg","dong"].includes(kind(n.id)) && (state.gu ? gu===state.gu : parent.get(gu)===state.sido)) ids.add(n.id);
+    }
+    for (const e of RAW.edges) {
+      if (["areaDong","stationIn"].includes(e.label) && ids.has(e.target)) ids.add(e.source);
+      if (e.label==="nearStation" && ids.has(e.source)) ids.add(e.target);
+    }
+  }
+  for (const id of state.extra) ids.add(id);
+  const nodes=Array.from(ids,id=>byId.get(id));
+  const counts=d3.rollup(nodes,ns=>ns.length,n=>kind(n.id));
+  for (const k of Object.keys(KINDS)) $("count-"+k).textContent=(counts.get(k)||0).toLocaleString();
+  return nodes.filter(n=>state.types.has(kind(n.id)));
+}
+function countryProjection(w,h) {
+  const points={type:"MultiPoint",coordinates:RAW.nodes.map(n=>[n.lng,n.lat])};
+  return d3.geoMercator().fitExtent([[22,22],[Math.max(23,w-22),Math.max(23,h-22)]],points);
+}
+
+// ── 그리기 ──
+const svg = d3.select("#svg"), root = svg.append("g"), gE = root.append("g"), gEL = root.append("g"), gN = root.append("g"), gL = root.append("g");
+const zoom = d3.zoom().scaleExtent([0.1, 6]).on("zoom", ev => { root.attr("transform", ev.transform); curK = ev.transform.k; gL.selectAll("text").attr("display", d => labelOn(d.n, curK) ? null : "none"); });
+svg.call(zoom).on("dblclick.zoom", null);
+let sim, posCache = new Map();
+var curK = 1;
+
+function shape(kind, size) {
+  const r = size / 2;
+  if (kind === "hexagon") return d3.range(6).map(i => { const a = Math.PI / 3 * i + Math.PI / 6; return (i ? "L" : "M") + (r * Math.cos(a)).toFixed(2) + "," + (r * Math.sin(a)).toFixed(2); }).join("") + "Z";
+  const sym = { square: d3.symbolSquare, circle: d3.symbolCircle, triangle: d3.symbolTriangle, diamond: d3.symbolDiamond, star: d3.symbolStar }[kind] || d3.symbolCircle;
+  return d3.symbol(sym, size * size * 0.9)();
+}
+const tinfo = t => TYPES.find(x => x[0] === t) || TYPES[1];
+function nodeSize(n) {
+  const k = kind(n.id);
+  if (k === "dong" && state.focus !== "전체") {
+    const count = n.props[state.focus + "_점포수"];
+    return count == null ? 5 : 8 + 1.8 * Math.sqrt(count);
+  }
+  return ({sido:27, sgg:24, dong:17, area:15, station:9})[k];
+}
+function labelOn(n, k) {
+  if (state.mode === "nation") return ["sido","sgg"].includes(kind(n.id)) || k > 2.2 || n.id === state.selected;
+  return n.id === state.selected || nbSet.has(n.id) || k > 0.8 || kind(n.id) === "sgg" || kind(n.id) === "sido";
+}
+let nbSet = new Set();
+
+function render() {
+  const nodes = visibleNodes();
+  if (state.selected && !nodes.some(n => n.id === state.selected)) clearSelection();
+  const ids = new Set(nodes.map(n => n.id));
+  const links = RAW.edges.filter(e => ids.has(e.source) && ids.has(e.target)).map(e => ({ ...e, s: e.source, t: e.target }));
+  const t = document.getElementById("toast");
+  t.hidden = nodes.length > 0;
+  t.textContent = nodes.length ? "" : "선택한 조건에 맞는 노드가 없어요.";
+  const W = svg.node().clientWidth || 800, H = svg.node().clientHeight || 600;
+  const national = state.mode === "nation";
+  const geo = national ? countryProjection(W,H) : null;
+  const sn = nodes.map(n => { if (national) { const [x,y] = geo([n.lng,n.lat]); return {n,id:n.id,x,y}; } const p = posCache.get(n.id); return { n, id: n.id, x: p ? p.x : W / 2 + (Math.random() - .5) * 200, y: p ? p.y : H / 2 + (Math.random() - .5) * 200 }; });
+  const sid = new Map(sn.map(d => [d.id, d]));
+  const sl = links.map(l => ({ ...l, source: sid.get(l.s), target: sid.get(l.t) }));
+  if (sim) sim.stop();
+  sim = national ? null : d3.forceSimulation(sn)
+    .force("link", d3.forceLink(sl).distance(l => l.label === "hasCategory" ? 70 : l.label === "locatedIn" ? 45 : 35).strength(l => l.label === "hasCategory" ? 0.05 : 0.6))
+    .force("charge", d3.forceManyBody().strength(d => d.n.type === "AdministrativeArea" ? -260 : -40).distanceMax(400))
+    .force("center", d3.forceCenter(W / 2, H / 2))
+    .force("collide", d3.forceCollide(d => nodeSize(d.n) * 0.7 + 1))
+    .alphaDecay(nodes.length > 600 ? 0.05 : 0.03);
+  const edgeColor = css("--edge");
+  const le = gE.selectAll("line").data(sl, d => d.s + "|" + d.t + "|" + d.label);
+  le.exit().remove();
+  const leAll = le.enter().append("line").merge(le)
+    .attr("stroke", edgeColor).attr("stroke-opacity", d => d.label === "hasCategory" ? 0.18 : 0.55)
+    .attr("stroke-width", d => national ? 0.35 : 1)
+    .attr("stroke-dasharray", d => d.label === "nearStation" ? (national ? "1 1" : "4 3") : null);
+  const nd = gN.selectAll("path").data(sn, d => d.id);
+  nd.exit().remove();
+  const ndAll = nd.enter().append("path")
+    .attr("tabindex", 0).attr("role", "button")
+    .on("click", (ev, d) => select(d.id))
+    .on("keydown", (ev, d) => { if (ev.key === "Enter") select(d.id); })
+    .on("dblclick", (ev, d) => expand(d.id))
+    .call(d3.drag().filter(ev => state.mode === "region" && !ev.ctrlKey && !ev.button).on("start", (ev, d) => { if (!ev.active) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; }).on("end", (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }))
+    .merge(nd)
+    .attr("d", d => shape(tinfo(d.n.type)[3], nodeSize(d.n) * (national ? 0.24 : 1)))
+    .attr("fill", d => css(tinfo(d.n.type)[2]))
+    .attr("stroke", d => d.id === state.selected ? css("--ink") : css("--panel")).attr("stroke-width", d => d.id === state.selected ? 2.5 : (national ? 0.3 : 1))
+    .attr("opacity", 1).attr("aria-label", d => d.n.label).attr("cursor", "pointer");
+  ndAll.selectAll("title").remove();
+  ndAll.append("title").text(d => {
+    const title = d.n.label + " · " + KINDS[kind(d.id)];
+    if (kind(d.id) !== "dong" || state.focus === "전체") return title;
+    const count = d.n.props[state.focus + "_점포수"];
+    return title + " · " + state.focus + " " + (count == null ? "관측 없음" : count.toLocaleString() + "개");
+  });
+  const lb = gL.selectAll("text").data(sn, d => d.id);
+  lb.exit().remove();
+  const lbAll = lb.enter().append("text").attr("class", "node-label").attr("dy", "-0.9em").attr("text-anchor", "middle").merge(lb)
+    .text(d => d.n.label.length > 22 ? d.n.label.slice(0, 21) + "…" : d.n.label)
+    .style("font-size", national ? "6px" : null)
+    .attr("font-weight", d => d.n.type === "AdministrativeArea" ? 600 : 400)
+    .attr("display", d => labelOn(d.n, curK) ? null : "none");
+  let elData = sl.filter(l => state.selected && (l.s === state.selected || l.t === state.selected));
+  if (elData.length > 60) elData = [];
+  const el = gEL.selectAll("text").data(elData, d => d.s + "|" + d.t + "|" + d.label);
+  el.exit().remove();
+  const elAll = el.enter().append("text").attr("class", "edge-label").attr("text-anchor", "middle").merge(el).text(d => d.label);
+  function position() {
+    leAll.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    ndAll.attr("transform", d => `translate(${d.x},${d.y})`);
+    lbAll.attr("x", d => d.x).attr("y", d => d.y - nodeSize(d.n) * (national ? 0.08 : 1/3));
+    elAll.attr("x", d => (d.source.x + d.target.x) / 2).attr("y", d => (d.source.y + d.target.y) / 2);
+    if (!national) for (const d of sn) posCache.set(d.id, { x: d.x, y: d.y });
+  }
+  if (sim) sim.on("tick", position);
+  position();
+  updateMap(nodes);
+  if (state.selected) select(state.selected, false);
+}
+
+function expand(id) {
+  for (const [, other] of adj.get(id)) state.extra.add(other);
+  render(); select(id);
+}
+function reveal(id) {
+  const gu = districtOf(id);
+  const province = kind(id) === "sido" ? id : parent.get(gu);
+  state.mode = province ? "region" : "nation";
+  state.sido = province || ""; state.gu = gu || ""; state.dong = "";
+  state.extra.clear(); state.extra.add(id); state.types.add(kind(id));
+  document.getElementById("t-" + kind(id)).checked = true;
+  scopeControls(); resetView(); render(); select(id);
+}
+
+function select(id, pan = true) {
+  state.selected = id;
+  nbSet = new Set(adj.get(id).map(([, o]) => o));
+  gN.selectAll("path").attr("stroke", d => d.id === id ? css("--ink") : css("--panel")).attr("stroke-width", d => d.id === id ? 2.5 : (state.mode === "nation" ? 0.3 : 1))
+    .attr("opacity", d => d.id === id || nbSet.has(d.id) ? 1 : 0.35);
+  gE.selectAll("line").attr("stroke-opacity", d => d.s === id || d.t === id ? 0.95 : (d.label === "hasCategory" ? 0.08 : 0.25));
+  gL.selectAll("text").attr("display", d => labelOn(d.n, curK) ? null : "none");
+  const elData = [];
+  gE.selectAll("line").each(d => { if (d.s === id || d.t === id) elData.push(d); });
+  if (elData.length > 60) elData.length = 0;
+  const el = gEL.selectAll("text").data(elData, d => d.s + "|" + d.t + "|" + d.label);
+  el.exit().remove();
+  el.enter().append("text").attr("class", "edge-label").attr("text-anchor", "middle").merge(el).text(d => d.label)
+    .attr("x", d => (d.source.x + d.target.x) / 2).attr("y", d => (d.source.y + d.target.y) / 2);
+  showDetail(byId.get(id));
+  selectMarker(id,pan);
+}
+
+function showDetail(n) {
+  const t = tinfo(n.type), p = n.props || {};
+  const rows = Object.entries(p).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${propValue(v)}</td></tr>`).join("");
+  const nbs = adj.get(n.id);
+  const agg = d3.rollups(nbs, v => v.length, ([e, o, dir]) => {
+    const on = byId.get(o);
+    return `${dir === "in" ? "←" : "→"} ${e.label} · ${KINDS[kind(on.id)]}${on.props?.category ? " · " + on.props.category : ""}`;
+  }).sort((a, b) => b[1] - a[1]);
+  const list = nbs.slice(0, 40).map(([e, o, dir]) => { const on = byId.get(o); return `<li>${dir === "in" ? "←" : "→"} <em>${esc(e.label)}</em> <button type="button" data-id="${esc(o)}">${esc(on.label)}</button></li>`; }).join("");
+  document.getElementById("detail").innerHTML = `
+    <div>
+      <span class="chip" style="background:${css(t[2])}">${t[1]} · ${n.type}</span><span class="sub">${esc(KINDS[kind(n.id)])}</span>
+      <h3>${esc(n.label)}</h3>
+      <div class="iri">${esc(n.id)}</div>
+    </div>
+    <table class="kv">
+      ${n.areaCode ? `<tr><td>areaCode</td><td>${esc(n.areaCode)}</td></tr>` : ""}
+      ${n.lat != null ? `<tr><td>lat, lng</td><td>${n.lat}, ${n.lng}</td></tr>` : ""}
+      <tr><td>출처</td><td>${n.sources.map(s => esc(sourceName(s))).join(" · ")}</td></tr>
+    </table>
+    ${rows ? `<div><h2 class="sec">속성</h2><table class="kv">${rows}</table></div>` : ""}
+    <div><h2 class="sec">연결 집계 (${nbs.length.toLocaleString()}개)</h2><ul class="agg">${agg.map(([k, v]) => `<li><span>${esc(k)}</span><b>${v.toLocaleString()}</b></li>`).join("") || "<li>연결 없음</li>"}</ul></div>
+    <div><h2 class="sec">연결된 노드${nbs.length > 40 ? " (앞 40개)" : ""}</h2><ul class="nb">${list}</ul>
+    ${nbs.length ? `<p class="hint" style="margin-top:8px">노드를 두 번 누르면 이 이웃들이 그래프에 펼쳐져요.</p>` : ""}</div>`;
+  document.querySelectorAll("#detail .nb button").forEach(b => b.addEventListener("click", () => reveal(b.dataset.id)));
+}
+
+let map, layer, markers=new Map(), lastMarker;
+function selectMarker(id, pan) {
+  if (!$("map-toggle").checked || !map) return;
+  lastMarker?.setStyle({color:css("--panel"),weight:1,radius:4});
+  lastMarker=markers.get(id);
+  if (!lastMarker) return;
+  lastMarker.setStyle({color:css("--ink"),weight:2,radius:6}).bringToFront();
+  if (pan) map.panTo(lastMarker.getLatLng(),{animate:false});
+}
+function updateMap(nodes) {
+  if (!$("map-toggle").checked) return;
+  if(!window.L){$("map").textContent="지도를 불러오지 못했어요.";return;}
+  if(!map){
+    map=L.map("map",{preferCanvas:true,scrollWheelZoom:false}).setView([36,128],7);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    layer=L.layerGroup().addTo(map);
+  }
+  map.invalidateSize();layer.clearLayers();markers.clear();lastMarker=null;
+  const colors={Place:css("--c-place"),AdministrativeArea:css("--c-area")};
+  for(const n of nodes) {
+    const tip=document.createElement("span");tip.textContent=n.label;
+    const marker=L.circleMarker([n.lat,n.lng],{radius:4,weight:1,color:css("--panel"),fillColor:colors[n.type],fillOpacity:0.85})
+      .bindTooltip(tip).on("click",()=>select(n.id)).addTo(layer);
+    markers.set(n.id,marker);
+  }
+  if(nodes.length) map.fitBounds(nodes.map(n=>[n.lat,n.lng]),{padding:[8,8],maxZoom:15,animate:false});
+}
+
+window.addEventListener("resize",()=>{if (RAW) render();});
+fetch("graph.json").then(r=>{
+  if(!r.ok) throw new Error(r.status);
+  return r.text();
+}).then(text=>JSON.parse(text,(key,v,ctx)=>
+  typeof v==="number" && key!=="lat" && key!=="lng" && ctx?.source?.includes(".") ? ctx.source : v
+)).then(start).catch(err=>{$("meta").textContent="graph.json을 열 수 없어요 ("+err.message+").";});
+
+</script>
