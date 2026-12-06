@@ -91,7 +91,7 @@ for i, r in enumerate(rows, start=2):
             want = PREFIX[p] + local
         if n < len(iris) and iris[n] != want:
             errors.append(f"{where}: {v} 의 IRI는 {want} 이어야 함 (적힌 값 {iris[n]})")
-        if v not in props[key[0]]:
+        if v not in props[key[0]] and want not in props[key[0]]:  # 12번·16번 역_동은 전체 IRI를 키로 씀
             errors.append(f"{where}: {v} 가 이 파일의 JSON-LD에 안 나옴")
 
 for key, n in need.items():
